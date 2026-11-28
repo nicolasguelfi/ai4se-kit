@@ -50,7 +50,7 @@ Send the repository address to the trainer by a Teams direct message to the trai
 
 **The centre of gravity moves.** With an agent, writing code becomes cheap; deciding *what* to build, checking it and keeping it maintainable become the work. The developer moves from implementer to orchestrator.
 
-**Evidence, not impressions.** Controlled studies report large speed-ups on small, well-defined tasks, while a randomised study of experienced developers on their own projects measured them 19 % *slower* with AI — and they believed they were faster. Gains depend on the process around the tool, not on the tool alone.
+**Evidence, not impressions.** Controlled studies report large speed-ups on small, well-defined tasks, while a randomised study of experienced developers on their own projects measured them 19 % *slower* with early-2025 AI tools — and they believed they were faster. Gains depend on the process around the tool, not on the tool alone.
 
 **Risks that motivate a method**: insecure or hallucinated code, technical debt, loss of understanding, and no trace of why the code is the way it is.
 
@@ -88,7 +88,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 1.4 — Design Philosophy`; `§ 2 �
 
 ### Key ideas
 
-**Why it matters.** Finding and fixing a severe problem after delivery is often 100 times more expensive than during requirements and design (Boehm & Basili, 2001). With an agent, code is cheap, but a wrong requirement is still expensive: the agent builds it fast, and well.
+**Why it matters.** Finding and fixing a software problem after delivery is often 100 times more expensive than during requirements and design — closer to 5 times for small, non-critical systems (Boehm & Basili, 2001). With an agent, code is cheap, but a wrong requirement is still expensive: the agent builds it fast, and well.
 
 **A good requirement** (ISO/IEC/IEEE 29148) is, among other things, *unambiguous* ("the list of 1,000 expenses shows in under 200 ms", not "the list loads quickly"), *verifiable*, *singular* (one need per requirement) and *necessary* (traceable to someone who needs it).
 
@@ -120,7 +120,7 @@ Scenario: monthly total of one category
 
 **Ambiguity hides decisions**: "monthly" (calendar month or last 30 days?), "category" (fixed list or free text?), "amount" (currency, refunds, decimals?), "delete" (for ever or recoverable?). If you do not decide, the agent decides — silently.
 
-**Eliciting with an AI.** It helps: it asks the questions you forgot, drafts stories fast, spots ambiguous words. Watch out: it invents requirements nobody asked for, fills gaps with generic answers, agrees with you too easily. Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2025).
+**Eliciting with an AI.** It helps: it asks the questions you forgot, drafts stories fast, spots ambiguous words. Watch out: it invents requirements nobody asked for, fills gaps with generic answers, agrees with you too easily. Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2026).
 
 ### How GSE-One solves it (CCSET10, concept only)
 
@@ -141,7 +141,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 **Functional vs non-functional.** A functional requirement says *what* the system does ("add an expense"); a non-functional one says *how well* ("saved even if the browser closes", "the monthly total shows in under 200 ms for 1,000 expenses"). Missing a functional requirement removes a feature; missing a quality makes every feature slow, unsafe or unusable. The line is not always sharp (Glinz, 2007). Users rarely state qualities: you have to ask.
 
-**A checklist of qualities**: ISO/IEC 25010:2023 lists nine product quality characteristics — functional suitability, performance efficiency, compatibility, interaction capability (learnable, accessible), reliability, security, maintainability, flexibility, safety.
+**A checklist of qualities**: ISO/IEC 25010:2023 lists nine product quality characteristics — functional suitability, performance efficiency, compatibility, interaction capability (learnable, inclusive), reliability, security, maintainability, flexibility, safety.
 
 **Make it measurable** (Gilb's Planguage). "The summary is fast" becomes: *scale* — seconds from a click on "Summary" to the totals shown; *meter* — an automated test with 1,000 stored expenses on the course laptop; *goal* — under 0.2 s; *tolerable* — under 1 s, beyond that it is a defect.
 
@@ -149,7 +149,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 **Qualities conflict**: security ↔ usability (one more login step), performance ↔ maintainability (a clever cache), flexibility ↔ simplicity ("any currency" costs a week, "euros only" costs nothing). A trade-off is a decision: write it down, with its reason.
 
-**What the agent forgets.** In a 2025 study, 45 % of AI-generated code samples failed security tests (Veracode). Asked for qualities, a model proposes relevant ones (Lima et al., 2025); not asked, it optimises for "it works on my screen".
+**What the agent forgets.** In a 2025 study, 45 % of AI-generated code samples failed security tests (Veracode). Asked for qualities, a model proposes relevant ones (Almonte et al., 2025); not asked, it optimises for "it works on my screen".
 
 ### How GSE-One solves it (CCSET11, concept only)
 
@@ -198,4 +198,4 @@ GSE-One: `§ 6 — Testing Strategy` (`§ 6.1 — Test Strategy Framework`, `§ 
 
 ## References
 
-Barr, Harman, McMinn, Shahbaz, Yoo (2015), *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5). · Bass, Clements, Kazman (2021), *Software Architecture in Practice*, 4th ed. · Boehm (1984), *Verifying and Validating Software Requirements and Design Specifications*, IEEE Software 1(1). · Boehm, Basili (2001), *Software Defect Reduction Top 10 List*, IEEE Computer 34(1). · Cheng et al. (2025), *Generative AI in Requirements Engineering: A Systematic Mapping Study*. · Cohn (2009), *Succeeding with Agile*. · Gilb (2005), *Competitive Engineering*. · Glinz (2007), *On Non-Functional Requirements*, RE'07. · ISO/IEC 25010:2023. · ISO/IEC/IEEE 29148:2018. · Lima et al. (2025), *Automated NFR Generation with LLMs*. · Myers, Sandler, Badgett (2011), *The Art of Software Testing*, 3rd ed. · North (2006), *Introducing BDD*. · Veracode (2025), *GenAI Code Security Report*. · Wake (2003), *INVEST in Good Stories*. · Zowghi, Coulin (2005), *Requirements Elicitation: A Survey of Techniques, Approaches, and Tools*.
+Barr, Harman, McMinn, Shahbaz, Yoo (2015), *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5). · Bass, Clements, Kazman (2021), *Software Architecture in Practice*, 4th ed. · Boehm (1984), *Verifying and Validating Software Requirements and Design Specifications*, IEEE Software 1(1). · Boehm, Basili (2001), *Software Defect Reduction Top 10 List*, IEEE Computer 34(1). · Cheng et al. (2026), *Generative AI for Requirements Engineering: A Systematic Literature Review*, Software: Practice and Experience 56(2). · Cohn (2009), *Succeeding with Agile*. · Gilb (2005), *Competitive Engineering*. · Glinz (2007), *On Non-Functional Requirements*, RE'07. · ISO/IEC 25010:2023. · ISO/IEC/IEEE 29148:2018. · Almonte, Boominathan, Nascimento (2025), *Automated Non-Functional Requirements Generation in Software Engineering with Large Language Models: A Comparative Study*, arXiv:2503.15248. · Myers, Sandler, Badgett (2011), *The Art of Software Testing*, 3rd ed. · North (2006), *Introducing BDD*. · Veracode (2025), *GenAI Code Security Report*. · Wake (2003), *INVEST in Good Stories*. · Zowghi, Coulin (2005), *Requirements Elicitation: A Survey of Techniques, Approaches, and Tools*.

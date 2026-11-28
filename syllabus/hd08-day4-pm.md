@@ -29,7 +29,7 @@ At the end of this half-day you can:
 
 **A release** is a tag on the exact commit delivered, a version number MAJOR.MINOR.PATCH (Semantic Versioning: MAJOR breaks what users rely on, MINOR adds, PATCH fixes) and a change log written for the people who use it.
 
-**Delivered is not finished** (ISO/IEC/IEEE 14764): corrective maintenance (fix a defect found in use), adaptive (follow a change of environment), perfective (improve), preventive (fix a weakness before it hurts). Most of a program's life is maintenance: write it for the next reader.
+**Delivered is not finished** (ISO/IEC/IEEE 14764): corrective maintenance (fix a defect found in use), adaptive (follow a change of environment), perfective (improve), preventive (fix a weakness before it hurts). A program is read and changed far longer than it is written: write it for the next reader.
 
 **Learn before the next cycle**: a retrospective (Derby & Larsen, 2006) asks what went well (keep it), what hurt (change it), and one action for the next cycle, with an owner. A lesson that is not written down is lost at the next session.
 
