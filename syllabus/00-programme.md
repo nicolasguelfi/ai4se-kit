@@ -343,7 +343,7 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 
 | Time | Session |
 |---|---|
-| 09:00 | Welcome, `tutor update`, `/gse-resume`, the quality kit (CI + coverage) from the starter tag `quality-kit` |
+| 09:00 | Welcome, `tutor update`, `/gse-resume`, check the quality kit (CI + coverage, merged from the starter on day 2) |
 | 09:15 | **E14 — Test strategy, production, review** (CCSET12 in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
 | 11:30 | Debrief: what you fix first, what you refuse |
 | 11:45 | **CCSET13 — Measuring quality** (30 min): lint, coverage, CI; exercise E15 |
