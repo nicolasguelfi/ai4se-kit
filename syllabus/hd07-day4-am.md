@@ -50,17 +50,17 @@ Yesterday's cycle CCSET12 (hd05): verification and validation, test levels, test
 
 *CCSET12 · Exercise E14 (P6)*
 
-**Goal:** The next feature, tested according to your strategy, then reviewed.
+**Goal:** The tasks of your sprint, tested according to your strategy, then reviewed.
 
 **Steps:**
 
 1. On paper, 5 lines: your test strategy for the next requirement — which levels, which edge cases.
 2. `/gse-tests`: compare with your strategy; accept or refuse at least one point.
-3. `/gse-produce`: read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
+3. `/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
 4. Part 2 (11:00): `/gse-review`; read the 3 most severe findings in `review.md`.
 5. Do you agree with the triage? Refuse at least one finding, with a written reason.
 
-**Done when:** The feature is produced, its tests are green, `review.md` exists, and your triage is noted with at least one reasoned refusal.
+**Done when:** Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted with at least one reasoned refusal.
 
 **Mid-point:** 10:05 — your test strategy is validated.
 
