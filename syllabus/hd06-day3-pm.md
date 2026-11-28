@@ -89,10 +89,10 @@ The cycle of day 2 (CCSET06), now with the method. A sprint is a cycle sized by 
 
 1. Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).
 2. Open `.gse/plan.yaml`: count the tasks and the complexity points.
-3. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task.
+3. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow, E16) and move the rest to the backlog.
 4. Compare with the `docs/plan.md` you wrote by hand on day 2.
 
-**Done when:** `/gse-status` shows a validated plan, and your change is noted in the tracking sheet.
+**Done when:** `/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.
 
 **If stuck:** Your tutor window → restart from the tag `p3-start` → raise your hand.
 
