@@ -314,7 +314,7 @@ validation and design test cases.
 | 13:30 | **E11 — Discover GSE-One on your CalcApp** (60 min): install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
 | 14:30 | **E12 — Plan the sprint with GSE-One** (45 min): collect → assess → plan, validate at the Gate |
 | 15:30 | **E13 — Requirements and design** (75 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
-| 16:45 | Push to GitHub, `/gse-pause`, hands-up quiz |
+| 16:45 | `/gse-pause`, push to GitHub, hands-up quiz |
 
 **Goals.** Use GSE-One on a real project; pass Gates with the grid (at least one change or
 refusal per activity); obtain a validated plan, requirements and design, traced together.
@@ -455,7 +455,7 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 | 13:15 | The sprint goes on (E20); deployment waves 3 (13:15) and 4 (14:00) |
 | 15:15 | The sprint goes on; **milestone**: the trainer validates plans and requirements, one by one |
 | 16:30 | Debrief: the milestone; the deployment (what got stuck, which log you read) |
-| 16:45 | Buffer: push, `/gse-pause` |
+| 16:45 | Buffer: `/gse-pause`, push |
 
 **Goals.** A validated plan and validated requirements, the first tasks produced, and
 everything that will not fit by tomorrow 11:30 moved to the backlog.

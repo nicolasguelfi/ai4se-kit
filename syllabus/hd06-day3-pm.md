@@ -11,7 +11,7 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 | 14:30 | 45 | E12 — Plan the sprint with GSE-One (recall 5, exercise 35, debrief 5) — cycle CCSET06, again |
 | 15:15 | 15 | Break |
 | 15:30 | 75 | E13 — Requirements and design (exercise 65, debrief 10) — cycles CCSET10 and CCSET11 |
-| 16:45 | 15 | Day close: push to GitHub, `/gse-pause`, hands-up quiz |
+| 16:45 | 15 | Day close: `/gse-pause`, push to GitHub, hands-up quiz |
 
 ## Learning goals
 
@@ -158,4 +158,4 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 5 — Previe
 4. Why should the expected result of a test not come from the code? — *A test that copies the code copies its bugs: take it from the requirement.*
 5. Which GSE-One file says where your project is? — *`.gse/status.yaml`, or simply `/gse-status`.*
 
-Before you leave: push to GitHub (`git push mine --all && git push mine --tags`), then `/gse-pause`.
+Before you leave: `/gse-pause` (it commits your GSE-One records), then push to GitHub (`git push mine --all && git push mine --tags`).

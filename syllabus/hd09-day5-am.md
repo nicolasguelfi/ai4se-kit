@@ -27,7 +27,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 CCSET16, deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models (E20, E21) · 11:00 the sprint goes on; deployment waves 1 and 2 (E19) · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; push, `/gse-pause`.
+**Today.** 09:15 CCSET16, deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models (E20, E21) · 11:00 the sprint goes on; deployment waves 1 and 2 (E19) · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
 
 **Back to your project.** Yesterday you framed it and started it in Lightweight mode. Pick it up where you stopped:
 

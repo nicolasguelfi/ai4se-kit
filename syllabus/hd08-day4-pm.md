@@ -147,7 +147,7 @@ GSE-One: `§ 3.1 — Orchestration & Session` (`/gse-go`, `--adopt`); `§ 8 — 
 4. A new browser version breaks the app: which kind of maintenance? — *Adaptive maintenance.*
 5. Your mini-project in one sentence? — *One user, one problem — if it takes more, reduce.*
 
-Before you leave: push both repositories, then `/gse-pause`.
+Before you leave: `/gse-pause`, then push both repositories.
 
 ## References
 
