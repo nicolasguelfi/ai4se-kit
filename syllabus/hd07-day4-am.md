@@ -5,11 +5,13 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Welcome: `tutor update`, `/gse-resume`, the quality kit |
+| 09:00 | 15 | Welcome: `tutor update`, `/gse-resume`, check the quality kit |
 | 09:15 | 120 | E14 — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — cycle CCSET12 in practice |
 | 10:45 | 15 | Break |
 | 11:30 | 15 | Debrief of the review triage |
 | 11:45 | 30 | CCSET13 — Measuring quality (theory 10, GSE-One 3, E15 12, debrief 5) |
+
+Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line, run that line; open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal; then `cd ~/ai4se/calcapp && opencode` and `/gse-resume`.
 
 ## Learning goals
 
@@ -20,20 +22,21 @@ At the end of this half-day you can:
 3. Read four quality signals (lint, tests, coverage, build) on your machine and in continuous integration.
 4. Say what coverage does not tell you.
 
-## Welcome: the quality kit
+## Welcome: the quality kit is already there
 
 ### Key ideas
 
-Bring the quality kit of the starter into your CalcApp first, so that every push of the morning runs lint, tests with coverage and the build on GitHub:
+You merged the quality kit of the starter on day 2 (`git merge origin/main`): every push to your own repository already runs lint, tests with coverage and the build on GitHub. Check it — stay on your branch, `ci.yml` is on every branch since day 2:
 
 ```bash
-git fetch origin --tags
-git checkout quality-kit -- .github/workflows/ci.yml
-npm install -D @vitest/coverage-v8@4.0.18
-npm pkg set scripts.test:coverage="vitest run --coverage"
-git add .github package.json package-lock.json
-git commit -m "ci: lint, tests with coverage, build" && git push mine --all
+cd ~/ai4se/calcapp
+ls .github/workflows        # ci.yml: the CI, merged from the starter on day 2
+npm run test:coverage       # the tests, then the coverage table
 ```
+
+*Or ask opencode:* "Check that this project has a CI workflow in .github/workflows and a test:coverage script, run the tests with coverage, and show me the result."
+
+Then open the Actions tab of your repository on GitHub: one CI run per push since day 3. No `ci.yml`? (only if you never merged `origin/main`): `git fetch origin && git merge --no-edit origin/main && npm ci`, then `git push mine --all`.
 
 `origin` is the course starter you cloned on day 2; `mine` is your own repository (day 3).
 
@@ -99,7 +102,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 *CCSET13 · Exercise E15*
 
-**Goal:** Three measures of the quality of your code (the quality kit was added at 09:00).
+**Goal:** Three measures of the quality of your code (the quality kit was checked at 09:00).
 
 **Steps:**
 
@@ -110,7 +113,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 **Done when:** The three numbers and the CI colour are written in the tracking sheet.
 
-**If stuck:** No CI run? The kit is not pushed: `git push mine --all`. Then your tutor window → raise your hand.
+**If stuck:** No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.
 
 **Debrief:** What does coverage not tell you? Hint: a file no test loads is not even listed. And are green tests a green build? (Each check sees a different thing.)
 
