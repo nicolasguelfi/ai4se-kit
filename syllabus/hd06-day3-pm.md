@@ -34,6 +34,7 @@ cd ~/ai4se/calcapp && git switch -c chore/gse-one main
 curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.5/install.sh \
   | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh
 cat .gse/registry      # prints .opencode
+cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md   # your tracking sheet, days 3-4
 git add . && git commit -m "chore: install GSE-One v0.93.5"
 git switch main && git merge --no-ff --no-edit chore/gse-one
 ```
@@ -48,7 +49,7 @@ The new files are part of your project: committed on a branch, merged into `main
 
 **Steps:**
 
-1. `cd ~/ai4se/calcapp` (since yesterday `main` holds your v0.1); install GSE-One on a branch merged into `main` (commands just before this sheet; same install command as day 1, installation step 5).
+1. `cd ~/ai4se/calcapp` (since yesterday `main` holds your v0.1); install GSE-One on a branch merged into `main` (commands just before this sheet; same install command as day 1, installation step 5); the same commands copy your [tracking sheet](tracking-sheet.md) to `docs/tracking.md`.
 2. Start `opencode`, type `/gse-go`, answer the profile questions in plain language.
 3. At the mode Gate choose Full; apply the 3-question grid and write your answers in the tracking sheet.
 4. Open `.gse/profile.yaml` (do you recognise yourself?) and `.gse/status.yaml`, then run `/gse-status`.

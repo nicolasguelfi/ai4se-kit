@@ -1,0 +1,113 @@
+# Tracking sheet — days 3 and 4 (CalcApp under GSE-One)
+
+*Content licensed CC BY 4.0.*
+
+The sheets of days 3 and 4 ask you to note your decisions "in the tracking sheet". This is that sheet.
+Copy it into your CalcApp at the start of E11 — the GSE-One install commands of E11 (hd06) do it for you, on the
+branch `chore/gse-one`, before the install commit. Fill it as you go; it is committed with the rest of your work.
+The trainer reads it in your GitHub repository (it is public: write no key, no password, no client data).
+
+The copy command alone, if you need it again (the same in Windows (WSL), Ubuntu and macOS):
+
+```bash
+cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md ~/ai4se/calcapp/docs/tracking.md
+```
+
+*Or ask opencode:* "Copy ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md to docs/tracking.md in this project; do not change it."
+
+## The 3-question grid (at every Gate)
+
+A Gate is a point where GSE-One stops and asks you to decide. Before you answer, ask yourself:
+
+1. Do I understand what is proposed?
+2. What do I lose if it is wrong?
+3. Would I have chosen differently?
+
+Rule of the course: **at least one change or one refusal per activity**. A Gate you always accept is not a Gate.
+
+## Day 3 afternoon
+
+### E11 — Discover GSE-One on your CalcApp
+
+| Gate | What GSE-One proposed | My answers to the 3 questions | My choice |
+|---|---|---|---|
+| Mode | | | |
+| Commit straight on `main` (guardrail) | | | |
+
+### E12 — Plan the sprint
+
+| Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
+|---|---|---|---|
+| Sprint plan | | | |
+
+Tasks in `.gse/plan.yaml`: ___ — complexity points: ___
+
+### E13 — Requirements and design
+
+| Activity | What GSE-One proposed | My change or my refusal, and why |
+|---|---|---|
+| `/gse-reqs` | | |
+| My measurable non-functional requirement | | |
+| `/gse-design` (Gate) | | |
+| `/gse-preview` | | |
+
+## Day 4 morning
+
+### E14 — Test strategy, production, review
+
+My test strategy on paper (5 lines): levels, edge cases.
+
+```text
+
+
+
+
+```
+
+| Activity | What GSE-One proposed | My change or my refusal, and why |
+|---|---|---|
+| `/gse-tests` | | |
+| `/gse-produce` (the failing acceptance test: is it my requirement?) | | |
+| `/gse-review` | | |
+
+**My reasoned refusal of a review finding** (at least one):
+
+| Finding (RVW-…) | Severity | Why I refuse it |
+|---|---|---|
+| | | |
+
+### E15 — Measure your CalcApp
+
+| Measure | Command | My result |
+|---|---|---|
+| Lint problems | `npm run lint` | |
+| Coverage (statements) | `npm run test:coverage` | |
+| Source files missing from the coverage table | `npm run test:coverage` | |
+| Colour of the last CI run | GitHub, tab Actions | green / red |
+| `/gse-health` compared with my numbers | `/gse-health` | |
+
+## Day 4 afternoon
+
+### E16 — Full cycle and continuity
+
+| Activity | What GSE-One proposed | My change or my refusal, and why |
+|---|---|---|
+| `/gse-fix` (2 findings) | | |
+| `/gse-deliver` — merge strategy (Gate) | | |
+| `/gse-compound` | | |
+
+**My own lesson** (also added in the capitalisation file):
+
+```text
+
+```
+
+### E17 — My project card
+
+The card itself goes in `docs/project.md` of the mini-project. Here, only:
+
+| Item | My answer |
+|---|---|
+| Mini-project repository address | |
+| Trainer's verdict | green / reduce |
+| What I reduced, if "reduce" | |
