@@ -52,11 +52,19 @@ From `p5-start` on (GSE-One installed), **do not merge `origin/main`**: it confl
 
 From `p3-start` on (day 3), GSE-One takes `main` as the reference: restart on `main`, not
 on `mywork` — `git switch -C main p3-start` instead of `git checkout -b mywork j2-start`.
-Exception, `p7-start`: the sprint work sits on the sprint branch, so restart with
-`git switch -C gse/sprint-01/integration p7-start` then `git branch -f main p6-start`
-(`/gse-deliver` then merges the sprint into `main`).
+Exception, `p7-start`: the sprint work sits on the sprint branches, each saved by a tag
+`p7-branch/<branch name>`. Restart with `git switch -C main p7-start` instead of the `git checkout -b` line,
+then recreate the sprint branches (`/gse-deliver` then merges the sprint into `main`):
 
-The tags `p5-start`, `p6-start` and `p7-start` carry no learner profile. Before `/gse-go`
+```sh
+for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
+git branch --list 'gse/*'          # the sprint branches are back
+```
+
+Then copy your profile (below) and run `/gse-go`: the tag carries no checkpoint, so `/gse-resume`
+answers "No checkpoint found"; `/gse-go` finds the next step of your sprint (fix, then delivery).
+
+The tags `p5-start`, `p6-start`, `p7-start` and `p7-branch/*` carry no learner profile. Before `/gse-go`
 (or `/gse-resume`), copy your own from your old folder: `cp ../calcapp-old/.gse/profile.yaml .gse/`.
 Otherwise GSE-One asks you the profile questions again.
 
