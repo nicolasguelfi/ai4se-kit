@@ -51,12 +51,13 @@ At the end of this half-day you can:
 **Steps:**
 
 1. `/gse-fix` on 2 findings, regression test first.
-2. `/gse-deliver`: choose the merge strategy at the Gate and justify it.
-3. `/gse-compound`: read the lessons captured, add your own.
-4. `/gse-health`: compare with this morning.
-5. Continuity: note an idea with `/gse-backlog`; `/gse-pause`, close opencode, reopen it, `/gse-resume`.
+2. Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One records each decision). `/gse-deliver` refuses a task that still has open findings with no decision.
+3. `/gse-deliver`: choose the merge strategy at the Gate and justify it.
+4. `/gse-compound`: read the lessons captured, add your own.
+5. `/gse-health`: compare with this morning.
+6. Continuity: note an idea with `/gse-backlog`; `/gse-pause`, close opencode, reopen it, `/gse-resume`.
 
-**Done when:** The feature is on `main`; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.
+**Done when:** `/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.
 
 **Mid-point:** 14:00 — the delivery is done.
 
