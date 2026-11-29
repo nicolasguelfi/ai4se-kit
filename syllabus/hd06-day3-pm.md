@@ -43,7 +43,7 @@ The new files are part of your project: committed on a branch, merged into `main
 
 ### Exercise — Discover GSE-One on Your CalcApp (13:30 · 50 min)
 
-*CCSET09 · Exercise E11 (P1)*
+*Defining your GenSEM, now with GSE-One*
 
 **Goal:** Bring your CalcApp under GSE-One and pass your first Gate.
 
@@ -81,7 +81,7 @@ The cycle of day 2 (CCSET06), now with the method. A sprint is a cycle sized by 
 
 ### Exercise — Plan the Sprint with GSE-One (14:35 · 35 min)
 
-*CCSET06 again, now with GSE-One · Exercise E12 (P3)*
+*Technical planning, now with GSE-One*
 
 **Goal:** A sprint plan you validated, with at least one change of your own.
 
@@ -89,7 +89,7 @@ The cycle of day 2 (CCSET06), now with the method. A sprint is a cycle sized by 
 
 1. Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).
 2. Open `.gse/plan.yaml`: count the tasks and the complexity points.
-3. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow, E16) and move the rest to the backlog.
+3. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog.
 4. Compare with the `docs/plan.md` you wrote by hand on day 2.
 
 **Done when:** `/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.
@@ -120,7 +120,7 @@ This morning's cycles CCSET10 and CCSET11 in practice. `/gse-reqs` starts with a
 
 ### Exercise — Requirements and Design (15:30 · 65 min)
 
-*CCSET10 and CCSET11 · Exercise E13 (P5)*
+*Requirements elicitation and non-functional requirements*
 
 **Goal:** The functional and non-functional requirements of CalcApp's next version, then a validated design.
 

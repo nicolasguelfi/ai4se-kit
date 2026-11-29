@@ -41,7 +41,7 @@ One line of notes per project you visit. Kind and precise: the same grid will be
 
 ### Exercise — Gallery Demo (Day 6 · 13:45 · 15 min + 14:00 · 90 min)
 
-*All cycles · Exercise E24*
+*All topics*
 
 **Goal:** Show your approach in 5 to 7 minutes, and test the projects of the others.
 
@@ -58,7 +58,7 @@ One line of notes per project you visit. Kind and precise: the same grid will be
 
 **If stuck:** The app breaks during the demo? Show the requirements, the tests and the release notes instead: the process is what is judged.
 
-**Debrief:** Which GSE moment did you see most often? Which project would you use tomorrow? (Taken up in E25.)
+**Debrief:** Which GSE moment did you see most often? Which project would you use tomorrow? (Taken up in the lessons learned.)
 
 ### Frequent errors
 
@@ -76,7 +76,7 @@ One line of notes per project you visit. Kind and precise: the same grid will be
 
 ### Exercise — Lessons Learned and Monday Morning (Day 6 · 15:45 · 50 min)
 
-*All cycles · Exercise E25*
+*All topics*
 
 **Goal:** What you keep, change or drop, and one first concrete step at work.
 

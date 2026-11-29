@@ -48,7 +48,7 @@ Yesterday's cycle CCSET12 (hd05): verification and validation, test levels, test
 
 ### Exercise — Test Strategy, Production, Review (09:25 · 80 min + 11:00 · 30 min)
 
-*CCSET12 · Exercise E14 (P6)*
+*Verification and validation*
 
 **Goal:** The tasks of your sprint, tested according to your strategy, then reviewed.
 
@@ -100,7 +100,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 ### Exercise — Measure Your CalcApp (11:58 · 12 min)
 
-*CCSET13 · Exercise E15*
+*Measuring quality*
 
 **Goal:** Three measures of the quality of your code (the quality kit was checked at 09:00).
 

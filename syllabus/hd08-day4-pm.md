@@ -44,7 +44,7 @@ At the end of this half-day you can:
 
 ### Exercise — Full Cycle and Continuity (13:30 · 60 min)
 
-*CCSET14 · Exercise E16 (P7)*
+*Delivery, maintenance, capitalisation*
 
 **Goal:** Close the sprint loop, and know how to pick your work up again.
 
@@ -92,7 +92,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 ### Exercise — Your Project Card (15:20 · 25 min)
 
-*CCSET15 · Exercise E17*
+*Framing a project*
 
 **Goal:** A mini-project you can finish in a day and a half.
 
@@ -111,7 +111,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 ### Exercise — Start Your Mini-Project in Lightweight Mode (15:45 · 45 min)
 
-*CCSET15 · Exercise E18*
+*Framing a project*
 
 **Goal:** Your mini-project started under GSE-One and validated by the trainer.
 

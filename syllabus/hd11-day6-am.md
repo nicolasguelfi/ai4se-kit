@@ -61,13 +61,13 @@ Saying your limits yourself is part of the delivery.
 
 ### Exercise — Deliver, Then Freeze (Day 6 · 11:30 · 45 min)
 
-*CCSET08 and CCSET14 · Exercise E22*
+*Code review, living documentation, delivery*
 
 **Goal:** A version you can present, honest about its limits.
 
 **Steps:**
 
-1. From 11:00, the last task of your sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder for E23).
+1. From 11:00, the last task of your sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder, filled in by the audit of sheet « Audit Your Project »).
 2. 11:30, `/gse-deliver`: its integrity check lists at most 5 findings; a HIGH one stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
 3. Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, `git tag demo main`, `git push origin demo`.
 4. 12:00, freeze: no more change to the app's code. Rehearse your demo, step by step.
@@ -114,7 +114,7 @@ GSE-One: `§ 13.2 — Lightweight Mode` (minimal integrity check at delivery); `
 
 ### Exercise — Audit Your Project (Day 6 · 12:15 · 30 min)
 
-*CCSET03 applied · Exercise E23*
+*The AI Act and practical rules, on your project*
 
 **Goal:** Check your own project against the AI Act, licences, secrets and personal data.
 

@@ -115,19 +115,19 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 ### Exercise — Your Mini-Project Sprint (Day 5 · 09:45 → day 6 · 11:30)
 
-*All cycles · Exercise E20 (your mini-project, Lightweight mode)*
+*All topics, on your mini-project (Lightweight mode)*
 
 **Goal:** Apply the loop you learned, on your own, in Lightweight mode: plan → requirements → production → delivery.
 
 **Steps:**
 
-1. `/gse-plan`: a sprint of 8 to 10 complexity points; its last task, day 6 from 11:00, the empty-shell hunt and the README (sheet E22). What does not fit goes to the backlog (`/gse-backlog`).
-2. `/gse-reqs`: 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet E21: you run it on two models).
+1. `/gse-plan`: a sprint of 8 to 10 complexity points; its last task, day 6 from 11:00, the empty-shell hunt and the README (sheet « Deliver, Then Freeze », day 6). What does not fit goes to the backlog (`/gse-backlog`).
+2. `/gse-reqs`: 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models).
 3. Show your plan and requirements to the trainer: day 5, 15:15-16:30, one by one.
 4. `/gse-produce`, task by task: each task on its branch, its acceptance test first (taken from the Given/When/Then of `reqs.md`, seen failing), then the code, its tests run. Lightweight has no `/gse-tests` step: a minimal test strategy is generated for you.
 5. At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.
 6. Every evening: `/gse-pause`, then `git push --all origin`.
-7. Day 6, 11:30: first delivery with `/gse-deliver` (sheet E22).
+7. Day 6, 11:30: first delivery with `/gse-deliver` (sheet « Deliver, Then Freeze »).
 
 **Done when:** Day 5, 16:30: requirements and plan validated by the trainer. Day 6, 11:30: the first delivery is on `main`.
 
@@ -139,7 +139,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 ### Exercise — Compare Two Models (Day 5 · 09:45 · 60 min, with the plan)
 
-*CCSET05 and CCSET10 · Exercise E21*
+*Driving an agent and requirements elicitation*
 
 **Goal:** Keep the better version of your requirements, by giving the same instruction to two models.
 
@@ -176,7 +176,7 @@ Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, wh
 
 ### Exercise — Deploy CalcApp (Day 5 · waves of 5 learners, 11:00-14:45 · 35-45 min per wave)
 
-*CCSET16 · Exercise E19*
+*Deployment*
 
 **Goal:** CalcApp online at its own address, to learn the path before your project.
 
