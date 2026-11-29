@@ -19,7 +19,7 @@ Lightweight mode (your mini-project) keeps plan → requirements → production 
 
 - A sprint is finished after **delivery**, then **capitalisation** (`/gse-compound`).
 - Modes: **CalcApp in Full**, **your mini-project in Lightweight**.
-- One command form in opencode: `/gse-…` (the GSE-One documentation writes `/gse:…`, the Claude Code form).
+- GSE-One commands in opencode: `/gse-…` (the GSE-One documentation writes `/gse:…`, the Claude Code form).
 - At every **Gate**, three questions: *Do I understand what is proposed? What do I lose if it is wrong? Would I have chosen differently?* — and at least one change or one refusal per activity, noted in the tracking sheet.
 
 ## Back — when the agent drifts
