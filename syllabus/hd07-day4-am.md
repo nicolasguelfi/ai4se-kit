@@ -6,10 +6,10 @@
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 09:00 | 15 | Welcome: `tutor update`, `/gse-resume`, check the quality kit |
-| 09:15 | 120 | E14 — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — cycle CCSET12 in practice |
+| 09:15 | 120 | Exercise — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — cycle CCSET12 in practice |
 | 10:45 | 15 | Break |
 | 11:30 | 15 | Debrief of the review triage |
-| 11:45 | 30 | CCSET13 — Measuring quality (theory 10, GSE-One 3, E15 12, debrief 5) |
+| 11:45 | 30 | CCSET13 — Measuring quality (theory 10, GSE-One 3, exercise 12, debrief 5) |
 
 Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line, run that line; open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal; then `cd ~/ai4se/calcapp && opencode` and `/gse-resume`.
 

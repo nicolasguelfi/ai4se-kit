@@ -8,9 +8,9 @@
 | 09:00 | 15 | Welcome: `tutor update`, `/gse-resume` on your mini-project |
 | 09:15 | 20 | CCSET16 — Deployment (theory) |
 | 09:35 | 10 | CCSET16 — How GSE-One solves it; how we deploy in this course |
-| 09:45 | 60 | Your mini-project sprint (E20): the plan, then the requirements on two models (E21) |
+| 09:45 | 60 | Your mini-project sprint: the plan, then the requirements on two models |
 | 10:45 | 15 | Break |
-| 11:00 | 75 | The sprint goes on (E20); deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer (E19) |
+| 11:00 | 75 | The sprint goes on; deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer |
 | 12:15 | 60 | Lunch |
 
 ## Learning goals
@@ -27,7 +27,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 CCSET16, deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models (E20, E21) · 11:00 the sprint goes on; deployment waves 1 and 2 (E19) · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
+**Today.** 09:15 CCSET16, deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
 
 **Back to your project.** Yesterday you framed it and started it in Lightweight mode. Pick it up where you stopped:
 
@@ -95,7 +95,7 @@ HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~/ai4se/gensem/gse-one/src/activities/deploy.md` (Phase 6 — Deploy Application). Glossary: container, image, Dockerfile, environment variable, secret, logs, health check, rollback.
 
-## Your mini-project sprint (E20, E21)
+## Your mini-project sprint
 
 ### Key ideas
 
@@ -168,7 +168,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 GSE-One: `§ 13.2 — Lightweight Mode`; `§ 8 — Complexity Budget`; `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-produce`); `§ 3.4 — Backlog`. Glossary: Lightweight mode, complexity budget, backlog, requirement, acceptance criteria, devil's advocate.
 
-## Deployment waves (E19)
+## Deployment waves
 
 ### Key ideas
 

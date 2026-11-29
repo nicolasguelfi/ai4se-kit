@@ -7,10 +7,10 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:30 | 60 | E11 — Discover GSE-One on your CalcApp (exercise 50, debrief 10) — cycle CCSET09 |
-| 14:30 | 45 | E12 — Plan the sprint with GSE-One (recall 5, exercise 35, debrief 5) — cycle CCSET06, again |
+| 13:30 | 60 | Exercise — Discover GSE-One on your CalcApp (exercise 50, debrief 10) — cycle CCSET09 |
+| 14:30 | 45 | Exercise — Plan the sprint with GSE-One (recall 5, exercise 35, debrief 5) — cycle CCSET06, again |
 | 15:15 | 15 | Break |
-| 15:30 | 75 | E13 — Requirements and design (exercise 65, debrief 10) — cycles CCSET10 and CCSET11 |
+| 15:30 | 75 | Exercise — Requirements and design (exercise 65, debrief 10) — cycles CCSET10 and CCSET11 |
 | 16:45 | 15 | Day close: `/gse-pause`, push to GitHub, hands-up quiz |
 
 ## Learning goals
@@ -67,7 +67,7 @@ The new files are part of your project: committed on a branch, merged into `main
 
 - `/gse-go` is not recognised → opencode was started before the install, or in another folder: quit, `cd ~/ai4se/calcapp`, restart `opencode`.
 - The agent proposes to commit on `main` → refuse. GSE-One itself refuses at a Gate and offers safe paths (a branch, …); its hook blocks the commit only if the agent tries anyway. Work on the task branches GSE-One creates: `main` only receives their merges.
-- You accept every Gate without reading → apply the grid; a Gate you always accept is not a Gate. GSE-One's coach notices it too (see the real case after E12).
+- You accept every Gate without reading → apply the grid; a Gate you always accept is not a Gate. GSE-One's coach notices it too (see the real case after this exercise).
 
 ### Links
 

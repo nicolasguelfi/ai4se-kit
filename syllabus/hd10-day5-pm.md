@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 105 | The sprint goes on (E20); deployment waves 3 (13:15) and 4 (14:00) (E19, hd09) |
+| 13:15 | 105 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) (sheet « Deploy CalcApp », hd09) |
 | 15:00 | 15 | Break |
 | 15:15 | 75 | The sprint goes on; milestone: the trainer validates plans and requirements, one by one |
 | 16:30 | 15 | Debrief: the milestone, the deployment (cycle 16) |
@@ -20,13 +20,13 @@ At the end of this half-day you can:
 3. Defend your plan and requirements in two minutes.
 4. Say what got stuck in a deployment, and which log you read first.
 
-## The sprint goes on (E20)
+## The sprint goes on
 
 ### Key ideas
 
 **This afternoon.** 13:15 the sprint goes on, deployment waves 3 (13:15) and 4 (14:00) · 15:00 break · 15:15 the sprint goes on while the trainer validates plans and requirements, one by one · 16:30 milestone and debrief: the day, the deployment · 16:45 `/gse-pause`, push, buffer.
 
-The steps are those of sheet E20 (hd09): `/gse-produce` task by task, each task on its branch, its tests run; the 3-question grid at every Gate; extra ideas to `/gse-backlog`.
+The steps are those of sheet « Your Mini-Project Sprint » (hd09): `/gse-produce` task by task, each task on its branch, its tests run; the 3-question grid at every Gate; extra ideas to `/gse-backlog`.
 
 ## Milestone: plan and requirements
 

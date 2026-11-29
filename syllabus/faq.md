@@ -104,7 +104,7 @@ will not fit before the next milestone to the backlog (`/gse-backlog`) — day 5
 and requirements, day 6 11:30 first delivery. A small product that works is the goal.
 Then your tutor window, then raise your hand.
 
-## 18. Two models give different requirements (exercise E21)
+## 18. Two models give different requirements (exercise « Compare Two Models »)
 Expected. Compare the structure, not the words: how many requirements, how many testable,
 which non-functional requirement is missing, which questions were asked, what it cost.
 Keep the better version, and say why in the tracking sheet.

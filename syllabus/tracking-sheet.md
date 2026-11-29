@@ -3,7 +3,7 @@
 *Content licensed CC BY 4.0.*
 
 The sheets of days 3 and 4 ask you to note your decisions "in the tracking sheet". This is that sheet.
-Copy it into your CalcApp at the start of E11 — the GSE-One install commands of E11 (hd06) do it for you, on the
+Copy it into your CalcApp at the start of the exercise « Discover GSE-One on Your CalcApp » — its GSE-One install commands (hd06) do it for you, on the
 branch `chore/gse-one`, before the install commit. Fill it as you go; it is committed with the rest of your work.
 The trainer reads it in your GitHub repository (it is public: write no key, no password, no client data).
 
@@ -27,14 +27,14 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 ## Day 3 afternoon
 
-### E11 — Discover GSE-One on your CalcApp
+### Exercise — Discover GSE-One on your CalcApp
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My choice |
 |---|---|---|---|
 | Mode | | | |
 | Commit straight on `main` (guardrail) | | | |
 
-### E12 — Plan the sprint
+### Exercise — Plan the sprint
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 Tasks in `.gse/plan.yaml`: ___ — complexity points: ___
 
-### E13 — Requirements and design
+### Exercise — Requirements and design
 
 | Activity | What GSE-One proposed | My change or my refusal, and why |
 |---|---|---|
@@ -53,7 +53,7 @@ Tasks in `.gse/plan.yaml`: ___ — complexity points: ___
 
 ## Day 4 morning
 
-### E14 — Test strategy, production, review
+### Exercise — Test strategy, production, review
 
 My test strategy on paper (5 lines): levels, edge cases.
 
@@ -76,7 +76,7 @@ My test strategy on paper (5 lines): levels, edge cases.
 |---|---|---|
 | | | |
 
-### E15 — Measure your CalcApp
+### Exercise — Measure your CalcApp
 
 | Measure | Command | My result |
 |---|---|---|
@@ -88,7 +88,7 @@ My test strategy on paper (5 lines): levels, edge cases.
 
 ## Day 4 afternoon
 
-### E16 — Full cycle and continuity
+### Exercise — Full cycle and continuity
 
 | Activity | What GSE-One proposed | My change or my refusal, and why |
 |---|---|---|
@@ -102,7 +102,7 @@ My test strategy on paper (5 lines): levels, edge cases.
 
 ```
 
-### E17 — My project card
+### Exercise — My project card
 
 The card itself goes in `docs/project.md` of the mini-project. Here, only:
 

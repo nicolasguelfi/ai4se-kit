@@ -311,9 +311,9 @@ validation and design test cases.
 
 | Time | Session |
 |---|---|
-| 13:30 | **E11 — Discover GSE-One on your CalcApp** (60 min): install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
-| 14:30 | **E12 — Plan the sprint with GSE-One** (45 min): collect → assess → plan, validate at the Gate |
-| 15:30 | **E13 — Requirements and design** (75 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
+| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (60 min): install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
+| 14:30 | **Exercise — Plan the sprint with GSE-One** (45 min): collect → assess → plan, validate at the Gate |
+| 15:30 | **Exercise — Requirements and design** (75 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
 | 16:45 | `/gse-pause`, push to GitHub, hands-up quiz |
 
 **Goals.** Use GSE-One on a real project; pass Gates with the grid (at least one change or
@@ -344,9 +344,9 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, `tutor update`, `/gse-resume`, check the quality kit (CI + coverage, merged from the starter on day 2) |
-| 09:15 | **E14 — Test strategy, production, review** (CCSET12 in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
+| 09:15 | **Exercise — Test strategy, production, review** (CCSET12 in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
 | 11:30 | Debrief: what you fix first, what you refuse |
-| 11:45 | **CCSET13 — Measuring quality** (30 min): lint, coverage, CI; exercise E15 |
+| 11:45 | **CCSET13 — Measuring quality** (30 min): lint, coverage, CI; exercise « Measure Your CalcApp » |
 
 **Goals.** Let the method drive test strategy, production and review, checked against your
 own strategy; read a review report critically; get an objective quality signal instead of
@@ -376,10 +376,10 @@ the agent's word.
 
 | Time | Session |
 |---|---|
-| 13:15 | **CCSET14 — Delivery, maintenance, capitalisation**: theory, then **E16 — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
+| 13:15 | **CCSET14 — Delivery, maintenance, capitalisation**: theory, then **Exercise — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
 | 14:30 | Debrief |
-| 15:00 | **CCSET15 — Framing a project**: theory, then **E17 — Your project card** |
-| 15:45 | **E18 — Start your mini-project** in **Lightweight** mode; the trainer validates each card ("green" or "reduce") |
+| 15:00 | **CCSET15 — Framing a project**: theory, then **Exercise — Your project card** |
+| 15:45 | **Exercise — Start your mini-project** in **Lightweight** mode; the trainer validates each card ("green" or "reduce") |
 | 16:30 | Push both repositories, debrief, hands-up quiz |
 | 16:45 | Buffer |
 
@@ -415,8 +415,8 @@ checkpoints (see [recovery](recovery.md)).
 |---|---|
 | 09:00 | Welcome, `tutor update`, `/gse-resume` on your mini-project |
 | 09:15 | **CCSET16 — Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
-| 09:45 | **E20 — Your mini-project sprint**: the plan, then the requirements, compared on two models (**E21**) |
-| 11:00 | The sprint goes on; **E19 — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
+| 09:45 | **Exercise — Your mini-project sprint**: the plan, then the requirements, compared on two models (**Exercise — Compare two models**) |
+| 11:00 | The sprint goes on; **Exercise — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
 start your own sprint in Lightweight mode; compare two models with a grid rather than by feel.
@@ -429,15 +429,15 @@ start your own sprint in Lightweight mode; compare two models with a grid rather
 - Lightweight sprint: plan → requirements → production → delivery, 8-10 points, extra ideas in the backlog.
 - Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
-**Activities.** E20 (plan and requirements, from 09:45); E21 (the same `/gse-reqs` on
-two models, 60 min with the plan); E19 when your wave is called (steps given with the
+**Activities.** Your mini-project sprint (plan and requirements, from 09:45); Compare two models (the same `/gse-reqs` on
+two models, 60 min with the plan); Deploy CalcApp when your wave is called (steps given with the
 sheet once the deployment server is chosen).
 
 **Artefacts produced.** Mini-project `.gse/plan.yaml` and `docs/sprints/sprint-01/reqs.md`;
 your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 
 **Commands met.** `/gse-resume` · `/gse-plan` · `/gse-reqs` · `/gse-backlog` · `/models` (opencode) ·
-`/gse-deploy` (E19) · `git push --all origin`.
+`/gse-deploy` (Deploy CalcApp) · `git push --all origin`.
 
 **Recovery tag(s).** None for the mini-project: it is your own. Stuck → tutor window
 (`tutor add ~/path/to/your-project` if the project is outside `~/ai4se`), the back of the orientation page, the trainer.
@@ -452,7 +452,7 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 
 | Time | Session |
 |---|---|
-| 13:15 | The sprint goes on (E20); deployment waves 3 (13:15) and 4 (14:00) |
+| 13:15 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) |
 | 15:15 | The sprint goes on; **milestone**: the trainer validates plans and requirements, one by one |
 | 16:30 | Debrief: the milestone; the deployment (what got stuck, which log you read) |
 | 16:45 | Buffer: `/gse-pause`, push |
@@ -486,9 +486,9 @@ everything that will not fit by tomorrow 11:30 moved to the backlog.
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, `tutor update`, `/gse-resume` |
-| 09:15 | Finish the sprint (E20); from 11:00, its last task: hunt the empty shells, README project card and known limits |
-| 11:30 | **E22 — Deliver** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
-| 12:15 | **E23 — Audit your project** (cycle CCSET03 applied): AI Act, licences, secrets, personal data |
+| 09:15 | Finish the sprint; from 11:00, its last task: hunt the empty shells, README project card and known limits |
+| 11:30 | **Exercise — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
+| 12:15 | **Exercise — Audit your project** (cycle CCSET03 applied): AI Act, licences, secrets, personal data |
 
 **Goals.** Deliver something that really works; say honestly what is real and what is a
 placeholder; look at your own project through law, licences, security and data.
@@ -496,7 +496,7 @@ placeholder; look at your own project through law, licences, security and data.
 **Key notions.**
 - Lightweight delivery: a minimal integrity check (devil's advocate, at most 5 findings); a HIGH finding stops the merge until you decide.
 - README = last task of the sprint (from 11:00), through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
-- Freeze: after 12:00 no more change to the app's code (only the README, E23); rehearse the demo. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
+- Freeze: after 12:00 no more change to the app's code (only the README and the audit of your project); rehearse the demo. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
 - README project card: pitch, how to run it, live address, known limits.
 - AI Act risk level and transparency; licences of your code and dependencies; no secret in the git history; personal data kept to the minimum.
 
@@ -522,10 +522,10 @@ project card, known limits, and "Ethics and compliance".
 
 | Time | Session |
 |---|---|
-| 13:45 | Prepare your demo (E24); the trainer checks the final repositories |
+| 13:45 | Prepare your demo (exercise « Gallery Demo »); the trainer checks the final repositories |
 | 14:00 | **Gallery, rotation 1** — half of the group presents at their laptop, the other half visits |
 | 14:45 | **Gallery, rotation 2** — roles swap |
-| 15:45 | **E25 — Lessons learned** in groups: keep, change, drop |
+| 15:45 | **Exercise — Lessons learned** in groups: keep, change, drop |
 | 16:15 | Your "Monday morning" plan |
 | 16:35 | Final questionnaire (link given in class) |
 | 16:50 | Certificates, resources |

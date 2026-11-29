@@ -190,7 +190,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 11 — Decis
 - Test runs leave evidence; delivery is blocked while a requirement's tests have not passed.
 - `/gse-review` is the static side: several read-only reviewers launched together, all their reports awaited, findings ranked HIGH / MEDIUM / LOW.
 
-*Tomorrow morning: exercise E14 (hd07).*
+*Tomorrow morning: exercise « Test Strategy, Production, Review » (hd07).*
 
 ### Links
 

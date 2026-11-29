@@ -5,10 +5,10 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 75 | CCSET14 — Delivery, maintenance, capitalisation (theory 12, GSE-One 3, E16 60) |
-| 14:30 | 15 | Debrief of E16 |
+| 13:15 | 75 | CCSET14 — Delivery, maintenance, capitalisation (theory 12, GSE-One 3, exercise 60) |
+| 14:30 | 15 | Debrief of the exercise |
 | 14:45 | 15 | Break |
-| 15:00 | 90 | CCSET15 — Framing a project (theory 15, GSE-One 5, E17 25, E18 45) |
+| 15:00 | 90 | CCSET15 — Framing a project (theory 15, GSE-One 5, project card 25, start in Lightweight mode 45) |
 | 16:30 | 15 | Push both repositories, debrief, hands-up quiz |
 | 16:45 | 15 | Buffer |
 

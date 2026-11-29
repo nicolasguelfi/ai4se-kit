@@ -6,11 +6,11 @@
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 09:00 | 15 | Welcome: `tutor update`, `/gse-resume` |
-| 09:15 | 75 | Finish the sprint (E20) |
+| 09:15 | 75 | Finish the sprint |
 | 10:30 | 15 | Break |
-| 10:45 | 45 | Finish the sprint; from 11:00, its last task: empty shells and README (E22, step 1) |
-| 11:30 | 45 | E22 — Deliver and tag `demo` (11:30), then freeze: rehearse your demo (12:00) |
-| 12:15 | 30 | E23 — Audit your project (cycle CCSET03 applied) |
+| 10:45 | 45 | Finish the sprint; from 11:00, its last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
+| 11:30 | 45 | Exercise — Deliver and tag `demo` (11:30), then freeze: rehearse your demo (12:00) |
+| 12:15 | 30 | Exercise — Audit your project (cycle CCSET03 applied) |
 | 12:45 | 60 | Lunch |
 
 ## Learning goals
@@ -26,11 +26,11 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 finish the sprint (E20); from 11:00, its last task: empty shells, README · 11:30 deliver, tag `demo`; 12:00 freeze: rehearse your demo (E22) · 12:15 audit your project: AI Act, licences, secrets, data (E23) · 13:45 prepare your demo; gallery in two rotations, 14:00 and 14:45 (E24) · 15:45 lessons learned; your Monday-morning plan (E25) · 16:35 final questionnaire, certificates, resources. First: `~/ai4se/ai4se-kit/tutor update` in the tutor window, then `/gse-resume` in your project.
+**Today.** 09:15 finish the sprint; from 11:00, its last task: empty shells, README · 11:30 deliver, tag `demo`; 12:00 freeze: rehearse your demo · 12:15 audit your project: AI Act, licences, secrets, data · 13:45 prepare your demo; gallery in two rotations, 14:00 and 14:45 · 15:45 lessons learned; your Monday-morning plan · 16:35 final questionnaire, certificates, resources. First: `~/ai4se/ai4se-kit/tutor update` in the tutor window, then `/gse-resume` in your project.
 
-**Until 11:30: finish, do not start.** Finish the task in progress; start a new one only if it fits. **From 11:00, the last task**: hunt the empty shells, write the README project card (sheet E22). `/gse-status`: what is left? Move what will not make it to the backlog. Every task's tests green before the delivery. Note the moments you will show this afternoon: a Gate you changed, a finding, a refusal. A small thing that works beats a big one that does not run.
+**Until 11:30: finish, do not start.** Finish the task in progress; start a new one only if it fits. **From 11:00, the last task**: hunt the empty shells, write the README project card (sheet « Deliver, Then Freeze »). `/gse-status`: what is left? Move what will not make it to the backlog. Every task's tests green before the delivery. Note the moments you will show this afternoon: a Gate you changed, a finding, a refusal. A small thing that works beats a big one that does not run.
 
-## Deliver, then freeze (E22)
+## Deliver, then freeze
 
 ### Key ideas
 
@@ -54,7 +54,7 @@ At the end of this half-day you can:
 - <what does not work yet; each empty shell you kept>
 
 ## Ethics and compliance
-<written at 12:15, exercise E23>
+<written at 12:15, exercise « Audit Your Project »>
 ```
 
 Saying your limits yourself is part of the delivery.
@@ -91,7 +91,7 @@ Saying your limits yourself is part of the delivery.
 
 GSE-One: `§ 13.2 — Lightweight Mode` (minimal integrity check at delivery); `§ 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery` (backup tags). Glossary: deliver, freeze, empty stub, known limits, tag, project card.
 
-## Audit your project — CCSET03 applied (E23)
+## Audit your project — CCSET03 applied
 
 ### Key ideas
 
