@@ -50,7 +50,7 @@ How we work this week:
 | 4 (GSE-One) | 13 Measuring quality · 14 Delivery, capitalisation · 15 Framing a project |
 | 5 (GSE-One) | 16 Deployment |
 
-Days 5-6: your mini-project uses all sixteen. The exercise of this morning's cycles 01-03 is this afternoon's FreeSelfApp.
+Days 5-6: your mini-project uses all sixteen. The exercise of this morning's three cycles is this afternoon's FreeSelfApp.
 
 ### Links
 

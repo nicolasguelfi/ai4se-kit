@@ -193,7 +193,7 @@ Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, wh
 
 **If stuck:** The build failed? Run `npm run test:run && npm run build` on your laptop: the server runs the same steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page: the container is starting, wait one minute. Then the trainer, at the deployment table.
 
-**Debrief:** At 16:30, debrief of cycle 16: what got stuck, where you read your logs, and what the robots in your log were looking for.
+**Debrief:** At 16:30, debrief of the deployment: what got stuck, where you read your logs, and what the robots in your log were looking for.
 
 ## References
 

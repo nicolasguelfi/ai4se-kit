@@ -8,7 +8,7 @@
 | 13:15 | 105 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) (sheet « Deploy CalcApp », hd09) |
 | 15:00 | 15 | Break |
 | 15:15 | 75 | The sprint goes on; milestone: the trainer validates plans and requirements, one by one |
-| 16:30 | 15 | Debrief: the milestone, the deployment (cycle 16) |
+| 16:30 | 15 | Debrief: the milestone, the deployment |
 | 16:45 | 15 | Buffer: `/gse-pause`, push |
 
 ## Learning goals
@@ -57,6 +57,6 @@ GSE-One: `§ 13.2 — Lightweight Mode`; `§ 8 — Complexity Budget`; `§ 3.4 �
 
 **The milestone.** Is every plan validated? What went to the backlog to hold 11:30 tomorrow? Which Gate did you change, and why?
 
-**The deployment (cycle 16).** What got stuck? Build log or runtime log: where did you look first? Was the live version the one you pushed?
+**The deployment.** What got stuck? Build log or runtime log: where did you look first? Was the live version the one you pushed?
 
 Before you leave: `/gse-pause`, then `git push --all origin`.
