@@ -4,10 +4,9 @@ Collected from edition 1 and updated for edition 2 (opencode 2, GSE-One, tutor
 window). When stuck, the order is always: **your tutor window → the recovery tag → raise
 your hand.** See also [recovery](recovery.md) and the [glossary](glossary.md).
 
-## 1. `/gse:go` does nothing / "unknown command"
-`/gse:go` is the **Claude Code** spelling used in the GSE-One documents. In **opencode**
-the commands use a dash: `/gse-go`, `/gse-status`, `/gse-pause`, `/gse-resume`… Type
-`/gse-` and pick from the list. If no `/gse-` command appears, GSE-One is not installed in
+## 1. A GSE-One command does nothing / "unknown command"
+In **opencode** the commands use a dash: `/gse-go`, `/gse-status`, `/gse-pause`, `/gse-resume`… Type
+`/gse-` and pick from the list (the course is written for opencode (`/gse-…`); other agents: see the slide "Written for opencode"). If no `/gse-` command appears, GSE-One is not installed in
 this folder: `cd` into the project, run `sh ~/ai4se/ai4se-kit/check-learner.sh`, and ask
 your tutor window what the red lines mean.
 

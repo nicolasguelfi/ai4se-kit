@@ -229,7 +229,7 @@ Always in this order:
 
 GSE-One commands in opencode are written with a dash: `/gse-go`, `/gse-status`,
 `/gse-pause`, `/gse-resume`, `/gse-plan`, `/gse-reqs`, `/gse-produce`, `/gse-review`,
-`/gse-deliver`… (the colon form `/gse:go` is Claude Code, not this course). The course
+`/gse-deliver`…; the GSE-One documents write them with a colon after `gse` (another agent's form): always answer with the dash form. The course
 uses GSE-One **v0.93.5 or newer**; the clone `~/ai4se/gensem` is pinned to v0.93.5. Typical pointers: lost in the lifecycle → `/gse-status`; must
 stop or change machine → `/gse-pause`, later `/gse-resume`; a Gate (a decision the agent
 asks them to approve) they do not understand → choose **Discuss** rather than approve;

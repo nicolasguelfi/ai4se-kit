@@ -4,8 +4,8 @@ GSE-One is the methodology plugin used from day 3. Its full source is cloned on 
 machine at tag **v0.93.5** in **`~/ai4se/gensem`** (done by `setup-learner.sh`). It is a
 reference: read it, never edit it — your projects use the installed copy, not this clone.
 
-> **Command spelling.** The documents use the Claude Code form `/gse:go`. In **opencode**
-> type the dash form: `/gse-go`, `/gse-status`, `/gse-reqs`, … (same activity).
+> **Command spelling.** Type the dash form: `/gse-go`, `/gse-status`, `/gse-reqs`, … —
+> the course is written for opencode (`/gse-…`); other agents: see the slide "Written for opencode".
 
 > **Size warning — for learners and for the tutor.** `gse-one-spec.md` is about **271 KB**
 > and `gse-one-implementation-design.md` about **197 KB**. **Never read either file
@@ -41,7 +41,7 @@ Course-level material (programme, half-day sheets, glossary, FAQ, recovery) is i
 
 | § | Chapter | One-line summary |
 |---|---|---|
-| 0 | Getting Started | Prerequisites (terminal, git basics, no language required) and a "first 20 minutes" walkthrough of `/gse:go`. |
+| 0 | Getting Started | Prerequisites (terminal, git basics, no language required) and a "first 20 minutes" walkthrough of `/gse-go`. |
 | 1 | Overview | Coding agents and plugins (1.1), agile foundations (1.2), what GSE-One is (1.3), design philosophy — seven pillars (1.4), key concepts table (1.5), the 11 agent roles (1.6). |
 | 2 | Core Principles | The 16 principles P1-P16 in full: lifecycle, artefacts, human-in-the-loop, planning, traceability (artefact ID prefixes), risk tiers, guardrails, version control, hooks, coaching, agent fallibility, adversarial review. |
 | 3 | Activities (Commands) | The 24 commands grouped by purpose (orchestration, onboarding, learning, backlog, discovery, engineering, quality, deployment, capitalization); § 3.2.1 HUG profile dimensions; § 3.10 commands by lifecycle phase. |
@@ -55,8 +55,8 @@ Course-level material (programme, half-day sheets, glossary, FAQ, recovery) is i
 | 11 | Decision Journal | Why and how decisions (DEC-NNN) are recorded in `.gse/decisions.md`; auto decisions log. |
 | 12 | Artefact Storage Conventions | Project layout, artefact metadata, unified backlog (`backlog.yaml`), `status.yaml`, § 12.5 checkpoint format, state loading priority, resilience, dashboard. |
 | 13 | Configuration & Customization | `.gse/config.yaml` fields; § 13.2 Lightweight Mode (the Micro / Lightweight / Full matrix); team usage; non-code projects. |
-| 14 | Standard Activity Groups (Lifecycle Phases) | LC00-LC03 flow diagram, ceremony by expertise, sprint 1 vs N+1, adopting an existing project, § 14.3 orchestrator decision logic for `/gse:go` (incl. Sprint Freeze and mode choice). |
-| 15 | Methodology Audit | `/gse:audit`: detecting drift from the method in a project (AUD- findings). |
+| 14 | Standard Activity Groups (Lifecycle Phases) | LC00-LC03 flow diagram, ceremony by expertise, sprint 1 vs N+1, adopting an existing project, § 14.3 orchestrator decision logic for `/gse-go` (incl. Sprint Freeze and mode choice). |
+| 15 | Methodology Audit | `/gse-audit`: detecting drift from the method in a project (AUD- findings). |
 | 16 | Glossary | 20 essential concepts, then the full glossary. |
 | A | Appendix A — Activity Summary (Quick Reference) | The 24 commands on one screen. |
 | B | Appendix B — Cost Assessment Grid for Maintenance Work | How the agent sizes maintenance work in complexity points. |
@@ -78,7 +78,7 @@ Rarely needed in the course. Main chapters:
 | 1 | Introduction | Scope of the design document. |
 | 2 | Platform Git Capabilities | What each coding agent allows with git. |
 | 3 | Architecture Overview | Repository structure, plugin manifests, mono-plugin architecture. |
-| 4 | Git-Integrated Skill Designs | Git mechanics of `/gse:plan`, `/gse:produce`, `/gse:review`, `/gse:fix`, `/gse:deliver`, `/gse:pause`, `/gse:resume`, `/gse:status`, `/gse:health`. |
+| 4 | Git-Integrated Skill Designs | Git mechanics of `/gse-plan`, `/gse-produce`, `/gse-review`, `/gse-fix`, `/gse-deliver`, `/gse-pause`, `/gse-resume`, `/gse-status`, `/gse-health`. |
 | 5 | Skill Designs | Per-activity design notes (learn, backlog, adopt mode, Lightweight mode, tests, devil's advocate, orchestrator decision logic, deploy, audit…); § 5.16 State Schemas & Design Mechanics (schemas of `.gse/` files, Sprint Freeze mechanics). |
 | 6 | Methodology Deployment: Cross-Platform Parity | How the same method is shipped to each agent; § 6.3 opencode: AGENTS.md Embedding. |
 | 7 | Hooks Design | The deterministic guardrails (e.g. blocking a commit on `main`). |
@@ -205,7 +205,7 @@ tool with that line as offset; in your terminal, open the file at that line).
 | Complexity budget, points | `git -C ~/ai4se/gensem grep -n -e "^## 8\." -e "Complexity budget" -- gse-one-spec.md` | spec § 8 — Complexity Budget; § 16 Glossary |
 | Health score dimensions | `git -C ~/ai4se/gensem grep -n "^### 7.1" -- gse-one-spec.md` | spec § 7.1 — Health Score |
 | HUG profile questions | `git -C ~/ai4se/gensem grep -n "^### 3.2.1" -- gse-one-spec.md` | spec § 3.2.1 — HUG Profile Dimensions |
-| Spikes | `git -C ~/ai4se/gensem grep -n -e "--spike" -- gse-one-spec.md gse-one/src/activities/task.md` | spec § 3.1 — Orchestration & Session (`/gse:task`) |
+| Spikes | `git -C ~/ai4se/gensem grep -n -e "--spike" -- gse-one-spec.md gse-one/src/activities/task.md` | spec § 3.1 — Orchestration & Session (`/gse-task`) |
 | Lifecycle LC00-LC03 | `git -C ~/ai4se/gensem grep -n "^## 14\." -- gse-one-spec.md` | spec § 14 — Lifecycle Flow diagram |
 | Compound axes (Axe 1/2/3) | `git -C ~/ai4se/gensem grep -n "^### 3.9" -- gse-one-spec.md` | spec § 3.9 — Capitalization; `gse-one/src/activities/compound.md` |
 | Devil's advocate | `git -C ~/ai4se/gensem grep -n "^### P16" -- gse-one-spec.md` | spec § 2 P16 — Adversarial Self-Review and User Pushback |
