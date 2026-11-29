@@ -2,7 +2,8 @@
 
 Kit for the learners of the course **"AI for Software Engineering" (AI4SE)**, used with
 [opencode](https://opencode.ai) 2 and the [GSE-One](https://github.com/nicolasguelfi/gensem)
-methodology plugin (pinned to **v0.93.5**).
+methodology plugin (version 0.93.5 or newer; the documentation clone read by the tutor is pinned to
+**v0.93.5**).
 
 It contains:
 

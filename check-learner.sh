@@ -7,7 +7,8 @@
 # Run it from your project folder: GSE-One is usually installed per project.
 # Writes nothing, prints no secret (the model-key store is only tested for existence).
 
-GSE_EXPECTED="0.93.5"
+GSE_MIN="0.93.5"        # GSE-One installed in the project: this version or newer
+GSE_DOC_TAG="v0.93.5"   # documentation clone read by the tutor: exactly this tag
 OPENCODE_MIN="2.0.0"
 NODE_MIN="20.19.0"   # Vite 7 needs Node 20.19+ (or 22.12+)
 
@@ -83,7 +84,7 @@ else
   ko "opencode work-session settings missing in $OC_CONF" "run: sh ~/ai4se/ai4se-kit/setup-learner.sh  (it adds them without changing your own settings)"
 fi
 
-# 3. GSE-One pinned version (project install first, then machine install)
+# 3. GSE-One version >= GSE_MIN (project install first, then machine install)
 gse_ver=""; gse_where=""
 if [ -s .gse/registry ]; then
   reg=$(head -n 1 .gse/registry)
@@ -100,11 +101,11 @@ if [ -z "$gse_ver" ] && [ -f "$CONFIG_DIR/VERSION" ]; then
   gse_ver=$(head -n 1 "$CONFIG_DIR/VERSION"); gse_where="machine ($CONFIG_DIR)"
 fi
 gse_ver=$(printf '%s' "$gse_ver" | tr -d ' v\r')
-GSE_FIX="curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v$GSE_EXPECTED/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v$GSE_EXPECTED sh"
-if [ "$gse_ver" = "$GSE_EXPECTED" ]; then
+GSE_FIX="curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh | GSE_PLATFORM=opencode sh"
+if [ -n "$gse_ver" ] && ver_ge "$gse_ver" "$GSE_MIN"; then
   ok "GSE-One v$gse_ver — $gse_where"
 elif [ -n "$gse_ver" ]; then
-  ko "GSE-One v$gse_ver found in $gse_where, the course uses v$GSE_EXPECTED" "in your project folder run: $GSE_FIX"
+  ko "GSE-One v$gse_ver found in $gse_where is too old (need v$GSE_MIN or newer)" "in your project folder run: $GSE_FIX"
 else
   ko "GSE-One not found (from this folder)" "normal before installation step 5; otherwise cd to your project folder and re-run this check; if still red run: $GSE_FIX"
 fi
@@ -125,10 +126,10 @@ else
 fi
 gse_clone=""
 [ -d "$AI4SE_HOME/gensem/.git" ] && gse_clone=$(git -C "$AI4SE_HOME/gensem" describe --tags --exact-match 2>/dev/null || printf 'not on a tag')
-if [ "$gse_clone" = "v$GSE_EXPECTED" ]; then
-  ok "GSE-One documentation clone v$GSE_EXPECTED — $AI4SE_HOME/gensem"
+if [ "$gse_clone" = "$GSE_DOC_TAG" ]; then
+  ok "GSE-One documentation clone $GSE_DOC_TAG — $AI4SE_HOME/gensem"
 elif [ -n "$gse_clone" ]; then
-  ko "GSE-One documentation clone is '$gse_clone', the course uses v$GSE_EXPECTED" "run: rm -rf $AI4SE_HOME/gensem && sh $KIT_DIR/setup-learner.sh"
+  ko "GSE-One documentation clone is '$gse_clone', the course uses $GSE_DOC_TAG" "run: rm -rf $AI4SE_HOME/gensem && sh $KIT_DIR/setup-learner.sh"
 else
   ko "GSE-One documentation clone missing ($AI4SE_HOME/gensem)" "run: sh $KIT_DIR/setup-learner.sh"
 fi

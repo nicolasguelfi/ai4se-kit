@@ -216,5 +216,5 @@ tool with that line as offset; in your terminal, open the file at that line).
 
 **Rules for the tutor.** Search with a precise pattern, read at most the one or two
 sections found, cite them ("spec § 9.2 — Levels"), and say when the course or the spec
-does not cover the question. The clone is pinned to v0.93.5: it describes the version
-installed in the learners' projects.
+does not cover the question. The clone is pinned to v0.93.5, the version the course was built on; a project may run
+a newer patch (`cat .opencode/VERSION`).
