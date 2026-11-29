@@ -10,11 +10,11 @@ Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` l
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 09:00 | 15 | Welcome: recall of days 1-2, your CalcApp on GitHub |
-| 09:15 | 60 | Software engineering concepts, defining your GenSEM (theory 50, GSE-One 10) |
-| 10:15 | 45 | Requirements elicitation (theory 40, GSE-One 5) |
-| 11:00 | 15 | Break |
-| 11:15 | 45 | Non-functional requirements (theory 40, GSE-One 5) |
-| 12:00 | 30 | Verification and validation (theory 25, GSE-One 5) |
+| 09:15 | 75 | Software engineering concepts, defining your GenSEM (theory 61, GSE-One 14) |
+| 10:30 | 40 | Requirements elicitation (theory 35, GSE-One 5) |
+| 11:10 | 15 | Break |
+| 11:25 | 40 | Non-functional requirements (theory 35, GSE-One 5) |
+| 12:05 | 25 | Verification and validation (theory 20, GSE-One 5) |
 | 12:30 | 60 | Lunch |
 
 ## Learning goals

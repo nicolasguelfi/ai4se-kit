@@ -273,15 +273,15 @@ tag `v0.1` in `~/ai4se/calcapp`.
 
 ## HD05 — Day 3 morning (Thu 03/12): software engineering concepts, requirements, qualities, verification
 
-**Timing.** 09:00-12:30 (break 11:00). Lunch 12:30-13:30.
+**Timing.** 09:00-12:30 (break 11:10). Lunch 12:30-13:30.
 
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, `tutor update`, recall of days 1-2; CalcApp pushed to your GitHub |
-| 09:15 | **Software engineering concepts, defining your GenSEM** (60 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
-| 10:15 | **Requirements elicitation** (45 min) |
-| 11:15 | **Non-functional requirements** (45 min) |
-| 12:00 | **Verification and validation** (30 min) |
+| 09:15 | **Software engineering concepts, defining your GenSEM** (75 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
+| 10:30 | **Requirements elicitation** (40 min) |
+| 11:25 | **Non-functional requirements** (40 min) |
+| 12:05 | **Verification and validation** (25 min) |
 
 **Goals.** Understand why a method matters with a coding agent and what it must define;
 elicit and write testable requirements; make qualities measurable; tell verification from
@@ -307,13 +307,13 @@ validation and design test cases.
 
 ## HD06 — Day 3 afternoon (Thu 03/12): first use of GSE-One — discover, plan, requirements and design
 
-**Timing.** 13:30-17:00 (break 15:15).
+**Timing.** 13:30-17:00 (break 15:25).
 
 | Time | Session |
 |---|---|
-| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (60 min): install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
-| 14:30 | **Exercise — Plan the sprint with GSE-One** (45 min): collect → assess → plan, validate at the Gate |
-| 15:30 | **Exercise — Requirements and design** (75 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
+| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (65 min): install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
+| 14:35 | **Exercise — Plan the sprint with GSE-One** (50 min): collect → assess → plan, validate at the Gate |
+| 15:40 | **Exercise — Requirements and design** (65 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
 | 16:45 | `/gse-pause`, push to GitHub, hands-up quiz |
 
 **Goals.** Use GSE-One on a real project; pass Gates with the grid (at least one change or

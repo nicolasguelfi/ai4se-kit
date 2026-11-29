@@ -66,6 +66,8 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 
 **If stuck:** Your tutor window → restart from the tag `p6-start` → raise your hand.
 
+**Going further:** During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.
+
 **Debrief:** What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?
 
 ### Frequent errors
@@ -114,6 +116,8 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 **Done when:** The three numbers and the CI colour are written in the tracking sheet.
 
 **If stuck:** No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.
+
+**Going further:** In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog`.
 
 **Debrief:** What does coverage not tell you? Hint: a file no test loads is not even listed. And are green tests a green build? (Each check sees a different thing.)
 

@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 75 | Delivery, maintenance, capitalisation (theory 12, GSE-One 3, exercise 60) |
+| 13:15 | 75 | Delivery, maintenance, capitalisation (theory 9, GSE-One 3, capitalisation commands 3, exercise 60) |
 | 14:30 | 15 | Debrief of the exercise |
 | 14:45 | 15 | Break |
 | 15:00 | 90 | Framing a project (theory 15, GSE-One 5, project card 25, start in Lightweight mode 45) |
@@ -63,6 +63,8 @@ At the end of this half-day you can:
 
 **If stuck:** Your tutor window → restart from the tag `p7-start` → raise your hand.
 
+**Going further:** Run `/gse-compound` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.
+
 **Debrief:** What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?
 
 ### Links
@@ -107,6 +109,8 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **If stuck:** Your tutor window → ask your neighbour to read your card → raise your hand.
 
+**Going further:** Write the card of a smaller variant of your project (one user, one problem) and keep the one you can deliver by day 6, 11:30.
+
 **Debrief:** The trainer reads each card in one minute: "green" or "reduce".
 
 ### Exercise — Start Your Mini-Project in Lightweight Mode (15:45 · 45 min)
@@ -126,6 +130,8 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 **Done when:** `/gse-status` shows Lightweight mode, the card is "green", the repository is pushed.
 
 **If stuck:** Your tutor window → raise your hand.
+
+**Going further:** Ask the agent what Full mode would add to your project compared with Lightweight mode, and note in your card why Lightweight is enough.
 
 **Debrief:** Push both repositories (CalcApp and your project) — from now on, before each break; hands-up quiz.
 

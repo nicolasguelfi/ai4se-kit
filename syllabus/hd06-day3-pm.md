@@ -7,10 +7,10 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:30 | 60 | Exercise — Discover GSE-One on your CalcApp (exercise 50, debrief 10) — cycle: defining your GenSEM |
-| 14:30 | 45 | Exercise — Plan the sprint with GSE-One (recall 5, exercise 35, debrief 5) — technical planning, again |
-| 15:15 | 15 | Break |
-| 15:30 | 75 | Exercise — Requirements and design (exercise 65, debrief 10) — requirements elicitation and non-functional requirements |
+| 13:30 | 65 | Exercise — Discover GSE-One on your CalcApp (opening 10, exercise 50, debrief 5) — cycle: defining your GenSEM |
+| 14:35 | 50 | Exercise — Plan the sprint with GSE-One (opener and recall 12, exercise 35, debrief 3) — technical planning, again |
+| 15:25 | 15 | Break |
+| 15:40 | 65 | Exercise — Requirements and design (opener and recall 5, exercise 55, debrief 5) — requirements elicitation and non-functional requirements |
 | 16:45 | 15 | Day close: `/gse-pause`, push to GitHub, hands-up quiz |
 
 ## Learning goals
@@ -41,7 +41,7 @@ git switch main && git merge --no-ff --no-edit chore/gse-one
 
 The new files are part of your project: committed on a branch, merged into `main` (since yesterday evening `main` holds your v0.1, and it only receives merges). `/gse-go` is the single entry point: it profiles you (expertise, language, how much you want to be involved), proposes a mode at a Gate, and chooses the next activity. Its state lives in `.gse/`: `profile.yaml` (you), `status.yaml` (where the project is), `backlog.yaml` (the work items), `plan.yaml` (the current sprint).
 
-### Exercise — Discover GSE-One on Your CalcApp (13:30 · 50 min)
+### Exercise — Discover GSE-One on Your CalcApp (13:40 · 50 min)
 
 *Defining your GenSEM, now with GSE-One*
 
@@ -57,9 +57,11 @@ The new files are part of your project: committed on a branch, merged into `main
 
 **Done when:** `/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) is noted in the tracking sheet.
 
-**Mid-point:** 14:00 — the profile questions are done.
+**Mid-point:** 14:10 — the profile questions are done.
 
 **If stuck:** Your tutor window → restart from the tag `p3-start` → raise your hand.
+
+**Going further:** Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.
 
 **Debrief:** Which principles from this morning did you see: a Gate, a guardrail, the memory in files?
 
@@ -79,7 +81,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 0.2 — Quickstart — Your First 20
 
 The technical planning cycle of day 2, now with the method. A sprint is a cycle sized by a **complexity budget** in points, not a calendar period. GSE-One collects what exists (collect), finds what is missing (assess), then proposes a plan (plan): tasks, each with its size, its branch and its order. The plan is a Gate: nothing is built before you validate it. `.gse/plan.yaml` is a living plan, kept up to date during the sprint.
 
-### Exercise — Plan the Sprint with GSE-One (14:35 · 35 min)
+### Exercise — Plan the Sprint with GSE-One (14:47 · 35 min)
 
 *Technical planning, now with GSE-One*
 
@@ -95,6 +97,8 @@ The technical planning cycle of day 2, now with the method. A sprint is a cycle 
 **Done when:** `/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.
 
 **If stuck:** Your tutor window → restart from the tag `p3-start` → raise your hand.
+
+**Going further:** Ask `/gse-plan` to fit the sprint in half the budget and see which task the agent defers; or evaluate a library first with `/gse-task --spike` (at most 3 points, not delivered) and compare its decision (DEC-) with the plan.
 
 **Debrief:** What did GSE-One's plan see that your `docs/plan.md` missed — and the other way round? How many Gates did you accept as proposed? (After a run of them, the coach asks you to pick Discuss once.)
 
@@ -118,7 +122,7 @@ GSE-One: `§ 3.5 — Discovery & Planning`; `§ 8 — Complexity Budget`; `§ 4.
 
 This morning's cycles, requirements elicitation and non-functional requirements, in practice. `/gse-reqs` starts with a conversation in plain language, then writes requirements (REQ-…) with Given / When / Then acceptance criteria, functional and non-functional, and ends with a quality checklist. `/gse-design` proposes the architecture decisions — a Gate. `/gse-preview` shows what will be built before building it. `/gse-status` shows the chain requirement → design → task: traceability.
 
-### Exercise — Requirements and Design (15:30 · 65 min)
+### Exercise — Requirements and Design (15:45 · 55 min)
 
 *Requirements elicitation and non-functional requirements*
 
@@ -134,9 +138,11 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 
 **Done when:** `reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; the design is validated; the links show in `/gse-status`.
 
-**Mid-point:** 16:00 — the requirements are validated.
+**Mid-point:** 16:15 — the requirements are validated.
 
 **If stuck:** Your tutor window → restart from the tag `p5-start` → raise your hand.
+
+**Going further:** Before `/gse-reqs`, write one requirement yourself with Given / When / Then, then compare it with the agent's; at the design Gate, ask for the consequences of one choice now, in 3 months and in 1 year.
 
 **Debrief:** Which elicitation technique did the agent use? Which non-functional requirement was missing?
 
