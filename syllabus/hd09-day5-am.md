@@ -5,9 +5,10 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Welcome: `tutor update`, `/gse-resume` on your mini-project |
-| 09:15 | 20 | Deployment (theory) |
-| 09:35 | 10 | Deployment — how GSE-One solves it; how we deploy in this course |
+| 09:00 | 5 | Agenda |
+| 09:05 | 20 | Deployment (theory) |
+| 09:25 | 10 | Deployment — how GSE-One solves it; how we deploy in this course |
+| 09:35 | 10 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
 | 09:45 | 60 | Your mini-project sprint: the plan, then the requirements on two models |
 | 10:45 | 15 | Break |
 | 11:00 | 75 | The sprint goes on; deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer |
@@ -27,9 +28,9 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
+**Today.** 09:05 deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
 
-**Back to your project.** Yesterday you framed it and started it in Lightweight mode. Pick it up where you stopped:
+**Back to your project** (09:35, first step of the sprint session). Yesterday you framed it and started it in Lightweight mode. Pick it up where you stopped:
 
 ```bash
 ~/ai4se/ai4se-kit/tutor update     # in the tutor window

@@ -5,16 +5,16 @@
 
 This morning is theory: four cycles. Each ends with one slide, *How GSE-One solves it* — a concept, not a demo. You use GSE-One for the first time this afternoon (hd06).
 
-Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line for the GSE-One clone, run that line; then open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal.
+This morning is without laptops. The tutor update, the starter's last fix and your first push to GitHub open the 13:30 practice session (hd06).
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Welcome: recall of days 1-2, your CalcApp on GitHub |
-| 09:15 | 75 | Software engineering concepts, defining your GenSEM (theory 61, GSE-One 14) |
-| 10:30 | 40 | Requirements elicitation (theory 35, GSE-One 5) |
-| 11:10 | 15 | Break |
-| 11:25 | 40 | Non-functional requirements (theory 35, GSE-One 5) |
-| 12:05 | 25 | Verification and validation (theory 20, GSE-One 5) |
+| 09:00 | 5 | Welcome: recall of days 1-2 |
+| 09:05 | 75 | Software engineering concepts, defining your GenSEM (theory 61, GSE-One 14) |
+| 10:20 | 40 | Requirements elicitation (theory 35, GSE-One 5) |
+| 11:00 | 15 | Break |
+| 11:15 | 45 | Non-functional requirements (theory 40, GSE-One 5) |
+| 12:00 | 30 | Verification and validation (theory 25, GSE-One 5) |
 | 12:30 | 60 | Lunch |
 
 ## Learning goals
@@ -27,22 +27,11 @@ At the end of this half-day you can:
 4. Tell verification from validation, pick test levels, and design test cases from equivalence classes and boundaries.
 5. Explain, for each of these four topics, which solution GSE-One chose.
 
-## Welcome: recall of days 1-2, your CalcApp on GitHub
+## Welcome: recall of days 1-2
 
 ### Key ideas
 
 Days 1-2 were done by hand: you vibe coded FreeSelfApp, then engineered CalcApp v0.1 with a written plan, tests first, one branch per task, an AI review you triaged, and a tagged delivery. It worked — at a cost: re-explaining the project to the agent, keeping the plan up to date, remembering every check, and no trace of your decisions. Today asks why a method helps, then gives you one that carries this discipline for you.
-
-Your CalcApp goes to your own GitHub repository, pushed before each break and every evening:
-
-```bash
-cd ~/ai4se/calcapp && git switch main
-gh repo create calcapp --public --source=. --remote=mine
-git push mine --all && git push mine --tags
-gh repo view --web
-```
-
-Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password.
 
 ## Software engineering concepts, defining your GenSEM
 

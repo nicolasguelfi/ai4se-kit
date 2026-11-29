@@ -9,7 +9,7 @@
 | 14:30 | 15 | Debrief of the exercise |
 | 14:45 | 15 | Break |
 | 15:00 | 90 | Framing a project (theory 15, GSE-One 5, project card 25, start in Lightweight mode 45) |
-| 16:30 | 15 | Push both repositories, debrief, hands-up quiz |
+| 16:30 | 15 | Save both projects (last step of the « Start Your Mini-Project in Lightweight Mode » sheet), then debrief and hands-up quiz, laptops closed |
 | 16:45 | 15 | Buffer |
 
 ## Learning goals
@@ -126,6 +126,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 3. Put every extra idea in the backlog, not in the plan.
 4. Folder outside `~/ai4se`? Run `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`.
 5. Show your card to the trainer: "green" or "reduce".
+6. Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.
 
 **Done when:** `/gse-status` shows Lightweight mode, the card is "green", the repository is pushed.
 
@@ -153,7 +154,7 @@ GSE-One: `§ 3.1 — Orchestration & Session` (`/gse-go`, `--adopt`); `§ 8 — 
 4. A new browser version breaks the app: which kind of maintenance? — *Adaptive maintenance.*
 5. Your mini-project in one sentence? — *One user, one problem — if it takes more, reduce.*
 
-Before you leave: `/gse-pause`, then push both repositories.
+Before you leave: both projects are saved by the last step of the « Start Your Mini-Project in Lightweight Mode » sheet (`/gse-pause` in each; CalcApp pushed to `mine`, your mini-project to `origin`).
 
 ## References
 

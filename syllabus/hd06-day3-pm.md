@@ -7,11 +7,11 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:30 | 65 | Exercise — Discover GSE-One on your CalcApp (opening 10, exercise 50, debrief 5) — cycle: defining your GenSEM |
+| 13:30 | 65 | Exercise — Discover GSE-One on your CalcApp (opening 20: tutor update and window, `p3-start` if needed, the starter fix, push, then the GSE-One install; exercise 40, debrief 5) — cycle: defining your GenSEM |
 | 14:35 | 50 | Exercise — Plan the sprint with GSE-One (opener and recall 12, exercise 35, debrief 3) — technical planning, again |
 | 15:25 | 15 | Break |
 | 15:40 | 65 | Exercise — Requirements and design (opener and recall 5, exercise 55, debrief 5) — requirements elicitation and non-functional requirements |
-| 16:45 | 15 | Day close: `/gse-pause`, push to GitHub, hands-up quiz |
+| 16:45 | 15 | Day close: hands-up quiz, laptops closed (the save is the last step of the requirements and design sheet) |
 
 ## Learning goals
 
@@ -26,11 +26,32 @@ At the end of this half-day you can:
 
 ### Key ideas
 
+**Opening of the session (13:30, 20 min).** First the kit and your CalcApp, then GSE-One. Restarted from `p3-start` (see [recovery](recovery.md))? Your restart already merged `origin/main`: skip the merge below.
+
+```bash
+~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line
+~/ai4se/ai4se-kit/tutor          # in a second terminal: your tutor window
+cd ~/ai4se/calcapp && git switch main
+git fetch origin
+git merge --no-edit origin/main ||       # conflict on README.md? the next line keeps yours
+  { git checkout --ours README.md && git add README.md && git commit --no-edit; }
+npm ci && npm run test:run
+```
+
+The merge brings the starter's last fix: the tests pass on Node 26, and the copies of the tests that GSE-One keeps in `.worktrees/` are left out. Then your CalcApp goes to your own GitHub repository, pushed before each break and every evening:
+
+```bash
+gh repo create calcapp --public --source=. --remote=mine
+git push mine --all && git push mine --tags
+gh repo view --web
+```
+
+Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password.
+
 GSE-One is installed **per project**: the same command as on day 1, run inside your CalcApp folder this time.
 
 ```bash
-~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line first
-cd ~/ai4se/calcapp && git switch -c chore/gse-one main
+git switch -c chore/gse-one main
 curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh \
   | GSE_PLATFORM=opencode sh
 cat .gse/registry      # prints .opencode
@@ -41,7 +62,7 @@ git switch main && git merge --no-ff --no-edit chore/gse-one
 
 The new files are part of your project: committed on a branch, merged into `main` (since yesterday evening `main` holds your v0.1, and it only receives merges). `/gse-go` is the single entry point: it profiles you (expertise, language, how much you want to be involved), proposes a mode at a Gate, and chooses the next activity. Its state lives in `.gse/`: `profile.yaml` (you), `status.yaml` (where the project is), `backlog.yaml` (the work items), `plan.yaml` (the current sprint).
 
-### Exercise — Discover GSE-One on Your CalcApp (13:40 · 50 min)
+### Exercise — Discover GSE-One on Your CalcApp (13:50 · 40 min)
 
 *Defining your GenSEM, now with GSE-One*
 
@@ -57,7 +78,7 @@ The new files are part of your project: committed on a branch, merged into `main
 
 **Done when:** `/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) is noted in the tracking sheet.
 
-**Mid-point:** 14:10 — the profile questions are done.
+**Mid-point:** 14:15 — the profile questions are done.
 
 **If stuck:** Your tutor window → restart from the tag `p3-start` → raise your hand.
 
@@ -135,6 +156,7 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 3. `/gse-design`: a Gate — apply the grid.
 4. `/gse-preview`: compare with what you had in mind.
 5. `/gse-status`: check the chain requirement → design → task.
+6. Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.
 
 **Done when:** `reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; the design is validated; the links show in `/gse-status`.
 
@@ -164,4 +186,4 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 5 — Previe
 4. Why should the expected result of a test not come from the code? — *A test that copies the code copies its bugs: take it from the requirement.*
 5. Which GSE-One file says where your project is? — *`.gse/status.yaml`, or simply `/gse-status`.*
 
-Before you leave: `/gse-pause` (it commits your GSE-One records), then push to GitHub (`git push mine --all && git push mine --tags`).
+Before you leave: the day is saved by the last step of the requirements and design sheet (`/gse-pause`, then push).

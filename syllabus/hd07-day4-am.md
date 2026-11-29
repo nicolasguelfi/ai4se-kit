@@ -5,13 +5,13 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Welcome: `tutor update`, `/gse-resume`, check the quality kit |
+| 09:00 | 15 | Agenda (2), then the test strategy session opens: opener, `tutor update`, `/gse-resume`, the quality kit (13) |
 | 09:15 | 120 | Exercise — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — verification and validation in practice |
 | 10:45 | 15 | Break |
 | 11:30 | 15 | Debrief of the review triage |
 | 11:45 | 30 | Measuring quality (theory 10, GSE-One 3, exercise 12, debrief 5) |
 
-Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line, run that line; open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal; then `cd ~/ai4se/calcapp && opencode` and `/gse-resume`.
+First step of the session (09:02): `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line, run that line; open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal; then `cd ~/ai4se/calcapp && opencode` and `/gse-resume`.
 
 ## Learning goals
 

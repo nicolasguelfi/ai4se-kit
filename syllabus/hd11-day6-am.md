@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Welcome: `tutor update`, `/gse-resume` |
+| 09:00 | 15 | Agenda (2), then the session opens: « Finish Your Sprint », back to your sprint (`tutor update`, `/gse-resume`) (13) |
 | 09:15 | 75 | Finish the sprint |
 | 10:30 | 15 | Break |
 | 10:45 | 45 | Finish the sprint; from 11:00, its last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |

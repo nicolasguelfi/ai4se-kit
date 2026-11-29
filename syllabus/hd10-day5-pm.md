@@ -8,8 +8,8 @@
 | 13:15 | 105 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) (sheet « Deploy CalcApp », hd09) |
 | 15:00 | 15 | Break |
 | 15:15 | 75 | The sprint goes on; milestone: the trainer validates plans and requirements, one by one |
-| 16:30 | 15 | Debrief: the milestone, the deployment |
-| 16:45 | 15 | Buffer: `/gse-pause`, push |
+| 16:30 | 10 | Save the day: `/gse-pause`, then `git push --all origin` (last step of the session) |
+| 16:40 | 20 | Debrief, laptops closed: the milestone, the deployment |
 
 ## Learning goals
 
@@ -59,4 +59,4 @@ GSE-One: `§ 13.2 — Lightweight Mode`; `§ 8 — Complexity Budget`; `§ 3.4 �
 
 **The deployment.** What got stuck? Build log or runtime log: where did you look first? Was the live version the one you pushed?
 
-Before you leave: `/gse-pause`, then `git push --all origin`.
+The day is saved at 16:30, before the debrief: `/gse-pause`, then `git push --all origin`.

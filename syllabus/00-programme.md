@@ -273,15 +273,15 @@ tag `v0.1` in `~/ai4se/calcapp`.
 
 ## HD05 — Day 3 morning (Thu 03/12): software engineering concepts, requirements, qualities, verification
 
-**Timing.** 09:00-12:30 (break 11:10). Lunch 12:30-13:30.
+**Timing.** 09:00-12:30 (break 11:00), without laptops. Lunch 12:30-13:30.
 
 | Time | Session |
 |---|---|
-| 09:00 | Welcome, `tutor update`, recall of days 1-2; CalcApp pushed to your GitHub |
-| 09:15 | **Software engineering concepts, defining your GenSEM** (75 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
-| 10:30 | **Requirements elicitation** (40 min) |
-| 11:25 | **Non-functional requirements** (40 min) |
-| 12:05 | **Verification and validation** (25 min) |
+| 09:00 | Welcome, recall of days 1-2 |
+| 09:05 | **Software engineering concepts, defining your GenSEM** (75 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
+| 10:20 | **Requirements elicitation** (40 min) |
+| 11:15 | **Non-functional requirements** (45 min) |
+| 12:00 | **Verification and validation** (30 min) |
 
 **Goals.** Understand why a method matters with a coding agent and what it must define;
 elicit and write testable requirements; make qualities measurable; tell verification from
@@ -297,9 +297,9 @@ validation and design test cases.
 
 **Activities.** No exercise this morning: the exercises of these four cycles are this afternoon (HD06) and tomorrow morning (HD07).
 
-**Artefacts produced.** CalcApp repository on GitHub. The printed orientation page ([orientation.md](orientation.md)).
+**Artefacts produced.** The printed orientation page ([orientation.md](orientation.md)).
 
-**Commands met.** `gh repo create` · `git push`.
+**Commands met.** None: no laptop this morning.
 
 **Sheet.** [`hd05-day3-am.md`](hd05-day3-am.md).
 
@@ -311,10 +311,10 @@ validation and design test cases.
 
 | Time | Session |
 |---|---|
-| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (65 min): install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
+| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (65 min): the session opens with `tutor update`, the starter's last fix and your CalcApp pushed to your GitHub; then install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
 | 14:35 | **Exercise — Plan the sprint with GSE-One** (50 min): collect → assess → plan, validate at the Gate |
 | 15:40 | **Exercise — Requirements and design** (65 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
-| 16:45 | `/gse-pause`, push to GitHub, hands-up quiz |
+| 16:45 | Hands-up quiz, laptops closed (the day was saved by the last step of the requirements and design sheet) |
 
 **Goals.** Use GSE-One on a real project; pass Gates with the grid (at least one change or
 refusal per activity); obtain a validated plan, requirements and design, traced together.
@@ -325,10 +325,10 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 - Sprint = a cycle sized by a complexity budget; `plan.yaml` as a living plan.
 - REQ with Given/When/Then acceptance criteria, functional and non-functional; design decisions; preview; traceability REQ → design → task.
 
-**Artefacts produced.** `.gse/` in CalcApp, `.gse/plan.yaml`, `docs/sprints/sprint-01/reqs.md`,
+**Artefacts produced.** CalcApp repository on GitHub; `.gse/` in CalcApp, `.gse/plan.yaml`, `docs/sprints/sprint-01/reqs.md`,
 `design.md`, `preview.md`, decisions in `.gse/decisions.md`.
 
-**Commands met.** `/gse-go` · `/gse-status` · `/gse-plan` · `/gse-reqs` · `/gse-design` ·
+**Commands met.** `gh repo create` · `/gse-go` · `/gse-status` · `/gse-plan` · `/gse-reqs` · `/gse-design` ·
 `/gse-preview` · `/gse-pause` · `git push`.
 
 **Recovery tag(s).** `p3-start` (CalcApp ready for GSE-One), `p5-start` (CalcApp with an approved plan).
@@ -343,7 +343,7 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 
 | Time | Session |
 |---|---|
-| 09:00 | Welcome, `tutor update`, `/gse-resume`, check the quality kit (CI + coverage, merged from the starter on day 2) |
+| 09:00 | Agenda, then the session opens: `tutor update`, `/gse-resume`, check the quality kit (CI + coverage, merged from the starter on day 2) |
 | 09:15 | **Exercise — Test strategy, production, review** (verification and validation in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
 | 11:30 | Debrief: what you fix first, what you refuse |
 | 11:45 | **Measuring quality** (30 min): lint, coverage, CI; exercise « Measure Your CalcApp » |
@@ -380,7 +380,7 @@ the agent's word.
 | 14:30 | Debrief |
 | 15:00 | **Framing a project**: theory, then **Exercise — Your project card** |
 | 15:45 | **Exercise — Start your mini-project** in **Lightweight** mode; the trainer validates each card ("green" or "reduce") |
-| 16:30 | Push both repositories, debrief, hands-up quiz |
+| 16:30 | Save both projects (last step of the « Start Your Mini-Project » sheet), then debrief and hands-up quiz, laptops closed |
 | 16:45 | Buffer |
 
 **Goals.** Deliver a GSE-One sprint end to end; capitalise what you learned; frame a small
@@ -413,8 +413,9 @@ checkpoints (see [recovery](recovery.md)).
 
 | Time | Session |
 |---|---|
-| 09:00 | Welcome, `tutor update`, `/gse-resume` on your mini-project |
-| 09:15 | **Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
+| 09:00 | Agenda |
+| 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
+| 09:35 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
 | 09:45 | **Exercise — Your mini-project sprint**: the plan, then the requirements, compared on two models (**Exercise — Compare two models**) |
 | 11:00 | The sprint goes on; **Exercise — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
 
@@ -454,8 +455,8 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 |---|---|
 | 13:15 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) |
 | 15:15 | The sprint goes on; **milestone**: the trainer validates plans and requirements, one by one |
-| 16:30 | Debrief: the milestone; the deployment (what got stuck, which log you read) |
-| 16:45 | Buffer: `/gse-pause`, push |
+| 16:30 | Save the day: `/gse-pause`, then `git push --all origin` |
+| 16:40 | Debrief, laptops closed: the milestone; the deployment (what got stuck, which log you read) |
 
 **Goals.** A validated plan and validated requirements, the first tasks produced, and
 everything that will not fit by tomorrow 11:30 moved to the backlog.
@@ -485,7 +486,7 @@ everything that will not fit by tomorrow 11:30 moved to the backlog.
 
 | Time | Session |
 |---|---|
-| 09:00 | Welcome, `tutor update`, `/gse-resume` |
+| 09:00 | Agenda, then the session opens: back to your sprint (`tutor update`, `/gse-resume`) |
 | 09:15 | Finish the sprint; from 11:00, its last task: hunt the empty shells, README project card and known limits |
 | 11:30 | **Exercise — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
 | 12:15 | **Exercise — Audit your project** (the AI Act and practical rules, applied): AI Act, licences, secrets, personal data |
