@@ -40,7 +40,7 @@ How we work this week:
 - **Daily buffer.** The last slot of each day is kept free: catch up, ask, finish the exercise.
 - **Hands-up quiz** at the end of each day. No grades — it tells us what to revisit.
 
-**Every topic is a cycle.** The week is built of 16 cycles, CCSET01 to CCSET16 (CCSET = Course Concept Set). Each runs the same four steps: *theory* (the problem, and the solutions known in research and in practice) → *how GSE-One solves it* (one slide, concept only) → *exercise* (on a sheet: goal, steps, done when, if stuck) → *debrief*. On days 1-2 you work by hand with opencode; from day 3 you use GSE-One.
+**Every topic is a cycle.** The week is built of 16 cycles. Each runs the same four steps: *theory* (the problem, and the solutions known in research and in practice) → *how GSE-One solves it* (one slide, concept only) → *exercise* (on a sheet: goal, steps, done when, if stuck) → *debrief*. On days 1-2 you work by hand with opencode; from day 3 you use GSE-One.
 
 | Day | Cycles |
 |---|---|
@@ -137,7 +137,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 1.1 — Coding Agents and Plugin Arc
 
 Question asked in the room: "Your session crashed. What does the agent still know?" — Only what is on disk.
 
-### How GSE-One solves it (CCSET01, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* the model has no memory: every new session starts from zero, and a long session overflows the context window.
 
@@ -220,7 +220,7 @@ The bridge question: **speed AND quality?** Kent Beck drew the line: "vibe codin
 
 Tomorrow (day 2) you redo the work with discipline on CalcApp v0.1 and compare: quality, confidence, speed, trade-off.
 
-### How GSE-One solves it (CCSET02, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* vibe coding hands every decision to the agent: insecure code, hallucinated packages, technical debt, found out too late.
 
@@ -281,7 +281,7 @@ Plan first, build second, check the changes before you commit. The help of the c
 - Using a real client file "just to test" — use made-up data.
 - Accepting every permission request without reading it.
 
-### How GSE-One solves it (CCSET03, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* every coding agent has its own settings and commands, and the rules you set in one are lost in the next.
 

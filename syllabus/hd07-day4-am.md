@@ -6,10 +6,10 @@
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 09:00 | 15 | Welcome: `tutor update`, `/gse-resume`, check the quality kit |
-| 09:15 | 120 | Exercise — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — cycle CCSET12 in practice |
+| 09:15 | 120 | Exercise — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — verification and validation in practice |
 | 10:45 | 15 | Break |
 | 11:30 | 15 | Debrief of the review triage |
-| 11:45 | 30 | CCSET13 — Measuring quality (theory 10, GSE-One 3, exercise 12, debrief 5) |
+| 11:45 | 30 | Measuring quality (theory 10, GSE-One 3, exercise 12, debrief 5) |
 
 Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line, run that line; open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal; then `cd ~/ai4se/calcapp && opencode` and `/gse-resume`.
 
@@ -40,11 +40,11 @@ Then open the Actions tab of your repository on GitHub: one CI run per push sinc
 
 `origin` is the course starter you cloned on day 2; `mine` is your own repository (day 3).
 
-## CCSET12 in practice — your strategy, then GSE-One
+## Verification and validation in practice — your strategy, then GSE-One
 
 ### Key ideas
 
-Yesterday's cycle CCSET12 (hd05): verification and validation, test levels, test cases from equivalence classes and boundaries, the oracle problem. This morning you apply it before the agent does: five lines of strategy on paper, then `/gse-tests` (strategy derived from the requirements), `/gse-produce` (on a feature branch: the acceptance test first, run red and committed, then the code and its unit tests; tests run, evidence kept), `/gse-review` (several reviewers, findings RVW-… ranked HIGH / MEDIUM / LOW). As on day 2, you are the judge: at least one reasoned refusal.
+Yesterday's cycle (hd05): verification and validation, test levels, test cases from equivalence classes and boundaries, the oracle problem. This morning you apply it before the agent does: five lines of strategy on paper, then `/gse-tests` (strategy derived from the requirements), `/gse-produce` (on a feature branch: the acceptance test first, run red and committed, then the code and its unit tests; tests run, evidence kept), `/gse-review` (several reviewers, findings RVW-… ranked HIGH / MEDIUM / LOW). As on day 2, you are the judge: at least one reasoned refusal.
 
 ### Exercise — Test Strategy, Production, Review (09:25 · 80 min + 11:00 · 30 min)
 
@@ -78,7 +78,7 @@ Yesterday's cycle CCSET12 (hd05): verification and validation, test levels, test
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `§ 6.3 — Test Execution and Evidence`; `§ 6.5 — Test Review Layering`; `§ 3.7 — Quality` (`/gse-review`). Glossary: test strategy, test evidence, finding, triage.
 
-## CCSET13 — Measuring quality
+## Measuring quality
 
 ### Key ideas
 
@@ -90,7 +90,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 **Real case: green tests, red build.** In our rehearsal of this exercise, `npm run test:run` was green and the 7-reviewer `/gse-review` had passed, yet the CI went red at the build step: `tsc -b` (the first half of `npm run build`) found a type error — `tests/policy/lint.test.ts` cannot find module `node:child_process`. Vitest runs the tests without type-checking, and the reviewers read the code without compiling it; only the build looked at the types. Coverage that evening: 99 % of statements. The CI caught what the review missed (GSE-One fixed it later as finding RVW-033). The lesson: **each check sees a different thing — green tests ≠ green build.** Before you say "done", run `npm run build`, and read the CI.
 
-### How GSE-One solves it (CCSET13, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* the agent says "done"; nothing says how healthy the project is.
 

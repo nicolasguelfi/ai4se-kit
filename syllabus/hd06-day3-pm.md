@@ -7,10 +7,10 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:30 | 60 | Exercise — Discover GSE-One on your CalcApp (exercise 50, debrief 10) — cycle CCSET09 |
-| 14:30 | 45 | Exercise — Plan the sprint with GSE-One (recall 5, exercise 35, debrief 5) — cycle CCSET06, again |
+| 13:30 | 60 | Exercise — Discover GSE-One on your CalcApp (exercise 50, debrief 10) — cycle: defining your GenSEM |
+| 14:30 | 45 | Exercise — Plan the sprint with GSE-One (recall 5, exercise 35, debrief 5) — technical planning, again |
 | 15:15 | 15 | Break |
-| 15:30 | 75 | Exercise — Requirements and design (exercise 65, debrief 10) — cycles CCSET10 and CCSET11 |
+| 15:30 | 75 | Exercise — Requirements and design (exercise 65, debrief 10) — requirements elicitation and non-functional requirements |
 | 16:45 | 15 | Day close: `/gse-pause`, push to GitHub, hands-up quiz |
 
 ## Learning goals
@@ -77,7 +77,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 0.2 — Quickstart — Your First 20
 
 ### Key ideas
 
-The cycle of day 2 (CCSET06), now with the method. A sprint is a cycle sized by a **complexity budget** in points, not a calendar period. GSE-One collects what exists (collect), finds what is missing (assess), then proposes a plan (plan): tasks, each with its size, its branch and its order. The plan is a Gate: nothing is built before you validate it. `.gse/plan.yaml` is a living plan, kept up to date during the sprint.
+The technical planning cycle of day 2, now with the method. A sprint is a cycle sized by a **complexity budget** in points, not a calendar period. GSE-One collects what exists (collect), finds what is missing (assess), then proposes a plan (plan): tasks, each with its size, its branch and its order. The plan is a Gate: nothing is built before you validate it. `.gse/plan.yaml` is a living plan, kept up to date during the sprint.
 
 ### Exercise — Plan the Sprint with GSE-One (14:35 · 35 min)
 
@@ -116,7 +116,7 @@ GSE-One: `§ 3.5 — Discovery & Planning`; `§ 8 — Complexity Budget`; `§ 4.
 
 ### Key ideas
 
-This morning's cycles CCSET10 and CCSET11 in practice. `/gse-reqs` starts with a conversation in plain language, then writes requirements (REQ-…) with Given / When / Then acceptance criteria, functional and non-functional, and ends with a quality checklist. `/gse-design` proposes the architecture decisions — a Gate. `/gse-preview` shows what will be built before building it. `/gse-status` shows the chain requirement → design → task: traceability.
+This morning's cycles, requirements elicitation and non-functional requirements, in practice. `/gse-reqs` starts with a conversation in plain language, then writes requirements (REQ-…) with Given / When / Then acceptance criteria, functional and non-functional, and ends with a quality checklist. `/gse-design` proposes the architecture decisions — a Gate. `/gse-preview` shows what will be built before building it. `/gse-status` shows the chain requirement → design → task: traceability.
 
 ### Exercise — Requirements and Design (15:30 · 65 min)
 
@@ -142,7 +142,7 @@ This morning's cycles CCSET10 and CCSET11 in practice. `/gse-reqs` starts with a
 
 ### Frequent errors
 
-- Requirements full of vague words ("fast", "easy") → ask the agent for a scale, a meter and a goal (hd05, CCSET11).
+- Requirements full of vague words ("fast", "easy") → ask the agent for a scale, a meter and a goal (hd05, non-functional requirements).
 - No non-functional requirement at all → add one yourself; the agent rarely insists.
 - The preview does not match your idea → say so now: it is the cheapest moment to change.
 

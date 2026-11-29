@@ -1,6 +1,6 @@
 # Orientation page — GSE-One in opencode
 
-*AI4SE edition 2. Printed and handed out on day 3 (09:00-12:30, cycle CCSET09); keep it next to your laptop until day 6.*
+*AI4SE edition 2. Printed and handed out on day 3 (09:00-12:30, cycle: defining your GenSEM); keep it next to your laptop until day 6.*
 
 ## Front — where am I?
 

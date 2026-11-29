@@ -185,7 +185,7 @@ Then close the tutor window (`/exit` or Ctrl+C) and open it again with `~/ai4se/
 - Working on `main` or `mywork` directly instead of a `feat/…` branch.
 - Worrying about `npm ci` warnings (deprecated, moderate vulnerabilities, install-scripts esbuild): harmless — see above; no `npm audit fix`.
 
-### How GSE-One solves it (CCSET04, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* an agent edits many files at once. Without git, a bad change is hard to see and harder to undo.
 
@@ -260,7 +260,7 @@ Check: restart opencode, the sidebar shows context7 *Connected*; in a prompt, sa
 - Asking the *plan* agent to "do it": it cannot edit files — Shift+Tab to *build*.
 - Context7 not connected: `opencode mcp add` was run outside the project folder, or opencode was not restarted. A hand-written `"mcp": {"context7": …}` (without `servers`) is the old format: opencode 2 ignores it.
 
-### How GSE-One solves it (CCSET05, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* the agent only knows what is in its context. Re-explaining your project at every session wastes time and tokens.
 
@@ -357,7 +357,7 @@ Branch: feat/expense-storage
 - Plan saved but nothing to commit? The plan agent saves under `~/.opencode/plan/`, never in the project: Shift+Tab → build, then ask it to write `docs/plan.md`.
 - Tasks like "build the UI": not testable, not atomic — split until each has one acceptance test.
 
-### How GSE-One solves it (CCSET06, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* a vague request gives a vague result. Without a written plan of small, testable tasks, the agent decides the scope for you.
 
@@ -515,7 +515,7 @@ Before lunch: `git status` must say "nothing to commit". *Or ask opencode:* "Giv
 - `npm test` stays open in watch mode: press `q` to quit, or use `npm run test:run`.
 - Importing from `react-router-dom`: the starter uses `react-router` 7.
 
-### How GSE-One solves it (CCSET07, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* an agent can write code that looks right, and tests that prove nothing.
 

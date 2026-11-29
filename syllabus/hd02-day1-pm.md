@@ -225,14 +225,14 @@ Most answers to question 3 are "no" — and the reasons (no tests, code never re
 
 ## Wrap-up and hands-up quiz
 
-### Back to this morning (cycles 01-03)
+### Back to this morning
 
 | This afternoon | This morning's idea | Cycle |
 |---|---|---|
-| It filled what you did not say with its own guesses | An LLM predicts the most likely continuation | CCSET01 |
-| The agent did more than you asked | Autonomy needs a human in the loop | CCSET02 |
-| It works — would you ship it? | VibeCoding is not engineering | CCSET02 |
-| Your key, its permissions, what you pasted | Practical rules, the AI Act | CCSET03 |
+| It filled what you did not say with its own guesses | An LLM predicts the most likely continuation | Generative AI fundamentals |
+| The agent did more than you asked | Autonomy needs a human in the loop | VibeCoding and VibeEngineering |
+| It works — would you ship it? | VibeCoding is not engineering | VibeCoding and VibeEngineering |
+| Your key, its permissions, what you pasted | Practical rules, the AI Act | The AI Act and practical rules |
 
 Tomorrow: the same kind of app, engineered — by hand, on CalcApp.
 

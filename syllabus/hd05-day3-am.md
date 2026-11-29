@@ -3,18 +3,18 @@
 *AI for Software Engineering (AI4SE), edition 2 — Thursday 3 December 2026, 09:00-12:30.*
 *Content licensed CC BY 4.0. Slide deck: "GSE-One — Generative SE Methods", day 3 morning.*
 
-This morning is theory: four cycles (CCSET09 to CCSET12). Each ends with one slide, *How GSE-One solves it* — a concept, not a demo. You use GSE-One for the first time this afternoon (hd06).
+This morning is theory: four cycles. Each ends with one slide, *How GSE-One solves it* — a concept, not a demo. You use GSE-One for the first time this afternoon (hd06).
 
 Start of the half-day: `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line for the GSE-One clone, run that line; then open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal.
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 09:00 | 15 | Welcome: recall of days 1-2, your CalcApp on GitHub |
-| 09:15 | 60 | CCSET09 — Software engineering concepts, defining your GenSEM (theory 50, GSE-One 10) |
-| 10:15 | 45 | CCSET10 — Requirements elicitation (theory 40, GSE-One 5) |
+| 09:15 | 60 | Software engineering concepts, defining your GenSEM (theory 50, GSE-One 10) |
+| 10:15 | 45 | Requirements elicitation (theory 40, GSE-One 5) |
 | 11:00 | 15 | Break |
-| 11:15 | 45 | CCSET11 — Non-functional requirements (theory 40, GSE-One 5) |
-| 12:00 | 30 | CCSET12 — Verification and validation (theory 25, GSE-One 5) |
+| 11:15 | 45 | Non-functional requirements (theory 40, GSE-One 5) |
+| 12:00 | 30 | Verification and validation (theory 25, GSE-One 5) |
 | 12:30 | 60 | Lunch |
 
 ## Learning goals
@@ -44,7 +44,7 @@ gh repo view --web
 
 Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password.
 
-## CCSET09 — Software engineering concepts, defining your GenSEM
+## Software engineering concepts, defining your GenSEM
 
 ### Key ideas
 
@@ -69,7 +69,7 @@ Send the repository address to the trainer by a Teams direct message to the trai
 
 Your own GenSEM can be small. It cannot be implicit.
 
-### How GSE-One solves it (CCSET09, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* without an explicit method, every session reinvents the lifecycle, and the agent decides what you forgot to decide.
 
@@ -84,7 +84,7 @@ You receive the printed **orientation page** now (also in this kit: [orientation
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 1.4 — Design Philosophy`; `§ 2 — Core Principles`; `§ 3.10 — Commands by Lifecycle Phase`. Glossary: GenSEM, lifecycle, Gate, mode, principle.
 
-## CCSET10 — Requirements elicitation
+## Requirements elicitation
 
 ### Key ideas
 
@@ -122,7 +122,7 @@ Scenario: monthly total of one category
 
 **Eliciting with an AI.** It helps: it asks the questions you forgot, drafts stories fast, spots ambiguous words. Watch out: it invents requirements nobody asked for, fills gaps with generic answers, agrees with you too easily. Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2026).
 
-### How GSE-One solves it (CCSET10, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* requirements left implicit are decided by the agent, and nobody can check them later.
 
@@ -135,7 +135,7 @@ Scenario: monthly total of one category
 
 GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engineering Foundations` (user stories, acceptance criteria). Glossary: stakeholder, elicitation, user story, acceptance criterion, traceability.
 
-## CCSET11 — Non-functional requirements
+## Non-functional requirements
 
 ### Key ideas
 
@@ -151,7 +151,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 **What the agent forgets.** In a 2025 study, 45 % of AI-generated code samples failed security tests (Veracode). Asked for qualities, a model proposes relevant ones (Almonte et al., 2025); not asked, it optimises for "it works on my screen".
 
-### How GSE-One solves it (CCSET11, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* qualities nobody asked for are not built, and not tested.
 
@@ -164,7 +164,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 11 — Decision Journal`. Glossary: non-functional requirement, quality attribute, trade-off.
 
-## CCSET12 — Verification and validation
+## Verification and validation
 
 ### Key ideas
 
@@ -180,7 +180,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 11 — Decis
 
 **Who says what is correct?** A test needs an *oracle*, the expected result (Barr et al., 2015). If the agent reads its own code to write the test, the test copies the bug. Take expected results from the requirements, write or read the test before the code (red, then green), and check that a test can fail (the mutant trick of day 2).
 
-### How GSE-One solves it (CCSET12, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* tests written after the code, by the same agent, check what was built — not what was asked.
 

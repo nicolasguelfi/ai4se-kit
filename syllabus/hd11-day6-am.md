@@ -10,7 +10,7 @@
 | 10:30 | 15 | Break |
 | 10:45 | 45 | Finish the sprint; from 11:00, its last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
 | 11:30 | 45 | Exercise — Deliver and tag `demo` (11:30), then freeze: rehearse your demo (12:00) |
-| 12:15 | 30 | Exercise — Audit your project (cycle CCSET03 applied) |
+| 12:15 | 30 | Exercise — Audit your project (the AI Act and practical rules, applied) |
 | 12:45 | 60 | Lunch |
 
 ## Learning goals
@@ -91,7 +91,7 @@ Saying your limits yourself is part of the delivery.
 
 GSE-One: `§ 13.2 — Lightweight Mode` (minimal integrity check at delivery); `§ 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery` (backup tags). Glossary: deliver, freeze, empty stub, known limits, tag, project card.
 
-## Audit your project — CCSET03 applied
+## Audit your project — the AI Act and practical rules, applied
 
 ### Key ideas
 
@@ -99,7 +99,7 @@ GSE-One: `§ 13.2 — Lightweight Mode` (minimal integrity check at delivery); `
 
 - **AI Act** (Regulation (EU) 2024/1689): the risk level of what you build — unacceptable, high, low or minimal. Transparency: people must know they deal with an AI, or with AI-made content.
 - **Licences**: your repository's licence, and your dependencies' — may you use them this way?
-- **Secrets**: never in git. A leaked key is revoked, not just deleted (hd09, CCSET16).
+- **Secrets**: never in git. A leaked key is revoked, not just deleted (hd09, deployment).
 - **Personal data** (GDPR, Regulation (EU) 2016/679): keep the fewest, say why and for how long; demo with made-up data.
 
 **Your README: ethics and compliance.** Four short answers; "not sure, because…" is a valid answer. The first task of a new sprint: `/gse-task`, then `/gse-deliver`; then push.

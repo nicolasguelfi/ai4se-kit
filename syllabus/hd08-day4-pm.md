@@ -5,10 +5,10 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 75 | CCSET14 — Delivery, maintenance, capitalisation (theory 12, GSE-One 3, exercise 60) |
+| 13:15 | 75 | Delivery, maintenance, capitalisation (theory 12, GSE-One 3, exercise 60) |
 | 14:30 | 15 | Debrief of the exercise |
 | 14:45 | 15 | Break |
-| 15:00 | 90 | CCSET15 — Framing a project (theory 15, GSE-One 5, project card 25, start in Lightweight mode 45) |
+| 15:00 | 90 | Framing a project (theory 15, GSE-One 5, project card 25, start in Lightweight mode 45) |
 | 16:30 | 15 | Push both repositories, debrief, hands-up quiz |
 | 16:45 | 15 | Buffer |
 
@@ -21,7 +21,7 @@ At the end of this half-day you can:
 3. Close a GSE-One sprint end to end, and pick your work up again after a pause.
 4. Frame a mini-project you can finish in a day and a half, and start it in Lightweight mode.
 
-## CCSET14 — Delivery, maintenance, capitalisation
+## Delivery, maintenance, capitalisation
 
 ### Key ideas
 
@@ -33,7 +33,7 @@ At the end of this half-day you can:
 
 **Learn before the next cycle**: a retrospective (Derby & Larsen, 2006) asks what went well (keep it), what hurt (change it), and one action for the next cycle, with an owner. A lesson that is not written down is lost at the next session.
 
-### How GSE-One solves it (CCSET14, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* delivery is rushed, nobody knows what was shipped, and the lessons vanish with the session.
 
@@ -69,7 +69,7 @@ At the end of this half-day you can:
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery`; `§ 3.9 — Capitalization`; `§ 12.3 — Unified Backlog`. Glossary: merge strategy, release, change log, maintenance, retrospective.
 
-## CCSET15 — Framing a project
+## Framing a project
 
 ### Key ideas
 
@@ -81,7 +81,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **Need inspiration?** Shift planner (scheduling for a small team, flags conflicts) · recipe keeper (ingredient search, shopping list) · inventory tracker (low-stock alerts) · study buddy (flashcards with spaced repetition) · incident logger (severity, resolution time). Sparks, not assignments.
 
-### How GSE-One solves it (CCSET15, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* a full method on a one-day project costs more than it gives; no method lets the scope explode.
 

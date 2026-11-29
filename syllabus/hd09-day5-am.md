@@ -6,8 +6,8 @@
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 09:00 | 15 | Welcome: `tutor update`, `/gse-resume` on your mini-project |
-| 09:15 | 20 | CCSET16 — Deployment (theory) |
-| 09:35 | 10 | CCSET16 — How GSE-One solves it; how we deploy in this course |
+| 09:15 | 20 | Deployment (theory) |
+| 09:35 | 10 | Deployment — how GSE-One solves it; how we deploy in this course |
 | 09:45 | 60 | Your mini-project sprint: the plan, then the requirements on two models |
 | 10:45 | 15 | Break |
 | 11:00 | 75 | The sprint goes on; deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer |
@@ -27,7 +27,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 CCSET16, deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
+**Today.** 09:15 deployment (the last new cycle of the course) · 09:45 your sprint: the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one · 16:30 debrief of the milestone and of the deployment; `/gse-pause`, push.
 
 **Back to your project.** Yesterday you framed it and started it in Lightweight mode. Pick it up where you stopped:
 
@@ -41,7 +41,7 @@ opencode
 
 Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project` — so your tutor window can read it. `/gse-resume` should say: Lightweight mode, card validated, next step the plan.
 
-## CCSET16 — Deployment
+## Deployment
 
 ### Key ideas
 
@@ -72,7 +72,7 @@ HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/
 
 **When it breaks: roll back.** Roll back first, debug after: redeploy the last version that worked. That is only possible if you kept it — tagged releases, the previous image, one change per deployment. Data is the hard part: a changed database does not go back by itself. Teams measure how often a change fails and how long it takes to restore the service (Forsgren et al., 2018). A deployment you cannot undo is a bet.
 
-### How GSE-One solves it (CCSET16, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* going live takes many steps a beginner does not know, and a half-done deployment is hard to resume.
 

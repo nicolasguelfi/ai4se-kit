@@ -38,7 +38,7 @@ files) are the same in every coding agent: what you learn with opencode transfer
 
 ## How the week works
 
-- **Every topic is a cycle** (16 cycles, CCSET01 to CCSET16; CCSET = Course Concept Set): theory (the problem, and the
+- **Every topic is a cycle** (16 cycles): theory (the problem, and the
   solutions known in research and in practice) → *how GSE-One solves it* (one slide, concept
   only) → exercise → debrief. Days 1-2 by hand with opencode; GSE-One from day 3 afternoon.
 - **Practice right after the theory.** At most 10 minutes of demo, then you do it. Every exercise follows
@@ -278,10 +278,10 @@ tag `v0.1` in `~/ai4se/calcapp`.
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, `tutor update`, recall of days 1-2; CalcApp pushed to your GitHub |
-| 09:15 | **CCSET09 — Software engineering concepts, defining your GenSEM** (60 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
-| 10:15 | **CCSET10 — Requirements elicitation** (45 min) |
-| 11:15 | **CCSET11 — Non-functional requirements** (45 min) |
-| 12:00 | **CCSET12 — Verification and validation** (30 min) |
+| 09:15 | **Software engineering concepts, defining your GenSEM** (60 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
+| 10:15 | **Requirements elicitation** (45 min) |
+| 11:15 | **Non-functional requirements** (45 min) |
+| 12:00 | **Verification and validation** (30 min) |
 
 **Goals.** Understand why a method matters with a coding agent and what it must define;
 elicit and write testable requirements; make qualities measurable; tell verification from
@@ -344,9 +344,9 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, `tutor update`, `/gse-resume`, check the quality kit (CI + coverage, merged from the starter on day 2) |
-| 09:15 | **Exercise — Test strategy, production, review** (CCSET12 in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
+| 09:15 | **Exercise — Test strategy, production, review** (verification and validation in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
 | 11:30 | Debrief: what you fix first, what you refuse |
-| 11:45 | **CCSET13 — Measuring quality** (30 min): lint, coverage, CI; exercise « Measure Your CalcApp » |
+| 11:45 | **Measuring quality** (30 min): lint, coverage, CI; exercise « Measure Your CalcApp » |
 
 **Goals.** Let the method drive test strategy, production and review, checked against your
 own strategy; read a review report critically; get an objective quality signal instead of
@@ -376,9 +376,9 @@ the agent's word.
 
 | Time | Session |
 |---|---|
-| 13:15 | **CCSET14 — Delivery, maintenance, capitalisation**: theory, then **Exercise — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
+| 13:15 | **Delivery, maintenance, capitalisation**: theory, then **Exercise — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
 | 14:30 | Debrief |
-| 15:00 | **CCSET15 — Framing a project**: theory, then **Exercise — Your project card** |
+| 15:00 | **Framing a project**: theory, then **Exercise — Your project card** |
 | 15:45 | **Exercise — Start your mini-project** in **Lightweight** mode; the trainer validates each card ("green" or "reduce") |
 | 16:30 | Push both repositories, debrief, hands-up quiz |
 | 16:45 | Buffer |
@@ -414,7 +414,7 @@ checkpoints (see [recovery](recovery.md)).
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, `tutor update`, `/gse-resume` on your mini-project |
-| 09:15 | **CCSET16 — Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
+| 09:15 | **Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
 | 09:45 | **Exercise — Your mini-project sprint**: the plan, then the requirements, compared on two models (**Exercise — Compare two models**) |
 | 11:00 | The sprint goes on; **Exercise — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
 
@@ -488,7 +488,7 @@ everything that will not fit by tomorrow 11:30 moved to the backlog.
 | 09:00 | Welcome, `tutor update`, `/gse-resume` |
 | 09:15 | Finish the sprint; from 11:00, its last task: hunt the empty shells, README project card and known limits |
 | 11:30 | **Exercise — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
-| 12:15 | **Exercise — Audit your project** (cycle CCSET03 applied): AI Act, licences, secrets, personal data |
+| 12:15 | **Exercise — Audit your project** (the AI Act and practical rules, applied): AI Act, licences, secrets, personal data |
 
 **Goals.** Deliver something that really works; say honestly what is real and what is a
 placeholder; look at your own project through law, licences, security and data.

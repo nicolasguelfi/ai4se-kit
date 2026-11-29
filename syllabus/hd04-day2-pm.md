@@ -197,7 +197,7 @@ RVW-3 [LOW]    rename amount → amountEur          → REFUSED
 
 A written refusal is a decision, not laziness — and someone else can review it.
 
-### How GSE-One solves it (CCSET08, concept only)
+### How GSE-One solves it (concept only)
 
 *The problem:* AI review is fast but uneven: it misses some problems, invents others, and nobody decides what to do with its findings.
 
