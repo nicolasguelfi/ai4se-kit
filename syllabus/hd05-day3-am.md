@@ -82,7 +82,27 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 1.4 — Design Philosophy`; `§ 2 �
 
 **A good requirement** (ISO/IEC/IEEE 29148) is, among other things, *unambiguous* ("the list of 1,000 expenses shows in under 200 ms", not "the list loads quickly"), *verifiable*, *singular* (one need per requirement) and *necessary* (traceable to someone who needs it).
 
-**Who and where to ask.** Stakeholders: each kind of user, the customer who pays, operations and support, regulators. Sources: the current process, existing documents and systems, complaints and support tickets, competing products. A requirement nobody can trace to a stakeholder is a guess.
+**Who to ask.**
+
+| Stakeholder | What they bring |
+|---|---|
+| Each kind of user | Their daily tasks |
+| The customer | Pays: cost and deadlines |
+| Operations, support | Logs, backups, deployment |
+| Regulators | The law: data, accessibility |
+
+A requirement nobody can trace to a stakeholder is a guess.
+
+**Where to look.**
+
+| Source | What you find there |
+|---|---|
+| Current process | The user's spreadsheet, forms |
+| Existing systems | Old screens and database |
+| Support tickets | Real problems, users' words |
+| Competing products | What users expect, and dislike |
+
+Requirements also hide in what already exists.
 
 **Techniques** (Zowghi & Coulin, 2005) — combine several:
 
@@ -110,7 +130,23 @@ Scenario: monthly total of one category
 
 **Ambiguity hides decisions**: "monthly" (calendar month or last 30 days?), "category" (fixed list or free text?), "amount" (currency, refunds, decimals?), "delete" (for ever or recoverable?). If you do not decide, the agent decides — silently.
 
-**Eliciting with an AI.** It helps: it asks the questions you forgot, drafts requirements fast, spots ambiguous words. Watch out: it invents requirements nobody asked for, fills gaps with generic answers, agrees with you too easily. Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2026).
+**Eliciting with an AI: it helps.**
+
+| It helps | What you do |
+|---|---|
+| Asks the questions you forgot | « Before writing anything, ask me the questions you need. » |
+| Drafts requirements and acceptance criteria | Read and correct the draft; never accept it as is. |
+| Spots ambiguous words | « List the words of this requirement that could be read two ways. » |
+
+**Eliciting with an AI: watch out.**
+
+| Watch out | What you do |
+|---|---|
+| Invents requirements nobody asked for | Keep only the requirements a stakeholder stated. |
+| Fills gaps with generic answers | Give it what is specific to your project. |
+| Agrees with you too easily | « Criticise these requirements: what is missing or wrong? » |
+
+Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2026).
 
 ### How GSE-One solves it (concept only)
 
