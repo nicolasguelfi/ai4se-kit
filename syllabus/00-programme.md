@@ -82,7 +82,7 @@ sibling repositories, none nested in another:
 | `~/ai4se/gensem` | GSE-One source at tag v0.93.5: spec, design, activities (read-only reference) |
 | `~/ai4se/freeselfapp` | your day-1 vibe-coded prototype |
 | `~/ai4se/calcapp` | CalcApp, from the starter to the GSE-One sprints, with its tags (`v0.1`, …) |
-| your mini-project | your own project (may live elsewhere: add it with `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`) |
+| your mini-project | your own project (may live elsewhere: in that folder, add it with `~/ai4se/ai4se-kit/tutor add "$PWD"`) |
 | `.gse/` in each GSE-One project | the method's state: profile, plan, backlog, decisions, checkpoints |
 
 You can keep and reuse all of it after the course; you will only need your own model key.
@@ -398,7 +398,7 @@ mini-project repository with `.gse/` and its project card (`docs/project.md`).
 
 **Commands met.** `/gse-fix` · `/gse-deliver` · `/gse-compound` · `/gse-health` ·
 `/gse-backlog` · `/gse-pause` · `/gse-resume` · `/gse-learn` · `/gse-go` ·
-`~/ai4se/ai4se-kit/tutor add ~/path/to/your-project` (if the mini-project is outside `~/ai4se`).
+`~/ai4se/ai4se-kit/tutor add "$PWD"` (in the mini-project folder, if it is outside `~/ai4se`).
 
 **Recovery tag(s).** CalcApp: `p7-start`. Mini-project: `gse-backup/…` tags and `/gse-pause`
 checkpoints (see [recovery](recovery.md)).
@@ -441,7 +441,7 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 `/gse-deploy` (Deploy CalcApp) · `git push --all origin`.
 
 **Recovery tag(s).** None for the mini-project: it is your own. Stuck → tutor window
-(`tutor add ~/path/to/your-project` if the project is outside `~/ai4se`), the back of the orientation page, the trainer.
+(project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`), the back of the orientation page, the trainer.
 
 **Sheet.** [`hd09-day5-am.md`](hd09-day5-am.md).
 

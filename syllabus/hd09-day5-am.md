@@ -134,7 +134,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 **Mid-point:** Day 5, 12:15 — the plan is validated and the requirements are written.
 
-**If stuck:** Your tutor window (project outside `~/ai4se`? `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`) → the back of your orientation page, "when the agent drifts" → raise your hand. No recovery tag: the project is yours.
+**If stuck:** Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`) → the back of your orientation page, "when the agent drifts" → raise your hand. No recovery tag: the project is yours.
 
 **Debrief:** Day 5, 16:30: what did you move to the backlog to hold the 11:30 delivery? Which Gate did you change, and why?
 

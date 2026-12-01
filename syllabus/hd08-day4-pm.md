@@ -124,7 +124,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 1. Create the project folder, `git init`, and its GitHub repository. Private? Invite the trainer to read it: on GitHub, Settings → Collaborators → add `nicolasguelfi`. Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. The trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.
 2. Install GSE-One in the folder; run `/gse-go` and choose Lightweight mode. Commit the `.gse/` folder (never list it in `.gitignore`): it is your project's memory, and what the trainer reads.
 3. Put every extra idea in the backlog, not in the plan.
-4. Folder outside `~/ai4se`? Run `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`.
+4. Folder outside `~/ai4se`? In that folder, run `~/ai4se/ai4se-kit/tutor add "$PWD"` (`$PWD` = the current folder).
 5. Show your card to the trainer: "green" or "reduce".
 6. Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.
 
@@ -139,7 +139,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 ### Frequent errors
 
 - A project for "everyone" with ten features → one user, one problem, 2-4 requirements; the rest in the backlog.
-- The mini-project folder outside `~/ai4se` → the tutor window cannot read it: `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`.
+- The mini-project folder outside `~/ai4se` → the tutor window cannot read it: in that folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`.
 - Client code pushed to a public repository → create the repository private.
 
 ### Links
