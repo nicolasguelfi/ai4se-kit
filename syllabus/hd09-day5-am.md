@@ -40,7 +40,7 @@ opencode
 /gse-resume                        # in opencode
 ```
 
-Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project` — so your tutor window can read it. `/gse-resume` should say: Lightweight mode, card validated, next step the plan.
+Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add "$PROJECT"`, right after the `PROJECT=` line — so your tutor window can read it. `/gse-resume` should say: Lightweight mode, card validated, next step the plan.
 
 ## Deployment
 
