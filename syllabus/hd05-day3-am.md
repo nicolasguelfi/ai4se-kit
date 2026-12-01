@@ -175,7 +175,14 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 **Qualities conflict**: security ↔ usability (one more login step), performance ↔ maintainability (a clever cache), flexibility ↔ simplicity ("any currency" costs a week, "euros only" costs nothing). A trade-off is a decision: write it down, with its reason.
 
-**What the agent forgets.** In a 2025 study, 45 % of AI-generated code samples failed security tests (Veracode). Asked for qualities, a model proposes relevant ones (Almonte et al., 2025); not asked, it optimises for "it works on my screen".
+**What the agent forgets.**
+
+| | You do not ask for the quality | You ask for the quality |
+|---|---|---|
+| What the agent does | Code that works on the demo; security left to chance | Relevant non-functional requirements |
+| Evidence | 45 % of code samples had a known security flaw — no security instruction (Veracode, 2025) | Experts rated them valid and applicable, median 5 out of 5 (Almonte et al., 2025) |
+
+So ask for each quality, with a metric and a target: `/gse-reqs` ends with a quality checklist.
 
 ### How GSE-One solves it (concept only)
 
