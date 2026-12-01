@@ -4,7 +4,13 @@
 
 The sheets of days 3 to 6 ask you to note your decisions "in the tracking sheet". This is that sheet.
 Copy it into your CalcApp at the start of the exercise « Discover GSE-One on Your CalcApp » — its GSE-One install commands (hd06) do it for you, on the
-branch `chore/gse-one`, before the install commit. Fill it as you go; it is committed with the rest of your work.
+branch `chore/gse-one`, before the install commit. It is committed with the rest of your work.
+
+**You do not edit it by hand.** After each Gate, tell opencode in one sentence what you answered to the 3 questions and what you chose, and ask it to note it here, in the table of the exercise.
+
+*Or ask opencode*, for example: "In docs/tracking.md, table of the exercise « Discover GSE-One on your CalcApp », row Mode: GSE-One proposed Full; I understood it; if it is wrong I lose some time on extra steps; I would have chosen the same. My choice: Full."
+
+**Why this sheet.** GSE-One already writes each Gate decision in its own journal (`.gse/decisions.md`: the options, the choice, the agent's rationale). It does not keep your own reading — whether you understood, what you would lose, what you would have chosen. This sheet keeps it: it shows that you supervised the agent rather than approved it; the trainer reads it; it feeds the debriefs, the day-6 audit and the « GSE moment » of your demo.
 The trainer reads it in your GitHub repository (it is public: write no key, no password, no client data).
 
 The copy command alone, if you need it again (the same in Windows (WSL), Ubuntu and macOS):

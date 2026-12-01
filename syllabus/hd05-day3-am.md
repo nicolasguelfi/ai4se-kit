@@ -66,8 +66,8 @@ Your own GenSEM can be small. It cannot be implicit.
 - One lifecycle per sprint: collect → assess → plan → requirements → design → preview → tests → production → review → fix → delivery → capitalisation.
 - Three modes sized to the project: **Full**, **Lightweight**, **Micro**; this week, Full for CalcApp and for your mini-project.
 - Gates where you decide, with a 3-question grid: *Do I understand what is proposed? What do I lose if it is wrong? Would I have chosen differently?*
-  - **What you see:** at each Gate, GSE-One shows the options, one marked *(recommended)*, with their consequences.
-  - **What you do:** read them with the 3 questions. At least once per activity, change a proposal or choose another option, and write it in the [tracking sheet](tracking-sheet.md). Taking the recommended option without reading is not a decision.
+  - **What you see:** GSE-One shows the options, one marked *(recommended)*, with their consequences.
+  - **What you do:** read them with the 3 questions. At least once per activity, change a proposal or choose another option. Then ask opencode to note your answers in the [tracking sheet](tracking-sheet.md): GSE-One logs the decision, the sheet keeps your reasons. Taking the recommended option without reading is not a decision.
   - **What GSE-One does by itself:** it counts the recommended options you accept as they are. After 3 in a row (beginner profile), it stops and shows a « Critical checkpoint »: your 3 most important recent decisions, and whether you want to revisit one. Changing a proposal, asking « why? » or choosing *Discuss* resets the count.
 
 You receive the printed **orientation page** now (also in this kit: [orientation.md](orientation.md)).

@@ -20,7 +20,7 @@ Design and fix run when needed; a short sprint may stop earlier (the plan and th
 - A sprint is finished after **delivery**, then **capitalisation** (`/gse-compound`).
 - Modes: **CalcApp and your mini-project in Full mode**.
 - GSE-One commands: `/gse-…` — the course is written for opencode (`/gse-…`); other agents: see the slide "Written for opencode".
-- At every **Gate**, three questions: *Do I understand what is proposed? What do I lose if it is wrong? Would I have chosen differently?* — and at least one change or one refusal per activity, noted in the tracking sheet.
+- At every **Gate**, three questions: *Do I understand what is proposed? What do I lose if it is wrong? Would I have chosen differently?* — and at least one change or one refusal per activity; ask opencode to note your answers in the tracking sheet (`docs/tracking.md`).
 
 ## Back — when the agent drifts
 

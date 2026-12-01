@@ -72,7 +72,7 @@ The new files are part of your project: committed on a branch, merged into `main
 
 1. `cd ~/ai4se/calcapp` (since yesterday `main` holds your v0.1); install GSE-One on a branch merged into `main` (commands just before this sheet; same install command as day 1, installation step 5); the same commands copy your [tracking sheet](tracking-sheet.md) to `docs/tracking.md`.
 2. Start `opencode`, type `/gse-go`, answer the profile questions in plain language.
-3. At the mode Gate choose Full; apply the 3-question grid and write your answers in the tracking sheet.
+3. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
 4. Open `.gse/profile.yaml` (do you recognise yourself?) and `.gse/status.yaml`, then run `/gse-status`.
 5. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
 
