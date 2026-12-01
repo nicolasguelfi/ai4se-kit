@@ -180,7 +180,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 | | You do not ask for the quality | You ask for the quality |
 |---|---|---|
 | What the agent does | Code that works on the demo; security left to chance | Relevant non-functional requirements |
-| Evidence | 45 % of code samples had a known security flaw — no security instruction (Veracode, 2025) | Experts rated them valid and applicable, median 5 out of 5 (Almonte et al., 2025) |
+| Evidence | 45 % of code samples had a known security flaw — no security instruction (Veracode, 2025) | Experts rated them valid and applicable: 4.6 out of 5 on average (Almonte et al., 2025) |
 
 So ask for each quality, with a metric and a target: `/gse-reqs` ends with a quality checklist.
 
