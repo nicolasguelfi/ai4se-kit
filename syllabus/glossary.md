@@ -7,8 +7,25 @@ GSE-One commands are written in their opencode form (`/gse-go`).
 
 ---
 
-**Acceptance criteria** — Observable conditions, often written Given / When / Then, that say
-when a requirement is met; they become validation tests. *HD03, HD06.*
+## From need to test: our words
+
+One word per step, on every slide, every sheet and in GSE-One.
+
+| Our word | What it is | Also called elsewhere |
+|---|---|---|
+| Stakeholder | A person who needs the software or is affected by it | user, client, sponsor |
+| Need | What a stakeholder wants to achieve, in their own words | Conversation (agile) |
+| Requirement | What the software must do (functional) or how well (non-functional), agreed and numbered REQ-… | user story: its sentence, if functional · Card |
+| Acceptance criterion | A checkable condition of a requirement: Given / When / Then, or Metric / Target / Measurement | scenario, example, Gherkin · Confirmation · Scale / Goal / Meter |
+| Acceptance test | The test that checks one acceptance criterion | executable specification |
+
+The « three C » (Ron Jeffries, 2001): a user story is a Card (the written sentence), a Conversation (the
+talk that makes it precise) and a Confirmation (the acceptance criteria).
+
+---
+
+**Acceptance criterion** — A checkable condition of a requirement: Given / When / Then, or
+Metric / Target / Measurement for a non-functional requirement; one acceptance test checks it. *HD03, HD05, HD06.*
 
 **Advisor ticket** — Advice the trainer (or another external expert) leaves on your project as a
 GitHub issue labelled `gse-advisor`, without touching your files. When you open your next sprint,
@@ -31,7 +48,7 @@ In GSE-One, "artefacts are everything" (P3): what is not written down does not e
 feature, not a tiny behaviour. GSE-One's default for code tasks (`testing.strategy`). *HD03, HD07.*
 
 **Atomic task** — One thing to build, verifiable by a test, buildable in one prompt on one branch.
-A user story splits into a few atomic tasks; day 2 lists 5-8 of them in `docs/plan.md`. *HD03.*
+A requirement (on day 2, a user story) splits into a few atomic tasks; day 2 lists 5-8 of them in `docs/plan.md`. *HD03.*
 
 **Auto / Inform / Gate** — GSE-One's three decision tiers: the agent decides silently
 (Auto), decides and tells you in one line (Inform), or must wait for your validation (Gate).
@@ -147,8 +164,8 @@ GitHub account. *HD02.*
 
 **Given / When / Then** — The three fixed parts of an acceptance criterion: Given = the starting
 situation (what is already true before the action); When = the one action the user does; Then = the
-result we can observe and check. One criterion = one concrete scenario (from BDD, behaviour-driven
-development); each scenario becomes one acceptance test. *HD03.*
+result we can observe and check. One acceptance criterion = one Given / When / Then block (from BDD,
+behaviour-driven development; written in Gherkin, where `Scenario:` is only its keyword); one acceptance test checks it. *HD03.*
 
 **GSE-One** — "Generative Software Engineering One": the methodology plugin
 that turns the coding agent into an orchestrator of a structured lifecycle
@@ -322,9 +339,10 @@ costs money. *HD01.*
 an AI prepared by the trainer, read-only, which answers from the syllabus and GSE-One and
 tells you when to call the trainer. Stuck? → tutor window → recovery tag → raise your hand. *HD02.*
 
-**User story** — One need seen by the user: "As a user, I want …" plus acceptance
-criteria (how we check it is done). From agile methods (XP, then Scrum). Day 2 uses it lightly (no
-backlog, no estimates); day 3 adds the full notion (INVEST, backlog). *HD03.*
+**User story** — « As a [actor], I want [a function], so that [a reason] »: the agile way to write the
+sentence of a functional requirement. In GSE-One the requirement keeps it in three fields, Actor, the
+function and Rationale. A user story is not a separate artefact; a non-functional requirement is not
+written as a story. Day 2 uses it lightly (no backlog, no estimates); day 3 adds INVEST. *HD03, HD05.*
 
 **Verification / Validation** — Verification: "did we build it right?" (traced to design).
 Validation: "did we build the right thing?" (traced to requirements). *HD07.*

@@ -290,8 +290,8 @@ validation and design test cases.
 **Key notions.**
 - The centre of gravity moves from writing code to deciding, checking and maintaining it; perceived vs measured productivity.
 - A GenSEM defines a lifecycle, artefacts, roles, decision rules, quality gates and learning.
-- Elicitation techniques (interview, observation, workshop, questionnaire, scenarios, prototype); user stories (INVEST); Given/When/Then acceptance criteria; ambiguity.
-- Non-functional requirements: ISO/IEC 25010:2023 quality model; scale, meter, goal; quality scenarios; trade-offs.
+- Elicitation techniques (interview, observation, workshop, questionnaire, walk-through, prototype); the user story as the sentence of a functional requirement (INVEST); Given / When / Then acceptance criteria; ambiguity.
+- Non-functional requirements: ISO/IEC 25010:2023 quality model; Metric / Target / Measurement; trade-offs.
 - Verification vs validation; test levels; test pyramid; equivalence classes and boundaries; the oracle problem.
 - For each topic, the solution GSE-One chose (concept only): principles, lifecycle, modes Full / Lightweight / Micro, Gates and the 3-question grid.
 
@@ -323,7 +323,7 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 - `.gse/` holds the project state: profile, status, backlog, plan.
 - Gate discipline; guardrails (no commit on `main`).
 - Sprint = a cycle sized by a complexity budget; `plan.yaml` as a living plan.
-- REQ with Given/When/Then acceptance criteria, functional and non-functional; design decisions; preview; traceability REQ → design → task.
+- REQ with Given / When / Then acceptance criteria, functional and non-functional; design decisions; preview; traceability REQ → design → task.
 
 **Artefacts produced.** CalcApp repository on GitHub; `.gse/` in CalcApp, `.gse/plan.yaml`, `docs/sprints/sprint-01/reqs.md`,
 `design.md`, `preview.md`, decisions in `.gse/decisions.md`.
@@ -465,7 +465,7 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 everything that did not fit moved to the backlog.
 
 **Key notions.**
-- Milestone check: about 3 points per sprint; each task traced to a requirement; 2-5 requirements with Given/When/Then; one measurable non-functional requirement; out of scope in the backlog.
+- Milestone check: about 3 points per sprint; each task traced to a requirement; 2-5 requirements with Given / When / Then acceptance criteria; one measurable non-functional requirement; out of scope in the backlog.
 - Each task on its own branch; `/gse-tests` writes the test strategy, PRODUCE runs the tests, `/gse-review` reads the result.
 - Cut scope early: "delivered at 16:15? If not, cut now." An unfinished task: « Deliver partial », the next `/gse-plan` offers it again.
 - The trainer reads the pushed projects and may leave advice for your next sprint.

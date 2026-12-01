@@ -22,7 +22,7 @@ This morning is without laptops. The tutor update, the starter's last fix and yo
 At the end of this half-day you can:
 
 1. Say why a method matters more, not less, with a coding agent, and name what a GenSEM must define.
-2. Choose an elicitation technique for a situation, and write a user story with Given / When / Then acceptance criteria.
+2. Choose an elicitation technique for a situation, and write a functional requirement as a user story, with Given / When / Then acceptance criteria.
 3. Turn a vague quality wish into a measurable non-functional requirement.
 4. Tell verification from validation, pick test levels, and design test cases from equivalence classes and boundaries.
 5. Explain, for each of these four topics, which solution GSE-One chose.
@@ -92,12 +92,12 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 1.4 — Design Philosophy`; `§ 2 �
 | Observation | the real work, tacit habits | slow; being watched changes behaviour |
 | Workshop | conflicts between stakeholders | the loudest voice wins |
 | Questionnaire | many users, simple facts | no follow-up question |
-| Scenarios | concrete steps, exceptions | misses the rare cases |
+| Walk-through | concrete steps, exceptions | misses the rare cases |
 | Prototype | "I'll know it when I see it" | the mock-up becomes the product |
 
-**User stories**: *As a person on a budget, I want to see my monthly total by category, so that I know where my money goes.* Check them with INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable (Wake, 2003).
+**User story** — the sentence of a functional requirement (in GSE-One: Actor, the function, Rationale): *As a person on a budget, I want to see my monthly total by category, so that I know where my money goes.* Check it with INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable (Wake, 2003).
 
-**Acceptance criteria** in Given / When / Then form (North, 2006) — each criterion is an example you could turn into a test:
+**Acceptance criteria** in Given / When / Then form (North, 2006) — one acceptance test checks each acceptance criterion:
 
 ```gherkin
 Scenario: monthly total of one category
@@ -110,7 +110,7 @@ Scenario: monthly total of one category
 
 **Ambiguity hides decisions**: "monthly" (calendar month or last 30 days?), "category" (fixed list or free text?), "amount" (currency, refunds, decimals?), "delete" (for ever or recoverable?). If you do not decide, the agent decides — silently.
 
-**Eliciting with an AI.** It helps: it asks the questions you forgot, drafts stories fast, spots ambiguous words. Watch out: it invents requirements nobody asked for, fills gaps with generic answers, agrees with you too easily. Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2026).
+**Eliciting with an AI.** It helps: it asks the questions you forgot, drafts requirements fast, spots ambiguous words. Watch out: it invents requirements nobody asked for, fills gaps with generic answers, agrees with you too easily. Research on generative AI in requirements engineering is young: most studies are early-stage (Cheng et al., 2026).
 
 ### How GSE-One solves it (concept only)
 
@@ -133,9 +133,9 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 **A checklist of qualities**: ISO/IEC 25010:2023 lists nine product quality characteristics — functional suitability, performance efficiency, compatibility, interaction capability (learnable, inclusive), reliability, security, maintainability, flexibility, safety.
 
-**Make it measurable** (Gilb's Planguage). "The summary is fast" becomes: *scale* — seconds from a click on "Summary" to the totals shown; *meter* — an automated test with 1,000 stored expenses on the course laptop; *goal* — under 0.2 s; *tolerable* — under 1 s, beyond that it is a defect.
+**Make it measurable** (Gilb's Planguage). "The summary is fast" becomes: *Metric* — seconds from a click on "Summary" to the totals shown; *Target* — under 0.2 s; *Measurement* — an automated test with 1,000 stored expenses on the course laptop; *Tolerable* — under 1 s, beyond that it is a defect.
 
-**Quality attribute scenarios** (Bass, Clements & Kazman) have six parts: source (a user), stimulus (closes the browser while adding an expense), artefact (the stored list), environment (normal use, no network), response (on reopening, every confirmed expense is there), measure (0 confirmed expense lost over 100 trials). Qualities shape the architecture: decide them before the design.
+**Find the Metric and Target** (Bass, Clements & Kazman). Describe what happens: a user closes the browser while adding an expense, in normal use, with no network; on reopening, every confirmed expense is there. Then: *Metric* — confirmed expenses lost; *Target* — 0; *Measurement* — 100 browser closings. Qualities shape the architecture: decide them before the design.
 
 **Qualities conflict**: security ↔ usability (one more login step), performance ↔ maintainability (a clever cache), flexibility ↔ simplicity ("any currency" costs a week, "euros only" costs nothing). A trade-off is a decision: write it down, with its reason.
 
@@ -152,7 +152,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 ### Links
 
-GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 11 — Decision Journal`. Glossary: non-functional requirement, quality attribute, trade-off.
+GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 11 — Decision Journal`. Glossary: FR / NFR, acceptance criterion (Metric / Target / Measurement), trade-off.
 
 ## Verification and validation
 

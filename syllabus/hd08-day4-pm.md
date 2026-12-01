@@ -75,7 +75,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 ### Key ideas
 
-**Your mini-project.** Frame a small project of your own and drive it with GSE-One, end to end. "Professional" does not mean big; it means the method: plan before you build (`/gse-plan`), requirements with testable criteria before code (`/gse-reqs`), code and tests on a branch per task (`/gse-produce`), a review before you deliver (`/gse-review`, `/gse-deliver`).
+**Your mini-project.** Frame a small project of your own and drive it with GSE-One, end to end. "Professional" does not mean big; it means the method: plan before you build (`/gse-plan`), requirements with testable acceptance criteria before code (`/gse-reqs`), code and tests on a branch per task (`/gse-produce`), a review before you deliver (`/gse-review`, `/gse-deliver`).
 
 **Small enough to finish**: one user (a real person you can picture), one problem (in one sentence), 2-4 requirements (the smallest product that solves it — a minimum viable product, Ries 2011), what is out of scope written in the backlog, and four milestones: card validated today; on day 5, plan and requirements validated between 15:15 and 16:15, then your sprints of the day delivered by 16:15; your last sprint delivered at 11:30 on day 6.
 

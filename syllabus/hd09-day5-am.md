@@ -125,7 +125,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 **Steps:**
 
 1. Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks. What does not fit goes to the backlog (`/gse-backlog`).
-2. First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.
+2. First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.
 3. Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.
 4. At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.
 5. `/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons. Push (`git push --all origin`), then open the next sprint.

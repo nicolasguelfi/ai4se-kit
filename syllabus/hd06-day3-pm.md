@@ -172,7 +172,7 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 
 ### Frequent errors
 
-- Requirements full of vague words ("fast", "easy") → ask the agent for a scale, a meter and a goal (hd05, non-functional requirements).
+- Requirements full of vague words ("fast", "easy") → ask the agent for a metric, a target and a measurement (hd05, non-functional requirements).
 - No non-functional requirement at all → add one yourself; the agent rarely insists.
 - The preview does not match your idea → say so now: it is the cheapest moment to change.
 
@@ -182,7 +182,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-design`); `§ 5 — Previe
 
 ## Hands-up quiz
 
-1. "The app is fast." Requirement or wish? — *A wish, until it has a scale, a meter and a goal.*
+1. "The app is fast." Requirement or wish? — *A wish, until it has a metric, a target and a measurement.*
 2. Name two elicitation techniques, and when to use each. — *Interview for goals and the "why"; observation for the real work; prototype when the user cannot describe it.*
 3. Verification or validation: a demo to the user? — *Validation: is it the right product?*
 4. Why should the expected result of a test not come from the code? — *A test that copies the code copies its bugs: take it from the requirement.*

@@ -325,7 +325,7 @@ Branch: feat/expense-storage
    Ask me 3 clarifying questions first. Then propose 4-6 user stories:
    title, "As a user, I want...", testable acceptance criteria.
    ```
-   *User story* = one need seen by the user: "As a user, I want …" + acceptance criteria (how we check it is done).
+   *User story* = the sentence of a functional requirement: "As a user, I want …, so that …" + acceptance criteria (how we check it is done).
    Read critically. Ask back: errors? fixed or free categories? currency?
 3. "Split the user stories into 5-8 atomic development tasks, test first, each with its acceptance criteria."
 4. Push back at least once: too big? not testable?
@@ -362,7 +362,7 @@ Branch: feat/expense-storage
 *The problem:* a vague request gives a vague result. Without a written plan of small, testable tasks, the agent decides the scope for you.
 
 - `/gse-reqs` starts with a conversation, then writes requirements with testable acceptance criteria (Given / When / Then).
-  *Given / When / Then* is the same idea as your « Accepted when », written in three fixed parts: **Given** = the starting situation (what is already true before the action); **When** = the one action the user does; **Then** = the result we can observe and check. One acceptance criterion = one concrete scenario (from BDD); each scenario becomes one acceptance test. CalcApp task 1: « Given the Add page is open and no expense is saved, When I enter an amount of 0 and click Add, Then an error message is shown and the list stays empty. » Valid case: « Given the Add page is open, When I enter 25.50 in Food and click Add, Then the list shows one expense of 25.50. »
+  *Given / When / Then* is the same idea as your « Accepted when », written in three fixed parts: **Given** = the starting situation (what is already true before the action); **When** = the one action the user does; **Then** = the result we can observe and check. One acceptance test checks each acceptance criterion (from BDD). CalcApp task 1: « Given the Add page is open and no expense is saved, When I enter an amount of 0 and click Add, Then an error message is shown and the list stays empty. » Valid case: « Given the Add page is open, When I enter 25.50 in Food and click Add, Then the list shows one expense of 25.50. »
 - `/gse-plan` turns them into a sprint of tasks, each sized in complexity points, within a budget.
 - The plan is a Gate: nothing is built before you validate it.
 - Ideas that do not fit go to the backlog, not into the code.
@@ -519,7 +519,7 @@ Before lunch: `git status` must say "nothing to commit". *Or ask opencode:* "Giv
 
 *The problem:* an agent can write code that looks right, and tests that prove nothing.
 
-- `/gse-tests` sets a test strategy from the requirements before any code: which levels, which cases, one acceptance (validation) test per Given/When/Then criterion.
+- `/gse-tests` sets a test strategy from the requirements before any code: which levels, which cases, one acceptance test per Given / When / Then acceptance criterion.
 - `/gse-produce`, for each code task: the acceptance test first, seen failing, then the code — each task on its own branch and in its own folder (worktree); every test run is saved as a report in `docs/sprints/…/test-reports/`.
   The report is a test campaign `TCP-NNN` (`docs/sprints/sprint-NN/test-reports/campaign-{date}-{TASK-ID}.md`), and the task's `test_evidence` in `backlog.yaml` records status, campaign, date, pass rate, coverage and summary; `/gse-deliver` checks it (spec § 6.3). Worktree by default (`git.strategy: worktree` in `.gse/config.yaml`): each task gets `.worktrees/sprint-NN-type-name` on branch `gse/sprint-NN/type/name`; `branch-only` = a branch without a separate folder; `none` = no branch.
 - Delivery is blocked while a requirement's tests have not been run and passed.
