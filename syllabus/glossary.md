@@ -214,7 +214,7 @@ Both retouched the same spot — one gave the person two legs, the other three: 
 one): you pick one, or combine them. In GSE-One, a merge into `main` is a Gate. *HD04, HD08.*
 
 **Milestone** — A fixed time with a result you can check: the project card (day 4), plan
-and requirements validated and sprint 1 delivered (day 5, 15:15-16:30), sprint 2 delivered (day 6, 11:30). *HD08, HD10.*
+and requirements validated, the day's sprints delivered (day 5, 15:15-16:15), your last sprint delivered (day 6, 11:30). *HD08, HD10.*
 
 **Mini-project** — Your own small professional project (one user, one problem, 2-4
 requirements), framed on one page, run in Lightweight mode, delivered and demonstrated

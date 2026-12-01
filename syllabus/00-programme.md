@@ -390,7 +390,7 @@ project that you can finish and demo in a day and a half.
 - Delivery: merge strategy (a Gate), tag, changelog; no delivery over an open HIGH without your decision.
 - Backup tags `gse-backup/…`; pause and resume; the backlog for later ideas.
 - Capitalisation: project learnings, methodology feedback, competencies.
-- Mini-project = one user, one problem, 2-4 requirements, two sprints in Lightweight mode (about 6 points on day 5, about 4 on day 6); one page: scope, milestones, demo.
+- Mini-project = one user, one problem, 2-4 requirements, short sprints in Lightweight mode (about 3 points each, often 4 to 8); one page: scope, milestones, demo.
 - Your trainer as advisor: advice as a `gse-advisor` GitHub issue, read when each sprint opens (`/gse-plan`): accept, keep for later, or decline with a reason.
 - Lightweight mode: plan → requirements → production → delivery; no review or fix step — delivery runs a minimal integrity check instead.
 
@@ -408,7 +408,7 @@ checkpoints (see [recovery](recovery.md)).
 
 ---
 
-## HD09 — Day 5 morning (Thu 10/12): deployment; sprint 1 of your mini-project
+## HD09 — Day 5 morning (Thu 10/12): deployment; your mini-project in short sprints
 
 **Timing.** 09:00-12:15 (break 10:45-11:00). Lunch 12:15-13:15.
 
@@ -417,22 +417,22 @@ checkpoints (see [recovery](recovery.md)).
 | 09:00 | Agenda |
 | 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
 | 09:35 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
-| 09:45 | **Exercise — Your mini-project in two sprints**, sprint 1: your trainer's advice, the plan, then the requirements, compared on two models (**Exercise — Compare two models**) |
+| 09:45 | **Exercise — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements, compared on two models (**Exercise — Compare two models**) |
 | 11:00 | The sprint goes on; **Exercise — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
-open sprint 1 of your own project in Lightweight mode, with your trainer's advice; compare two models with a grid rather than by feel.
+run short sprints on your own project in Lightweight mode, with your trainer's advice; compare two models with a grid rather than by feel.
 
 **Key notions.**
 - Code → build → image → container → address; build once, deploy the same image everywhere.
 - Dockerfile = the recipe of the image (the CalcApp starter ships a tested one; GSE-One writes one only if it is missing).
 - Configuration in environment variables; secrets never in git (`.env` ignored, `.env.example` committed); a leaked key is revoked.
 - Build log vs runtime log; health check; healthy is not the right version; roll back first, debug after.
-- Lightweight sprint: plan → requirements → production → delivery; sprint 1 about 6 points, sprint 2 about 4; extra ideas in the backlog.
+- Lightweight sprint: plan → requirements → production → delivery; about 3 points per sprint, opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
 - Advisor tickets (`gse-advisor` issues) decided when each sprint opens: accept, keep for later, or decline with a reason.
 - Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
-**Activities.** Sprint 1 of your mini-project (your trainer's advice, plan and requirements, from 09:45); Compare two models (the same `/gse-reqs` on
+**Activities.** Short sprints on your mini-project (your trainer's advice, plan and requirements first, from 09:45); Compare two models (the same `/gse-reqs` on
 two models, 60 min with the plan); Deploy CalcApp when your wave is called (steps given with the
 sheet once the deployment server is chosen).
 
@@ -449,31 +449,31 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 
 ---
 
-## HD10 — Day 5 afternoon (Thu 10/12): sprint 1 goes on; milestone, delivery at 16:15
+## HD10 — Day 5 afternoon (Thu 10/12): your sprints go on; milestone, delivery at 16:15
 
 **Timing.** 13:15-17:00 (break 15:00-15:15).
 
 | Time | Session |
 |---|---|
 | 13:15 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) |
-| 15:15 | Sprint 1; **milestone**: the trainer validates plans and requirements, one by one |
-| 16:15 | Deliver sprint 1 (`/gse-deliver`; « Deliver partial » for an unfinished task) |
+| 15:15 | Sprints; **milestone**: the trainer validates plans and requirements, one by one |
+| 16:15 | Deliver your current sprint (`/gse-deliver`; « Deliver partial » for an unfinished task) |
 | 16:30 | Save the day: `/gse-pause`, then `git push --all origin` |
-| 16:40 | Debrief, laptops closed: sprint 1 and the milestone; the deployment (what got stuck, which log you read) |
+| 16:40 | Debrief, laptops closed: your sprints and the milestone; the deployment (what got stuck, which log you read) |
 
-**Goals.** A validated plan and validated requirements, sprint 1 delivered on `main` at 16:15, and
+**Goals.** A validated plan and validated requirements, every sprint of the day delivered on `main` by 16:15, and
 everything that did not fit moved to the backlog.
 
 **Key notions.**
-- Milestone check: about 6 points; each task traced to a requirement; 2-5 requirements with Given/When/Then; one measurable non-functional requirement; out of scope in the backlog.
+- Milestone check: about 3 points per sprint; each task traced to a requirement; 2-5 requirements with Given/When/Then; one measurable non-functional requirement; out of scope in the backlog.
 - Each task on its own branch; PRODUCE runs the tests (Lightweight generates a minimal test strategy).
-- Cut scope early: "delivered at 16:15? If not, cut now." An unfinished task: « Deliver partial », it comes back in sprint 2.
-- Tonight the trainer reads the pushed projects and may leave advice for sprint 2.
+- Cut scope early: "delivered at 16:15? If not, cut now." An unfinished task: « Deliver partial », the next `/gse-plan` offers it again.
+- The trainer reads the pushed projects and may leave advice for your next sprint.
 
 **Activities.** `/gse-produce` task by task; milestone validation with the trainer between
-15:15 and 16:15; `/gse-deliver` of sprint 1 at 16:15; save the day at 16:30; debrief at 16:40.
+15:15 and 16:15; `/gse-deliver` of your current sprint at 16:15; save the day at 16:30; debrief at 16:40.
 
-**Artefacts produced.** Validated `reqs.md` and plan; sprint 1 on `main` with its version tag; pushed repository.
+**Artefacts produced.** Validated `reqs.md` and plan; the day's sprints on `main`, each with its version tag; pushed repository.
 
 **Commands met.** `/gse-produce` · `/gse-status` · `/gse-backlog` · `/gse-deliver` · `/gse-pause` · `git push --all origin`.
 
@@ -490,8 +490,8 @@ everything that did not fit moved to the backlog.
 
 | Time | Session |
 |---|---|
-| 09:00 | Agenda, then the session opens: back to your project (`tutor update`, `/gse-resume`, then `/gse-plan`) |
-| 09:15 | Sprint 2: `/gse-plan` with your trainer's advice, then the sprint; from 11:00, its last task: hunt the empty shells, README project card and known limits |
+| 09:00 | Agenda, then the session opens: back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) |
+| 09:15 | Your last sprints: `/gse-plan --strategic` with your trainer's advice; from 11:00, the last task: hunt the empty shells, README project card and known limits |
 | 11:30 | **Exercise — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
 | 12:15 | **Exercise — Audit your project** (the AI Act and practical rules, applied): AI Act, licences, secrets, personal data |
 
@@ -500,13 +500,13 @@ placeholder; look at your own project through law, licences, security and data.
 
 **Key notions.**
 - Lightweight delivery: a minimal integrity check (devil's advocate, at most 5 findings); a HIGH finding stops the merge until you decide.
-- Sprint 2 opens with `/gse-plan`: last night's advice, the tasks not delivered yesterday, then about 4 points.
-- README = last task of sprint 2 (from 11:00), through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
+- Each sprint opens with `/gse-plan --strategic`: your trainer's advice, the tasks not delivered, then about 3 points.
+- README = last task of your last sprint (from 11:00), through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
 - Freeze: after 12:00 no more change to the app's code (only the README and the audit of your project); rehearse the demo. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
 - README project card: pitch, how to run it, live address, known limits.
 - AI Act risk level and transparency; licences of your code and dependencies; no secret in the git history; personal data kept to the minimum.
 
-**Activities.** Sprint 2 (opened with your trainer's advice), its last task the stub hunt and the README; deliver; tag `demo`;
+**Activities.** Your last sprints (each opened with your trainer's advice), the last task the stub hunt and the README; deliver; tag `demo`;
 freeze and rehearse; the four-point audit written as a README section "Ethics and compliance"
 (first task of a new sprint).
 

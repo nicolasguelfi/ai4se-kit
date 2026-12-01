@@ -112,14 +112,16 @@ The card itself goes in `docs/project.md` of the mini-project. Here, only:
 | Trainer's verdict | green / reduce |
 | What I reduced, if "reduce" | |
 
-## Days 5 and 6 — your mini-project, two sprints
+## Days 5 and 6 — your mini-project, short sprints
 
 Copy this sheet once into your mini-project (in its folder, the same command with its own path):
 `cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md "$PWD/docs/tracking.md"`. Note your Gate decisions there as on CalcApp.
 
-### Your trainer's advice (one line per `gse-advisor` ticket)
+### Your trainer's advice (one line per `gse-advisor` ticket, at each sprint opening)
 
 | Sprint | Ticket (title) | My decision: accept / keep / decline | Why (one line) |
 |---|---|---|---|
-| 1 (day 5, 09:45) | | | |
-| 2 (day 6, 09:15) | | | |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |

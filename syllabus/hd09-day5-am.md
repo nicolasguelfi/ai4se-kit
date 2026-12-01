@@ -1,4 +1,4 @@
-# HD09 — Day 5 morning: deployment; sprint 1 of your mini-project
+# HD09 — Day 5 morning: deployment; your mini-project in short sprints
 
 *AI for Software Engineering (AI4SE), edition 2 — Thursday 10 December 2026, 09:00-12:15.*
 *Content licensed CC BY 4.0. Slide deck: "GSE-One — Generative SE Methods", day 5 morning.*
@@ -9,7 +9,7 @@
 | 09:05 | 20 | Deployment (theory) |
 | 09:25 | 10 | Deployment — how GSE-One solves it; how we deploy in this course |
 | 09:35 | 10 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
-| 09:45 | 60 | Sprint 1: your trainer's advice, the plan, then the requirements on two models |
+| 09:45 | 60 | Short sprints: your trainer's advice, the plan, then the requirements on two models |
 | 10:45 | 15 | Break |
 | 11:00 | 75 | The sprint goes on; deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer |
 | 12:15 | 60 | Lunch |
@@ -21,14 +21,14 @@ At the end of this half-day you can:
 1. Describe the path from code to a running service: build, image, container, server, address.
 2. Say where configuration and secrets live, and what to do when a secret has leaked.
 3. Tell a build log from a runtime log, and explain why you roll back before you debug.
-4. Open sprint 1 of your own project in Lightweight mode: decide on your trainer's advice, then plan and requirements.
+4. Run short sprints on your own project in Lightweight mode: decide on your trainer's advice, then plan, requirements, production, delivery.
 5. Compare two models on the same instruction with a grid — the structure, not the words.
 
 ## Welcome: back to your project
 
 ### Key ideas
 
-**Today.** 09:05 deployment (the last new cycle of the course) · 09:45 sprint 1: your trainer's advice, the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one; 16:15 deliver sprint 1 · 16:30 save the day (`/gse-pause`, push), then the debrief of sprint 1 and of the deployment.
+**Today.** 09:05 deployment (the last new cycle of the course) · 09:45 short sprints: your trainer's advice, the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one; 16:15 deliver your current sprint · 16:30 save the day (`/gse-pause`, push), then the debrief of your sprints and of the deployment.
 
 **Back to your project** (09:35, first step of the sprint session). Yesterday you framed it and started it in Lightweight mode. Pick it up where you stopped:
 
@@ -96,13 +96,13 @@ HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~/ai4se/gensem/gse-one/src/activities/deploy.md` (Phase 6 — Deploy Application). Glossary: container, image, Dockerfile, environment variable, secret, logs, health check, rollback.
 
-## Your mini-project in two sprints
+## Your mini-project in short sprints
 
 ### Key ideas
 
-**Each sprint, in Lightweight mode:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → production (`/gse-produce`) → delivery (`/gse-deliver`). There is no tests, review, fix or capitalisation step: a small test strategy is generated at production, and delivery runs a **minimal integrity check** (devil's advocate, at most 5 findings; a HIGH one stops the merge until you decide). Sprint 1 about 6 complexity points, sprint 2 about 4; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. Milestones: day 5, 15:15-16:15 plan and requirements validated, sprint 1 delivered before 16:30 · day 6 11:30 sprint 2 delivered · 12:00 freeze.
+**Each sprint, in Lightweight mode:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → production (`/gse-produce`) → delivery (`/gse-deliver`). There is no tests, review, fix or capitalisation step: a small test strategy is generated at production, and delivery runs a **minimal integrity check** (devil's advocate, at most 5 findings; a HIGH one stops the merge until you decide). Each sprint about 3 complexity points (one to two hours), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push, then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. Milestones: day 5, 15:15-16:15 plan and requirements validated, your current sprint delivered at 16:15 · day 6 11:30 your last sprint delivered · 12:00 freeze.
 
-**Your trainer as advisor, twice.** On the evenings of days 4 and 5 the trainer reads what you pushed and may leave advice (GitHub issues labelled `gse-advisor`). `/gse-plan` shows it when each sprint opens: decide each one with the 3-question grid — accept, keep for later, or decline with a reason.
+**Your trainer as advisor, at every sprint.** The trainer reads what you pushed, during the sprints and in the evening, and may leave advice (GitHub issues labelled `gse-advisor`). `/gse-plan` shows it when the next sprint opens: decide each one with the 3-question grid — accept, keep for later, or decline with a reason.
 
 **Two models, one grid.** The same `/gse-reqs` on the course model (A: `openrouter/deepseek/deepseek-v4.1-flash`) and on the backup model (B: `openrouter/minimax/minimax-m3.1-flash`, chosen in opencode with `/models`), with the same answers, then:
 
@@ -116,29 +116,29 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 **Compare the structure, not the words.** A longer, more fluent list is not a better one: count what can be tested, what is missing, and what the model asked before writing.
 
-### Exercise — Your Mini-Project in Two Sprints (Day 5 · 09:45 → day 6 · 11:30)
+### Exercise — Your Mini-Project in Short Sprints (Day 5 · 09:45 → day 6 · 11:30)
 
 *All topics, on your mini-project (Lightweight mode)*
 
-**Goal:** Apply the loop you learned, on your own, in Lightweight mode — plan → requirements → production → delivery — twice, with your trainer as advisor.
+**Goal:** Apply the loop you learned, on your own, in Lightweight mode — plan → requirements → production → delivery — in short sprints, with your trainer as advisor.
 
 **Steps:**
 
-1. Sprint 1, day 5 at 09:45 — `/gse-plan` first shows your trainer's advice (GitHub issues labelled `gse-advisor`): decide each one with the 3-question grid — accept, keep for later, or decline with a reason. Then a sprint of about 6 complexity points; what does not fit goes to the backlog (`/gse-backlog`).
-2. `/gse-reqs`: 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models).
+1. Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks. What does not fit goes to the backlog (`/gse-backlog`).
+2. First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.
 3. `/gse-produce`, task by task: each task on its branch, its acceptance test first (taken from the Given/When/Then of `reqs.md`, seen failing), then the code, its tests run. Lightweight has no `/gse-tests` step: a minimal test strategy is generated for you.
 4. At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.
-5. Day 5, 15:15-16:15: show your plan, requirements and first tasks to the trainer, one by one. Then deliver sprint 1 with `/gse-deliver` before 16:30 (an unfinished task: « Deliver partial », it comes back in sprint 2).
-6. Every evening: `/gse-pause`, then `git push --all origin`. Tonight the trainer reads what you pushed and may leave new advice.
-7. Sprint 2, day 6 at 09:15 — `/gse-plan` again: your trainer's new advice, the unfinished tasks, then about 4 points. Its last task, from 11:00: the empty-shell hunt and the README. Delivery at 11:30 with `/gse-deliver` (sheet « Deliver, Then Freeze »).
+5. `/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again). Push (`git push --all origin`), then open the next sprint.
+6. Day 5, 15:15-16:15: show your plan, requirements and deliveries to the trainer, one by one. At 16:15, deliver your current sprint; at 16:30, `/gse-pause` and push.
+7. Day 6 from 09:15: the next sprints; the last one holds, from 11:00, the empty-shell hunt and the README; delivery at 11:30 (sheet « Deliver, Then Freeze »).
 
-**Done when:** Day 5, 16:30: sprint 1 delivered on `main`, plan and requirements seen by the trainer. Day 6, 11:30: sprint 2 delivered on `main`.
+**Done when:** Day 5, 16:15: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. Day 6, 11:30: your last sprint delivered on `main`.
 
 **Mid-point:** Day 5, 12:15 — the plan is validated and the requirements are written.
 
 **If stuck:** Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`) → the back of your orientation page, "when the agent drifts" → raise your hand. No recovery tag: the project is yours.
 
-**Debrief:** Day 5, 16:40: which advice did you accept, keep or decline, and why? What did you move to the backlog to deliver at 16:30?
+**Debrief:** Day 5, 16:40: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?
 
 ### Exercise — Compare Two Models (Day 5 · 09:45 · 60 min, with the plan)
 
