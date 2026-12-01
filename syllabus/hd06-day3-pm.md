@@ -3,7 +3,7 @@
 *AI for Software Engineering (AI4SE), edition 2 — Thursday 3 December 2026, 13:30-17:00.*
 *Content licensed CC BY 4.0. Slide deck: "GSE-One — Generative SE Methods", day 3 afternoon.*
 
-This afternoon you use GSE-One for the first time, on your own CalcApp, in **Full** mode. Each exercise puts into practice a cycle of this morning (hd05). Keep the orientation page next to you ([orientation.md](orientation.md)).
+This afternoon you use GSE-One for the first time, on your own CalcApp, in **Full** mode. Each exercise puts into practice a cycle of this morning (hd05). Keep your orientation page open in a browser tab (opened just before your first `/gse-go`).
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
@@ -61,6 +61,8 @@ git switch main && git merge --no-ff --no-edit chore/gse-one
 ```
 
 The new files are part of your project: committed on a branch, merged into `main` (since yesterday evening `main` holds your v0.1, and it only receives merges). `/gse-go` is the single entry point: it profiles you (expertise, language, how much you want to be involved), proposes a mode at a Gate, and chooses the next activity. Its state lives in `.gse/`: `profile.yaml` (you), `status.yaml` (where the project is), `backlog.yaml` (the work items), `plan.yaml` (the current sprint).
+
+**Open your orientation page** before your first `/gse-go`: on GitHub, https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md, or ask your tutor window « Show me the orientation page ». Keep it open in a browser tab until day 6. « Where am I? »: the activities of a sprint in order, and the commands to find your place. « When the agent drifts »: the 6 steps to try, in order.
 
 ### Exercise — Discover GSE-One on Your CalcApp (13:50 · 40 min)
 

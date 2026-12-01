@@ -98,7 +98,7 @@ Reference: spec § 10.6 — Safety and Recovery.
 
 ## "The agent went off track" — 6 steps, in order
 
-This is the back of the printed orientation page. Stop at the first step that solves it.
+This is the section « When the agent drifts » of your orientation page. Stop at the first step that solves it.
 
 1. **Discuss** — at the next Gate, choose *Discuss* instead of approving; say what you
    expected and ask the agent to explain its plan.

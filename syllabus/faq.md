@@ -18,7 +18,7 @@ tiny throw-away scripts — not used in the course. If the proposed mode differs
 
 ## 3. "Where am I in the lifecycle?"
 Run `/gse-status`: it shows the sprint, the current activity and the next step. Read it
-before asking the agent to "continue". The printed orientation page (days 3-6) helps you
+before asking the agent to "continue". Your orientation page (days 3-6, [orientation.md](orientation.md)) helps you
 read it.
 
 ## 4. Approving Gates without reading them

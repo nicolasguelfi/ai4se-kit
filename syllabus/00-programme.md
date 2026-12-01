@@ -278,7 +278,7 @@ tag `v0.1` in `~/ai4se/calcapp`.
 | Time | Session |
 |---|---|
 | 09:00 | Welcome, recall of days 1-2 |
-| 09:05 | **Software engineering concepts, defining your GenSEM** (75 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid and the orientation page |
+| 09:05 | **Software engineering concepts, defining your GenSEM** (75 min): why a method, evidence, risks, the landscape of methods; how GSE-One solves it; the Gate grid |
 | 10:20 | **Requirements elicitation** (40 min) |
 | 11:15 | **Non-functional requirements** (45 min) |
 | 12:00 | **Verification and validation** (30 min) |
@@ -297,7 +297,7 @@ validation and design test cases.
 
 **Activities.** No exercise this morning: the exercises of these four cycles are this afternoon (HD06) and tomorrow morning (HD07).
 
-**Artefacts produced.** The printed orientation page ([orientation.md](orientation.md)).
+**Artefacts produced.** None: no laptop this morning.
 
 **Commands met.** None: no laptop this morning.
 
@@ -311,7 +311,7 @@ validation and design test cases.
 
 | Time | Session |
 |---|---|
-| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (65 min): the session opens with `tutor update`, the starter's last fix and your CalcApp pushed to your GitHub; then install it in the project, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
+| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (65 min): the session opens with `tutor update`, the starter's last fix and your CalcApp pushed to your GitHub; then install it in the project, open your orientation page, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
 | 14:35 | **Exercise — Plan the sprint with GSE-One** (50 min): collect → assess → plan, validate at the Gate |
 | 15:40 | **Exercise — Requirements and design** (65 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
 | 16:45 | Hands-up quiz, laptops closed (the day was saved by the last step of the requirements and design sheet) |
@@ -443,7 +443,7 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 `/gse-deploy` (Deploy CalcApp) · `git push --all origin`.
 
 **Recovery tag(s).** None for the mini-project: it is your own. Stuck → tutor window
-(project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`), the back of the orientation page, the trainer.
+(project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`), your orientation page (« When the agent drifts »), the trainer.
 
 **Sheet.** [`hd09-day5-am.md`](hd09-day5-am.md).
 

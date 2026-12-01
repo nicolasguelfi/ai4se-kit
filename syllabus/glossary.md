@@ -236,8 +236,8 @@ memory. That is why GSE-One writes `.gse/` and why you commit often. *HD01.*
 
 **opencode.json** — opencode's configuration file (model, MCP servers, permissions). *HD03.*
 
-**Orientation page** — The printed page of days 3-6: front "where am I?", back "when the
-agent goes off track" (the 6 steps in recovery.md). *HD05.*
+**Orientation page** — The one-page guide of days 3-6, opened in a browser tab: "Where am I?"
+and "When the agent drifts" (the 6 steps in recovery.md). *HD06.*
 
 **Permissions** — What the agent may do without asking (edit, run commands, access
 folders). Give the least needed. *HD01, HD03.*

@@ -70,8 +70,6 @@ Your own GenSEM can be small. It cannot be implicit.
   - **What you do:** read them with the 3 questions. At least once per activity, change a proposal or choose another option. Then ask opencode to note your answers in the [tracking sheet](tracking-sheet.md): GSE-One logs the decision, the sheet keeps your reasons. Taking the recommended option without reading is not a decision.
   - **What GSE-One does by itself:** it counts the recommended options you accept as they are. After 3 in a row (beginner profile), it stops and shows a « Critical checkpoint »: your 3 most important recent decisions, and whether you want to revisit one. Changing a proposal, asking « why? » or choosing *Discuss* resets the count.
 
-You receive the printed **orientation page** now (also in this kit: [orientation.md](orientation.md)).
-
 ### Links
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 1.4 — Design Philosophy`; `§ 2 — Core Principles`; `§ 3.10 — Commands by Lifecycle Phase`. Glossary: GenSEM, lifecycle, Gate, mode, principle.
