@@ -188,9 +188,9 @@ So ask for each quality, with a metric and a target: `/gse-reqs` ends with a qua
 
 *The problem:* qualities nobody asked for are not built, and not tested.
 
-- `/gse-reqs` asks for the qualities too, and writes them as requirements with a measure.
-- It ends with a checklist inspired by ISO 25010: are the qualities complete and measurable?
-- `/gse-design` records each design decision with its reason and the qualities it serves.
+- `/gse-reqs` asks for the qualities too, each with a metric and a target.
+- It ends with an ISO 25010 checklist: are the qualities complete and measurable?
+- `/gse-design` shows you the design decisions; you choose.
 - The review checks them again: performance, security, accessibility.
 
 ### Links
