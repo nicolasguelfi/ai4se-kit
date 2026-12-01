@@ -1,8 +1,8 @@
-# Tracking sheet — days 3 and 4 (CalcApp under GSE-One)
+# Tracking sheet — days 3 to 6 (CalcApp, then your mini-project, under GSE-One)
 
 *Content licensed CC BY 4.0.*
 
-The sheets of days 3 and 4 ask you to note your decisions "in the tracking sheet". This is that sheet.
+The sheets of days 3 to 6 ask you to note your decisions "in the tracking sheet". This is that sheet.
 Copy it into your CalcApp at the start of the exercise « Discover GSE-One on Your CalcApp » — its GSE-One install commands (hd06) do it for you, on the
 branch `chore/gse-one`, before the install commit. Fill it as you go; it is committed with the rest of your work.
 The trainer reads it in your GitHub repository (it is public: write no key, no password, no client data).
@@ -111,3 +111,15 @@ The card itself goes in `docs/project.md` of the mini-project. Here, only:
 | Mini-project repository address | |
 | Trainer's verdict | green / reduce |
 | What I reduced, if "reduce" | |
+
+## Days 5 and 6 — your mini-project, two sprints
+
+Copy this sheet once into your mini-project (in its folder, the same command with its own path):
+`cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md "$PWD/docs/tracking.md"`. Note your Gate decisions there as on CalcApp.
+
+### Your trainer's advice (one line per `gse-advisor` ticket)
+
+| Sprint | Ticket (title) | My decision: accept / keep / decline | Why (one line) |
+|---|---|---|---|
+| 1 (day 5, 09:45) | | | |
+| 2 (day 6, 09:15) | | | |

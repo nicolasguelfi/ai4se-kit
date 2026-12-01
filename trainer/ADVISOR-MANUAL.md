@@ -80,6 +80,10 @@ procedure `trainer/ADVISOR-SESSION.md` (read-only, at most 3 tickets per project
 
 ## 3. During the course — at each break or half-day
 
+In this course each learner runs **two sprints** on the mini-project, so your advice is read twice: leave your
+tickets on the **evening of day 4** (read at 09:45 on day 5, when sprint 1 opens) and on the **evening of day 5**
+(read at 09:15 on day 6, when sprint 2 opens). Sprint 1 is delivered at 16:15 on day 5, before you read.
+
 Ask the learners to **push** their work (the board only sees what is pushed): « `git push` before the break ».
 
 Refresh the board:

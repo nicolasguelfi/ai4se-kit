@@ -77,9 +77,11 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **Your mini-project.** Frame a small project of your own and drive it with GSE-One, end to end. "Professional" does not mean big; it means the method: plan before you build (`/gse-plan`), requirements with testable criteria before code (`/gse-reqs`), code and tests on a branch per task (`/gse-produce`), deliver with an integrity check (`/gse-deliver`).
 
-**Small enough to finish**: one user (a real person you can picture), one problem (in one sentence), 2-4 requirements (the smallest product that solves it — a minimum viable product, Ries 2011), what is out of scope written in the backlog, and three milestones: card validated today, plan and requirements at 16:30 on day 5, delivery at 11:30 on day 6.
+**Small enough to finish**: one user (a real person you can picture), one problem (in one sentence), 2-4 requirements (the smallest product that solves it — a minimum viable product, Ries 2011), what is out of scope written in the backlog, and four milestones: card validated today; on day 5, plan and requirements validated between 15:15 and 16:15, then sprint 1 delivered before 16:30; sprint 2 delivered at 11:30 on day 6.
 
-**The rules.** Judged on the process, not on the size. A first sprint of 8-10 complexity points, in Lightweight mode. One app, no multi-service infrastructure. A deployable technology, or your own Dockerfile. An existing project: one small change, with `/gse-go --adopt`. Private repository allowed: no client code on a public one. Demo on day 6: problem, product, one GSE-One moment, one lesson — 5 to 7 minutes.
+**The rules.** Judged on the process, not on the size. Two sprints in Lightweight mode: about 6 complexity points on day 5, about 4 on day 6. One app, no multi-service infrastructure. A deployable technology, or your own Dockerfile. An existing project: one small change, with `/gse-go --adopt`. Private repository allowed: no client code on a public one. Demo on day 6: problem, product, one GSE-One moment, one lesson — 5 to 7 minutes.
+
+**Your trainer as advisor.** Push, and the trainer reads your repository on the evenings of days 4 and 5. Advice comes as a GitHub issue labelled `gse-advisor`; it never touches your files. `/gse-plan` opens each sprint with one question: accept, keep for later, or decline with a reason — GSE-One answers on the issue. The advisor advises; you decide.
 
 **Need inspiration?** Shift planner (scheduling for a small team, flags conflicts) · recipe keeper (ingredient search, shopping list) · inventory tracker (low-stock alerts) · study buddy (flashcards with spaced repetition) · incident logger (severity, resolution time). Sparks, not assignments.
 

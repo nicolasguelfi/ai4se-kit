@@ -5,10 +5,10 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Agenda (2), then the session opens: « Finish Your Sprint », back to your sprint (`tutor update`, `/gse-resume`) (13) |
-| 09:15 | 75 | Finish the sprint |
+| 09:00 | 15 | Agenda (2), then the session opens: « Your Second Sprint », back to your project (`tutor update`, `/gse-resume`, then `/gse-plan`) (13) |
+| 09:15 | 75 | Sprint 2: `/gse-plan` with your trainer's advice, then the sprint |
 | 10:30 | 15 | Break |
-| 10:45 | 45 | Finish the sprint; from 11:00, its last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
+| 10:45 | 45 | Sprint 2; from 11:00, its last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
 | 11:30 | 45 | Exercise — Deliver and tag `demo` (11:30), then freeze: rehearse your demo (12:00) |
 | 12:15 | 30 | Exercise — Audit your project (the AI Act and practical rules, applied) |
 | 12:45 | 60 | Lunch |
@@ -17,7 +17,7 @@
 
 At the end of this half-day you can:
 
-1. Finish rather than start: hold a delivery time by cutting scope.
+1. Open a second sprint with your trainer's advice, then finish rather than start: hold a delivery time by cutting scope.
 2. Deliver with GSE-One in Lightweight mode, and decide on a HIGH integrity finding.
 3. Find the empty shells of your own app and state its known limits in the README.
 4. Audit your own project against the AI Act, licences, secrets and personal data.
@@ -26,7 +26,9 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 finish the sprint; from 11:00, its last task: empty shells, README · 11:30 deliver, tag `demo`; 12:00 freeze: rehearse your demo · 12:15 audit your project: AI Act, licences, secrets, data · 13:45 prepare your demo; gallery in two rotations, 14:00 and 14:45 · 15:45 lessons learned; your Monday-morning plan · 16:35 final questionnaire, certificates, resources. First: `~/ai4se/ai4se-kit/tutor update` in the tutor window, then `/gse-resume` in your project.
+**Today.** 09:15 sprint 2: your trainer's advice first; from 11:00, its last task: empty shells, README · 11:30 deliver, tag `demo`; 12:00 freeze: rehearse your demo · 12:15 audit your project: AI Act, licences, secrets, data · 13:45 prepare your demo; gallery in two rotations, 14:00 and 14:45 · 15:45 lessons learned; your Monday-morning plan · 16:35 final questionnaire, certificates, resources. First: `~/ai4se/ai4se-kit/tutor update` in the tutor window, then `/gse-resume` and `/gse-plan` in your project.
+
+**Sprint 2 opens with `/gse-plan`**: your trainer's advice of last night (accept, keep for later, or decline with a reason), the tasks not delivered yesterday, then about 4 points.
 
 **Until 11:30: finish, do not start.** Finish the task in progress; start a new one only if it fits. **From 11:00, the last task**: hunt the empty shells, write the README project card (sheet « Deliver, Then Freeze »). `/gse-status`: what is left? Move what will not make it to the backlog. Every task's tests green before the delivery. Note the moments you will show this afternoon: a Gate you changed, a finding, a refusal. A small thing that works beats a big one that does not run.
 
@@ -34,7 +36,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**The last task of the sprint** (from 11:00), done through GSE-One like any task, on its task branch. An *empty shell* looks finished but does nothing — a button with no action, a function that raises `NotImplemented`, a `TODO`, fake data. Find them before a visitor does: remove them, or list them as known limits. Then `/gse-deliver` at 11:30 delivers everything, README included.
+**The last task of sprint 2** (from 11:00), done through GSE-One like any task, on its task branch. An *empty shell* looks finished but does nothing — a button with no action, a function that raises `NotImplemented`, a `TODO`, fake data. Find them before a visitor does: remove them, or list them as known limits. Then `/gse-deliver` at 11:30 delivers everything, README included.
 
 **Freeze** (12:00): no more change to the app's code; rehearse your demo. Once delivered, the sprint is closed: a limit found now is said in the demo and becomes the first task of the next sprint (`/gse-task` opens it — this is also how you keep developing after the course).
 
@@ -67,8 +69,8 @@ Saying your limits yourself is part of the delivery.
 
 **Steps:**
 
-1. From 11:00, the last task of your sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder, filled in by the audit of sheet « Audit Your Project »).
-2. 11:30, `/gse-deliver`: its integrity check lists at most 5 findings; a HIGH one stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
+1. From 11:00, the last task of sprint 2, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder, filled in by the audit of sheet « Audit Your Project »).
+2. 11:30, `/gse-deliver` of sprint 2: its integrity check lists at most 5 findings; a HIGH one stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
 3. Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, `git tag demo main`, `git push origin demo`.
 4. 12:00, freeze: no more change to the app's code. Rehearse your demo, step by step.
 5. A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.

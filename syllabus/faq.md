@@ -99,8 +99,8 @@ problem). The repository is public: no key, password, client code or personal da
 
 ## 17. My mini-project is late (days 5-6)
 There is no recovery tag for your own project. `/gse-status` shows what is left; move what
-will not fit before the next milestone to the backlog (`/gse-backlog`) — day 5 16:30 plan
-and requirements, day 6 11:30 first delivery. A small product that works is the goal.
+will not fit before the next milestone to the backlog (`/gse-backlog`) — day 5: plan
+and requirements validated by 16:15, sprint 1 delivered before 16:30; day 6 11:30: sprint 2 delivered. A small product that works is the goal.
 Then your tutor window, then raise your hand.
 
 ## 18. Two models give different requirements (exercise « Compare Two Models »)
