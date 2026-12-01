@@ -113,8 +113,9 @@ clean up branches; it closes the sprint. *HD08, HD11.*
 **Deployment** — Making the app run on a server with a public address. In the course:
 a Dockerfile in the starter, guided waves of 5 learners. *HD09.*
 
-**DES-NNN (design element)** — An architecture or design decision traced to requirements,
-in `docs/sprints/sprint-NN/design.md`. *HD06.*
+**DES-NNN (design decision)** — A decision that structures the sprint (components, data, interfaces,
+technologies), traced to requirements, in `docs/sprints/sprint-NN/design.md`. The Gate where you
+chose it is recorded as a DEC-NNN in `.gse/decisions.md`, which points to it. *HD06.*
 
 **Devil's advocate** — A review perspective where the agent challenges its own work:
 hallucinated libraries, unverified claims, missing alternatives (P16). *HD07.*

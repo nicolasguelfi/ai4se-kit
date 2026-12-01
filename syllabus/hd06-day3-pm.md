@@ -143,7 +143,7 @@ GSE-One: `§ 3.5 — Discovery & Planning`; `§ 8 — Complexity Budget`; `§ 4.
 
 ### Key ideas
 
-This morning's cycles, requirements elicitation and non-functional requirements, in practice. `/gse-reqs` starts with a conversation in plain language, then writes requirements (REQ-…) with Given / When / Then acceptance criteria, functional and non-functional, and ends with a quality checklist. `/gse-design` proposes the architecture decisions — a Gate. `/gse-preview` shows what will be built before building it. `/gse-status` shows the chain requirement → design → task: traceability.
+This morning's cycles, requirements elicitation and non-functional requirements, in practice. `/gse-reqs` starts with a conversation in plain language, then writes requirements (REQ-…) with Given / When / Then acceptance criteria, functional and non-functional, and ends with a quality checklist. `/gse-design` shows you the decisions that structure the sprint — components, data, interfaces, technologies — and you choose at a Gate. Each one is written in `design.md` (DES-…), and the Gate is recorded in the decision journal `.gse/decisions.md` (DEC-…), which points to it. The small code choices inside one task are made by the agent during production and listed at its end: you can go back on each. `/gse-preview` shows what will be built before building it. `/gse-status` shows the chain requirement → design → task: traceability.
 
 ### Exercise — Requirements and Design (15:45 · 55 min)
 
