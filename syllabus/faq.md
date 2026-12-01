@@ -12,7 +12,7 @@ your tutor window what the red lines mean.
 
 ## 2. Which mode: Full, Lightweight or Micro?
 GSE-One proposes a mode after `/gse-go`. **CalcApp: Full** (the whole lifecycle, to learn
-every activity). **Mini-project: Lightweight** (fewer artefacts, faster). Micro is for
+every activity). **Mini-project: Full too**, in short sprints that may each deliver only some artefacts; for a small project GSE-One proposes Lightweight: choose Full. Micro is for
 tiny throw-away scripts — not used in the course. If the proposed mode differs, choose
 *Discuss* and say which mode the course asks for.
 

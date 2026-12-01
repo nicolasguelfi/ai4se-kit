@@ -18,7 +18,7 @@
 At the end of this half-day you can:
 
 1. Open your last sprints with your trainer's advice, then finish rather than start: hold a delivery time by cutting scope.
-2. Deliver with GSE-One in Lightweight mode, and decide on a HIGH integrity finding.
+2. Deliver with GSE-One in Full mode, after its review, and decide on a HIGH finding.
 3. Find the empty shells of your own app and state its known limits in the README.
 4. Audit your own project against the AI Act, licences, secrets and personal data.
 
@@ -70,7 +70,7 @@ Saying your limits yourself is part of the delivery.
 **Steps:**
 
 1. From 11:00, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder, filled in by the audit of sheet « Audit Your Project »).
-2. 11:30, `/gse-deliver` of your last sprint: its integrity check lists at most 5 findings; a HIGH one stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
+2. 11:30, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
 3. Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, `git tag demo main`, `git push origin demo`.
 4. 12:00, freeze: no more change to the app's code. Rehearse your demo, step by step.
 5. A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.
@@ -91,7 +91,7 @@ Saying your limits yourself is part of the delivery.
 
 ### Links
 
-GSE-One: `§ 13.2 — Lightweight Mode` (minimal integrity check at delivery); `§ 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery` (backup tags). Glossary: deliver, freeze, empty stub, known limits, tag, project card.
+GSE-One: `§ 3.7 — Quality` (`/gse-review` before delivery); `§ 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery` (backup tags). Glossary: deliver, freeze, empty stub, known limits, tag, project card.
 
 ## Audit your project — the AI Act and practical rules, applied
 

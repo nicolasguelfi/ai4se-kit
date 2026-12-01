@@ -379,7 +379,7 @@ the agent's word.
 | 13:15 | **Delivery, maintenance, capitalisation**: theory, then **Exercise — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
 | 14:30 | Debrief |
 | 15:00 | **Framing a project**: theory, then **Exercise — Your project card** |
-| 15:45 | **Exercise — Start your mini-project** in **Lightweight** mode; the trainer validates each card ("green" or "reduce") |
+| 15:45 | **Exercise — Start your mini-project** in **Full** mode; the trainer validates each card ("green" or "reduce") |
 | 16:30 | Save both projects (last step of the « Start Your Mini-Project » sheet), then debrief and hands-up quiz, laptops closed |
 | 16:45 | Buffer |
 
@@ -390,9 +390,9 @@ project that you can finish and demo in a day and a half.
 - Delivery: merge strategy (a Gate), tag, changelog; no delivery over an open HIGH without your decision.
 - Backup tags `gse-backup/…`; pause and resume; the backlog for later ideas.
 - Capitalisation: project learnings, methodology feedback, competencies.
-- Mini-project = one user, one problem, 2-4 requirements, short sprints in Lightweight mode (about 3 points each, often 4 to 8); one page: scope, milestones, demo.
+- Mini-project = one user, one problem, 2-4 requirements, short sprints in Full mode (about 3 points each, often 4 to 8; a sprint may deliver only some artefacts); one page: scope, milestones, demo.
 - Your trainer as advisor: advice as a `gse-advisor` GitHub issue, read when each sprint opens (`/gse-plan`): accept, keep for later, or decline with a reason.
-- Lightweight mode: plan → requirements → production → delivery; no review or fix step — delivery runs a minimal integrity check instead.
+- Full mode, as on CalcApp: plan → requirements → (design if needed) → tests → production → review → (fix if needed) → delivery → capitalisation; `/gse-go` proposes Lightweight for a small project: choose Full.
 
 **Artefacts produced.** Delivered sprint on CalcApp (tag, release notes, capitalisation),
 mini-project repository with `.gse/` and its project card (`docs/project.md`).
@@ -421,14 +421,14 @@ checkpoints (see [recovery](recovery.md)).
 | 11:00 | The sprint goes on; **Exercise — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
-run short sprints on your own project in Lightweight mode, with your trainer's advice; compare two models with a grid rather than by feel.
+run short sprints on your own project in Full mode, with your trainer's advice; compare two models with a grid rather than by feel.
 
 **Key notions.**
 - Code → build → image → container → address; build once, deploy the same image everywhere.
 - Dockerfile = the recipe of the image (the CalcApp starter ships a tested one; GSE-One writes one only if it is missing).
 - Configuration in environment variables; secrets never in git (`.env` ignored, `.env.example` committed); a leaked key is revoked.
 - Build log vs runtime log; health check; healthy is not the right version; roll back first, debug after.
-- Lightweight sprint: plan → requirements → production → delivery; about 3 points per sprint, opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
+- Full-mode sprint, the CalcApp cycle; about 3 points per sprint, which may deliver only some artefacts (the first: often the plan and the requirements), opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
 - Advisor tickets (`gse-advisor` issues) decided when each sprint opens: accept, keep for later, or decline with a reason.
 - Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
@@ -466,7 +466,7 @@ everything that did not fit moved to the backlog.
 
 **Key notions.**
 - Milestone check: about 3 points per sprint; each task traced to a requirement; 2-5 requirements with Given/When/Then; one measurable non-functional requirement; out of scope in the backlog.
-- Each task on its own branch; PRODUCE runs the tests (Lightweight generates a minimal test strategy).
+- Each task on its own branch; `/gse-tests` writes the test strategy, PRODUCE runs the tests, `/gse-review` reads the result.
 - Cut scope early: "delivered at 16:15? If not, cut now." An unfinished task: « Deliver partial », the next `/gse-plan` offers it again.
 - The trainer reads the pushed projects and may leave advice for your next sprint.
 
@@ -475,7 +475,7 @@ everything that did not fit moved to the backlog.
 
 **Artefacts produced.** Validated `reqs.md` and plan; the day's sprints on `main`, each with its version tag; pushed repository.
 
-**Commands met.** `/gse-produce` · `/gse-status` · `/gse-backlog` · `/gse-deliver` · `/gse-pause` · `git push --all origin`.
+**Commands met.** `/gse-tests` · `/gse-produce` · `/gse-review` · `/gse-fix` · `/gse-status` · `/gse-backlog` · `/gse-deliver` · `/gse-compound` · `/gse-pause` · `git push --all origin`.
 
 **Recovery tag(s).** None for the mini-project; GSE-One backup tags `gse-backup/…` and
 `/gse-pause` checkpoints (see [recovery](recovery.md)).
@@ -499,7 +499,7 @@ everything that did not fit moved to the backlog.
 placeholder; look at your own project through law, licences, security and data.
 
 **Key notions.**
-- Lightweight delivery: a minimal integrity check (devil's advocate, at most 5 findings); a HIGH finding stops the merge until you decide.
+- Delivery after `/gse-review`: a HIGH finding stops the merge until you decide.
 - Each sprint opens with `/gse-plan --strategic`: your trainer's advice, the tasks not delivered, then about 3 points.
 - README = last task of your last sprint (from 11:00), through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
 - Freeze: after 12:00 no more change to the app's code (only the README and the audit of your project); rehearse the demo. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).

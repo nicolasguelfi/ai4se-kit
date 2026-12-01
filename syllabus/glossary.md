@@ -130,7 +130,7 @@ to feel vibe coding first-hand. *HD02.*
 Not to be confused with GSE-One's *sprint freeze*. *HD11.*
 
 **Full / Lightweight / Micro (modes)** — GSE-One's three ceremony levels. Full: the whole
-lifecycle (CalcApp). Lightweight: PLAN → REQS → PRODUCE → DELIVER (mini-project). Micro:
+lifecycle (CalcApp and your mini-project). Lightweight: PLAN → REQS → PRODUCE → DELIVER (proposed for a small project; not used in the course). Micro:
 throw-away scripts (not used). Chosen at a Gate after `/gse-go`. *HD05, HD08.*
 
 **Gallery** — The day-6 demos: half of the room presents at their laptop (5-7 minutes,
@@ -178,9 +178,9 @@ expertise, language, verbosity, decision involvement… so the agent adapts. *HD
 test of one component alone. Day 2: the data-layer test adds an expense and finds it on the
 Dashboard. *HD04.*
 
-**Integrity check (minimal)** — In Lightweight mode, the check `/gse-deliver` runs before
+**Integrity check (minimal)** — In Lightweight mode (not used in the course), the check `/gse-deliver` runs before
 merging (devil's advocate, at most 5 findings); a HIGH finding stops the merge until you
-decide. *HD08, HD11.*
+decide. *HD05.*
 
 **Issue (GitHub)** — A ticket on a repository. Course feedback: issues on
 `nicolasguelfi/gensem` with label `ai4se-ed2` — public, never confidential. *HD01.*
@@ -217,7 +217,7 @@ one): you pick one, or combine them. In GSE-One, a merge into `main` is a Gate. 
 and requirements validated, the day's sprints delivered (day 5, 15:15-16:15), your last sprint delivered (day 6, 11:30). *HD08, HD10.*
 
 **Mini-project** — Your own small professional project (one user, one problem, 2-4
-requirements), framed on one page, run in Lightweight mode, delivered and demonstrated
+requirements), framed on one page, run in Full mode in short sprints, delivered and demonstrated
 on day 6. *HD08-HD12.*
 
 **Model key** — Your personal, capped credential to call the model provider. It is a

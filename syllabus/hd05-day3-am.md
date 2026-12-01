@@ -64,7 +64,7 @@ Your own GenSEM can be small. It cannot be implicit.
 
 - 16 principles, among them: artefacts are everything, the human in the loop, risk classification, agent fallibility.
 - One lifecycle per sprint: collect → assess → plan → requirements → design → preview → tests → production → review → fix → delivery → capitalisation.
-- Three modes sized to the project: **Full** (CalcApp), **Lightweight** (your mini-project), **Micro**.
+- Three modes sized to the project: **Full**, **Lightweight**, **Micro**; this week, Full for CalcApp and for your mini-project.
 - Gates where you decide, with a 3-question grid: *Do I understand what is proposed? What do I lose if it is wrong? Would I have chosen differently?* At least one change or one refusal per activity, noted in the [tracking sheet](tracking-sheet.md).
 
 You receive the printed **orientation page** now (also in this kit: [orientation.md](orientation.md)).

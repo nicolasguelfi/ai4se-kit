@@ -16,7 +16,7 @@
 
 At the end of this half-day you can:
 
-1. Produce your tasks one by one in Lightweight mode, each on its branch, with its tests run.
+1. Produce your tasks one by one in Full mode, each on its branch, its acceptance test first, then review them.
 2. Cut scope early to hold a delivery date, and keep what you cut in the backlog.
 3. Defend your plan and requirements in two minutes, then deliver your current sprint — partially if needed.
 4. Say what got stuck in a deployment, and which log you read first.
@@ -50,7 +50,7 @@ The steps are those of sheet « Your Mini-Project in Short Sprints » (hd09): `/
 
 ### Links
 
-GSE-One: `§ 13.2 — Lightweight Mode`; `§ 8 — Complexity Budget`; `§ 3.4 — Backlog`. Glossary: milestone, backlog, complexity budget, acceptance criteria.
+GSE-One: `§ 14 — Standard Activity Groups (Lifecycle Phases)`; `§ 8 — Complexity Budget`; `§ 3.4 — Backlog`. Glossary: milestone, backlog, complexity budget, acceptance criteria.
 
 ## Deliver your current sprint (16:15)
 

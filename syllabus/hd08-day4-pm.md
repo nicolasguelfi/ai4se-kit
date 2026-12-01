@@ -8,8 +8,8 @@
 | 13:15 | 75 | Delivery, maintenance, capitalisation (theory 9, GSE-One 3, capitalisation commands 3, exercise 60) |
 | 14:30 | 15 | Debrief of the exercise |
 | 14:45 | 15 | Break |
-| 15:00 | 90 | Framing a project (theory 15, GSE-One 5, project card 25, start in Lightweight mode 45) |
-| 16:30 | 15 | Save both projects (last step of the « Start Your Mini-Project in Lightweight Mode » sheet), then debrief and hands-up quiz, laptops closed |
+| 15:00 | 90 | Framing a project (theory 15, GSE-One 5, project card 25, start in Full mode 45) |
+| 16:30 | 15 | Save both projects (last step of the « Start Your Mini-Project in Full Mode » sheet), then debrief and hands-up quiz, laptops closed |
 | 16:45 | 15 | Buffer |
 
 ## Learning goals
@@ -19,7 +19,7 @@ At the end of this half-day you can:
 1. Choose a merge strategy and justify it; say what a release is (tag, version number, change log).
 2. Name the four kinds of maintenance, and run a short retrospective.
 3. Close a GSE-One sprint end to end, and pick your work up again after a pause.
-4. Frame a mini-project you can finish in a day and a half, and start it in Lightweight mode.
+4. Frame a mini-project you can finish in a day and a half, and start it in Full mode, the cycle you ran on CalcApp.
 
 ## Delivery, maintenance, capitalisation
 
@@ -75,11 +75,11 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 ### Key ideas
 
-**Your mini-project.** Frame a small project of your own and drive it with GSE-One, end to end. "Professional" does not mean big; it means the method: plan before you build (`/gse-plan`), requirements with testable criteria before code (`/gse-reqs`), code and tests on a branch per task (`/gse-produce`), deliver with an integrity check (`/gse-deliver`).
+**Your mini-project.** Frame a small project of your own and drive it with GSE-One, end to end. "Professional" does not mean big; it means the method: plan before you build (`/gse-plan`), requirements with testable criteria before code (`/gse-reqs`), code and tests on a branch per task (`/gse-produce`), a review before you deliver (`/gse-review`, `/gse-deliver`).
 
 **Small enough to finish**: one user (a real person you can picture), one problem (in one sentence), 2-4 requirements (the smallest product that solves it — a minimum viable product, Ries 2011), what is out of scope written in the backlog, and four milestones: card validated today; on day 5, plan and requirements validated between 15:15 and 16:15, then your sprints of the day delivered by 16:15; your last sprint delivered at 11:30 on day 6.
 
-**The rules.** Judged on the process, not on the size. Short sprints in Lightweight mode: about 3 complexity points each (one to two hours), as many as your project needs — often 4 to 8. One app, no multi-service infrastructure. A deployable technology, or your own Dockerfile. An existing project: one small change, with `/gse-go --adopt`. Private repository allowed: no client code on a public one. Demo on day 6: problem, product, one GSE-One moment, one lesson — 5 to 7 minutes.
+**The rules.** Judged on the process, not on the size. Full mode, the cycle you ran on CalcApp, in short sprints: about 3 complexity points each (one to two hours), as many as your project needs — often 4 to 8; a sprint may deliver only the plan and the requirements, or one feature. One app, no multi-service infrastructure. A deployable technology, or your own Dockerfile. An existing project: one small change, with `/gse-go --adopt`. Private repository allowed: no client code on a public one. Demo on day 6: problem, product, one GSE-One moment, one lesson — 5 to 7 minutes.
 
 **Your trainer as advisor.** Push, and the trainer reads your repository during the sprints and in the evening. Advice comes as a GitHub issue labelled `gse-advisor`; it never touches your files. `/gse-plan` opens each sprint with one question: accept, keep for later, or decline with a reason — GSE-One answers on the issue. The advisor advises; you decide.
 
@@ -87,10 +87,11 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 ### How GSE-One solves it (concept only)
 
-*The problem:* a full method on a one-day project costs more than it gives; no method lets the scope explode.
+*The problem:* a full method on a one-day project looks too heavy; no method lets the scope explode.
 
-- The Lightweight mode runs a shorter cycle with fewer Gates: plan → requirements → production → delivery — no review, fix or capitalisation step.
-- Its net: `/gse-deliver` runs a minimal integrity check (devil's advocate, at most 5 findings); a HIGH finding stops the merge until you decide.
+- Full mode, the cycle you ran on CalcApp: plan → requirements → (design if needed) → tests → production → review → (fix if needed) → delivery → capitalisation.
+- At the mode Gate, `/gse-go` proposes Lightweight for a small project: in this course, choose Full.
+- Short sprints keep it light: about 3 points each; a sprint may deliver only some artefacts (the plan and the requirements, or one feature).
 - The sprint has a complexity budget: what does not fit goes to the backlog.
 - `/gse-go --adopt` brings an existing project under GSE-One without starting again.
 
@@ -115,7 +116,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **Debrief:** The trainer reads each card in one minute: "green" or "reduce".
 
-### Exercise — Start Your Mini-Project in Lightweight Mode (15:45 · 45 min)
+### Exercise — Start Your Mini-Project in Full Mode (15:45 · 45 min)
 
 *Framing a project*
 
@@ -124,17 +125,17 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 **Steps:**
 
 1. Create the project folder, `git init`, and its GitHub repository. Private? Invite the trainer to read it: on GitHub, Settings → Collaborators → add `nicolasguelfi`. Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. The trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.
-2. Install GSE-One in the folder; run `/gse-go` and choose Lightweight mode. Commit the `.gse/` folder (never list it in `.gitignore`): it is your project's memory, and what the trainer reads.
+2. Install GSE-One in the folder; run `/gse-go` and choose Full mode, the cycle you ran on CalcApp (for a small project it proposes Lightweight: choose Full at that Gate). Commit the `.gse/` folder (never list it in `.gitignore`): it is your project's memory, and what the trainer reads.
 3. Put every extra idea in the backlog, not in the plan.
 4. Folder outside `~/ai4se`? In that folder, run `~/ai4se/ai4se-kit/tutor add "$PWD"` (`$PWD` = the current folder).
 5. Show your card to the trainer: "green" or "reduce".
 6. Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.
 
-**Done when:** `/gse-status` shows Lightweight mode, the card is "green", the repository is pushed.
+**Done when:** `/gse-status` shows Full mode, the card is "green", the repository is pushed.
 
 **If stuck:** Your tutor window → raise your hand.
 
-**Going further:** Ask the agent what Full mode would add to your project compared with Lightweight mode, and note in your card why Lightweight is enough.
+**Going further:** Ask the agent what Lightweight mode would leave out of your project compared with Full mode, and note in your card which of those steps matters most to you.
 
 **Debrief:** Push both repositories (CalcApp and your project) — from now on, before each break; hands-up quiz.
 
@@ -146,7 +147,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 ### Links
 
-GSE-One: `§ 3.1 — Orchestration & Session` (`/gse-go`, `--adopt`); `§ 8 — Complexity Budget`. Glossary: mini-project, minimum viable product, Lightweight mode, backlog.
+GSE-One: `§ 3.1 — Orchestration & Session` (`/gse-go`, `--adopt`); `§ 8 — Complexity Budget`. Glossary: mini-project, minimum viable product, modes, backlog.
 
 ## Hands-up quiz
 
@@ -156,7 +157,7 @@ GSE-One: `§ 3.1 — Orchestration & Session` (`/gse-go`, `--adopt`); `§ 8 — 
 4. A new browser version breaks the app: which kind of maintenance? — *Adaptive maintenance.*
 5. Your mini-project in one sentence? — *One user, one problem — if it takes more, reduce.*
 
-Before you leave: both projects are saved by the last step of the « Start Your Mini-Project in Lightweight Mode » sheet (`/gse-pause` in each; CalcApp pushed to `mine`, your mini-project to `origin`).
+Before you leave: both projects are saved by the last step of the « Start Your Mini-Project in Full Mode » sheet (`/gse-pause` in each; CalcApp pushed to `mine`, your mini-project to `origin`).
 
 ## References
 
