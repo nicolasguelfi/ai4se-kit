@@ -165,7 +165,7 @@ GSE-One: `§ 3.6 — Engineering` (`/gse-reqs`); `§ 1.2 — Agile Software Engi
 
 ### Key ideas
 
-**Functional vs non-functional.** A functional requirement says *what* the system does ("add an expense"); a non-functional one says *how well* ("saved even if the browser closes", "the monthly total shows in under 200 ms for 1,000 expenses"). Missing a functional requirement removes a feature; missing a quality makes every feature slow, unsafe or unusable. The line is not always sharp (Glinz, 2007). Users rarely state qualities: you have to ask.
+**Functional vs non-functional.** A functional requirement says *what* the system does ("add an expense"); a non-functional one says *how well* ("saved even if the browser closes", "the monthly total shows in under 200 ms for 1,000 expenses"). If a functional requirement is not specified, the function is not built: one feature is absent, and it shows. If a non-functional requirement is not specified, no quality level is required or checked: every function may be slow, unsafe or unusable, and no test fails. The line is not always sharp (Glinz, 2007). Users rarely state qualities: you have to ask.
 
 **A checklist of qualities**: ISO/IEC 25010:2023 lists nine product quality characteristics — functional suitability, performance efficiency, compatibility, interaction capability (learnable, inclusive), reliability, security, maintainability, flexibility, safety.
 
