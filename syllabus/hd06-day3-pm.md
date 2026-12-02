@@ -111,9 +111,9 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 
 1. In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and answer the profile questions in plain language — for « Learning goals » answer « the GSE-One method », and turn the « Contextual tips » on.
 2. Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.
-3. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
+3. At the mode Gate, before choosing, ask opencode: « What would change for my CalcApp between the Lightweight, Standard and Full modes? » Then choose Full (the mode of this course); apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
 4. After the mode Gate, `/gse-go` may offer to go on (collect, assess, plan): answer **« Stop here, I continue in the next practice. »** Planning the sprint is the next exercise.
-5. Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.
+5. Ask opencode: « Show me my GSE-One profile and tell me how it changes the way you will work with me. » Do you recognise yourself? **Yours alone:** each profile is different. Then type `/gse-status`.
 6. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
 
 **Done when:** `/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) is noted in the tracking sheet.
@@ -150,10 +150,11 @@ The technical planning cycle of day 2, now with the method. A sprint is a cycle 
 
 **Steps:**
 
-1. Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).
-2. Ask opencode: « Show me the sprint plan: its tasks and their complexity points »; count them.
-3. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog.
-4. Compare with the `docs/plan.md` you wrote by hand on day 2.
+1. In opencode (in `~/ai4se/calcapp`), type `/gse-go`: it chains collect (what the project already has), assess (what is missing) and plan. Read what each activity tells you; if a word is unclear, ask: « What did collect just find in my project, and why do you need it before planning? »
+2. Ask opencode: « In my project ~/ai4se/calcapp, show me the sprint plan: its tasks, their order and their complexity points, and explain how you estimated the points. » Count the tasks. Example: the day-2 plan of CalcApp had 7 tasks (T1 expense type … T7 styling); one sprint holds only 2 or 3.
+3. Before the plan Gate, discuss the scope: « If I keep only these 2 or 3 tasks, what can I demo tomorrow, and what do I lose? Which task is the riskiest? » Ask « why? » until you understand its order.
+4. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog. **Your own decision:** your plan will differ from your neighbour's.
+5. Compare with the `docs/plan.md` you wrote by hand on day 2. Ask opencode: « Compare your sprint plan with my docs/plan.md: what did you add, what did I have that you missed? »
 
 **Done when:** `/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.
 
@@ -191,12 +192,13 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 
 **Steps:**
 
-1. `/gse-reqs`: answer in plain language; check that every functional requirement has testable acceptance criteria (Given / When / Then).
-2. Add yourself at least one measurable non-functional requirement, for example "1,000 expenses are listed in less than 200 ms".
-3. `/gse-design`: a Gate — apply the grid.
-4. `/gse-preview`: compare with what you had in mind.
-5. `/gse-status`: check the chain requirement → design → task.
-6. Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.
+1. `/gse-reqs`: answer its questions in plain language — what should the next version of CalcApp do, for whom? Example: « As a user, I want the total of my expenses per category. » **Your own answer:** you decide what your CalcApp does next; your requirements are yours.
+2. Check that every functional requirement has testable acceptance criteria (Given / When / Then). Example: Given the expenses 42.50 Food and 7.50 Transport, When I open the dashboard, Then the total shows 50.00. If one is vague, ask: « Rewrite this requirement with Given / When / Then criteria I can test. »
+3. Add yourself at least one measurable non-functional requirement, for example "1,000 expenses are listed in less than 200 ms" or "the form works with the keyboard only". First ask opencode: « Which non-functional requirements matter for CalcApp, and how would we measure each one? » **Your own choice.**
+4. `/gse-design`: a Gate. Before choosing, ask: « What are the consequences of each option for CalcApp, now and when it grows? » Then apply the grid. **Your own decision.**
+5. `/gse-preview`: compare with what you had in mind; if it differs, say what you want changed.
+6. `/gse-status`: check the chain requirement → design → task. Ask opencode: « Show me which task implements each of my requirements. »
+7. Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.
 
 **Done when:** `reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; the design is validated; the links show in `/gse-status`.
 
