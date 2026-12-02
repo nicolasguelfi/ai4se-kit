@@ -64,6 +64,8 @@ The new files are part of your project: committed on a branch, merged into `main
 
 **Open your orientation page** before your first `/gse-go`: on GitHub, https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md, or ask your tutor window « Show me the orientation page ». Keep it open in a browser tab until day 6. « Where am I? »: the activities of a sprint in order, and the commands to find your place. « When the agent drifts »: the 6 steps to try, in order.
 
+The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4 commands, § 5 agents); keep it open until day 6.
+
 ### Exercise — Discover GSE-One on Your CalcApp (13:50 · 40 min)
 
 *Defining your GenSEM, now with GSE-One*
