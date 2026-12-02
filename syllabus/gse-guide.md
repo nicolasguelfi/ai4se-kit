@@ -112,7 +112,7 @@ In opencode each activity is the command `/gse-<name>`.
 | `/gse-design` | `design.md` | Architecture, components, interfaces, shared state; decisions logged. |
 | `/gse-preview` | `preview.md` | Shows what will be built before building it (description or scaffold). |
 | `/gse-tests` | `tests.md` | Test strategy, test environment, tests, test campaigns and evidence. |
-| `/gse-produce` | `produce.md` | Implements a task on a feature branch in its own worktree ([git-worktree-guide](git-worktree-guide.md)): for a code task, the acceptance test first (run red, committed), then the code; then runs the tests. |
+| `/gse-produce` | `produce.md` | Implements a task, as set by `git.strategy` in `.gse/config.yaml`: Full (`worktree`) — a feature branch in its own worktree ([git-worktree-guide](git-worktree-guide.md)); Lightweight (`branch-only`) — a feature branch, no worktree; Micro (`none`) — no branch. When `testing.strategy` resolves to ATDD (default `auto`: a code task that traces a REQ with Given / When / Then criteria, never in Micro), the acceptance test comes first (run red, committed), then the code; then it runs the tests (Step 3.1 — Acceptance Test First). |
 | `/gse-review` | `review.md` | Multi-perspective review of the sprint's branch diff, incl. devil's advocate; findings RVW-NNN. |
 | `/gse-fix` | `fix.md` | Fixes review findings on a fix branch, traced to the findings; a code defect starts with a failing regression test. |
 | `/gse-deliver` | `deliver.md` | Merges, tags, writes release notes, cleans branches; closes (freezes) the sprint. |
@@ -127,6 +127,14 @@ Each activity file has the same skeleton: frontmatter (`description`), options, 
 
 ## 5. The agents — `gse-one/src/agents/`
 
+The orchestrator is the session itself (on opencode, `AGENTS.md`). Some work runs in a **sub-agent**: a separate session with a fresh context, without the conversation history (orchestrator, « Context Architecture »):
+
+- `/gse-review`: one sub-agent per perspective, in parallel, read-only, plus the devil's advocate (another model preferred);
+- `/gse-tests`: the test-strategist, on the strategy and on the TST- specs;
+- `/gse-reqs`: the requirements-analyst; `/gse-design`: the security-auditor; `/gse-preview`: the ux-advocate (the skill text says « sub-agent — adopt this role »);
+- `/gse-produce`: one generic sub-agent per task, one after the other;
+- `/gse-compound`: one isolated sub-agent.
+
 | File | Role |
 |---|---|
 | `gse-orchestrator.md` | The main identity: runs the lifecycle, the 16 principles, the decision tree behind `/gse-go`. |
@@ -137,7 +145,7 @@ Each activity file has the same skeleton: frontmatter (`description`), options, 
 | `security-auditor.md` | Vulnerabilities and risks (design, review). |
 | `ux-advocate.md` | User experience and accessibility (preview, review). |
 | `devil-advocate.md` | Challenges the agent's own work: hallucinations, unverified claims (review, deliver). |
-| `guardrail-enforcer.md` | Reference rules for guardrails (Soft / Hard / Emergency); enforced by hooks, not spawned. |
+| `guardrail-enforcer.md` | Reference rules for guardrails (Soft / Hard / Emergency); applied by the hooks (code) and by the « Step 0 » checks written in each skill (applied by the model); not spawned (its « Activated by » line). |
 | `coach.md` | Watches the collaboration on 8 axes (pedagogy, velocity, engagement…) and gives advice. |
 | `deploy-operator.md` | Safe, step-by-step deployment (deploy). |
 | `gse-orchestrator-lite.md` | Condensed orchestrator for one other agent (Codex) — ignore in the course. |
@@ -213,8 +221,29 @@ tool with that line as offset; in your terminal, open the file at that line).
 | A step of an activity | `git -C ~/ai4se/gensem grep -n -e "^### Step" -e "^#### Step" -- gse-one/src/activities/NAME.md` | that step only |
 | A term | `git -C ~/ai4se/gensem grep -n -i "TERM" -- gse-one-spec.md` (add `-m 20` to see only the first 20 hits) | spec § 16 — Glossary first |
 | opencode install problems | `git -C ~/ai4se/gensem grep -n -e "^## " -e "^### " -- INSTALL-OPENCODE.md` | § 7 — Troubleshooting |
+| What the plugin installed in your project | in your terminal, in the project folder (not a `git grep`): `ls .opencode/*/` | § 8 below |
 
 **Rules for the tutor.** Search with a precise pattern, read at most the one or two
 sections found, cite them ("spec § 9.2 — Levels"), and say when the course or the spec
 does not cover the question. The clone is pinned to v0.93.5, the version the course was built on; a project may run
 a newer patch (`cat .opencode/VERSION`).
+
+---
+
+## 8. What the plugin installs in opencode (by category)
+
+Source: `INSTALL-OPENCODE.md` § 3 — Files written (Mode A, the course install: `<project>/.opencode/`, `AGENTS.md`, `opencode.json`).
+**Code acts without the model (hooks, scripts); instructions are applied by the model (`AGENTS.md`, skills, agents).**
+
+| What is installed | What it is | When it acts | Who triggers it |
+|---|---|---|---|
+| `AGENTS.md` | The orchestrator, between the `GSE-ONE START` / `GSE-ONE END` markers. It is not a command. | On every request | opencode adds it to every request |
+| `.opencode/skills/` + `.opencode/commands/` | The 24 activities | When you type `/gse-<name>` | You: the skill's instructions are loaded into the agent's context |
+| `.opencode/agents/` | The specialised agents (`mode: subagent`) | When an activity needs one (§ 5) | The orchestrator, through opencode's task tool; each runs in its own session |
+| `.opencode/plugins/gse-guardrails.ts` | The hooks: plain code, it does not go through the model | Before each bash command: blocks a direct commit on `main` (exceptions: a record-only commit under `.gse/`, `docs/sprints/`…, the first commit, protection switched off in `.gse/config.yaml`) and a force push (`-f`, `--force`, `--force-with-lease`, `+refspec`). After a `git push`: appends « WARNING: N open review findings » to the result the model reads — the push has already happened, so the real block is `/gse-deliver`'s pre-flight | opencode, automatically. The rules match the command text: a command run another way (for example from a script) can slip through |
+| `.opencode/templates/` (29 files) | Starting files for `.gse/` (config, profile, status, plan, backlog, decisions, sources, checkpoint), sprint artefacts (`sprint/…`, test-campaign, intent, learning-note), deployment (`Dockerfile.node` / `python` / `static` / `streamlit`, `deploy.json`), plus `MANIFEST.yaml` | When an activity creates a file | The activity copies the template |
+| `.opencode/tools/` (5 Python scripts) | `dashboard.py` regenerates `docs/dashboard.html`; `project-audit.py` runs `/gse-audit` (also headless for CI, exit codes 0-3 by severity); `deploy.py` and `coolify_client.py` serve `/gse-deploy`; `counters.py` allocates IDs | When an activity runs them (the dashboard after edits) | The activity, through a shell command |
+| `.opencode/references/` (3 files) | Operations notes for `/gse-deploy` (Hetzner, SSH, private repository) | During `/gse-deploy` | The activity reads them |
+| `opencode.json` (deep-merged) | Permissions: skills allowed; task tool allowed only for the GSE agents plus « general »; bash denies `git push --force *` | On every tool call | opencode |
+| `~/.gse-one` | A one-line registry giving the install path | When a skill looks for a tool, template or reference | The skill's shell command |
+| `.opencode/VERSION` | The installed GSE-One version | When you or an activity reads it (`cat .opencode/VERSION`) | — |
