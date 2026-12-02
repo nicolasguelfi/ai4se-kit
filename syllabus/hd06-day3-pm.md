@@ -95,7 +95,9 @@ git switch main && git merge --no-ff --no-edit chore/gse-one
 
 The new files are part of your project: committed on a branch, merged into `main` (since yesterday evening `main` holds your v0.1, and it only receives merges). `/gse-go` is the single entry point: it profiles you (expertise, language, how much you want to be involved), proposes a mode at a Gate, and chooses the next activity. Its state lives in `.gse/`: `profile.yaml` (you), `status.yaml` (where the project is), `backlog.yaml` (the work items), `plan.yaml` (the current sprint).
 
-**Phase 6 — Open Your Orientation Page** before your first `/gse-go`: on GitHub, https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md, or ask your tutor window « Show me the orientation page ». Keep it open in a browser tab until day 6. « Where am I? »: the activities of a sprint in order, and the commands to find your place. « When the agent drifts »: the 6 steps to try, in order.
+**Phase 6 — Open Your Orientation Page.** Open this address in your browser, and keep the tab open until day 6: https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md
+
+Or ask opencode (tutor window): « Show me the orientation page of the course kit. » Do it before your first `/gse-go`. « Where am I? »: the activities of a sprint in order, and the commands to find your place. « When the agent drifts »: the 6 steps to try, in order.
 
 The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4 commands, § 5 agents); keep it open until day 6. Then the sheet below.
 
