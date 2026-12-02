@@ -65,18 +65,21 @@ npm ci && npm run test:run
 
 The merge brings the starter's last fix: the tests pass on Node 26, and the copies of the tests that GSE-One keeps in `.worktrees/` are left out.
 
-**Phase 4 — Push CalcApp to GitHub.** Your CalcApp goes to your own GitHub repository, pushed before each break and every evening:
+**Phase 4 — Push CalcApp to GitHub.** Your own repository, which the trainer can follow. Copy these lines, one after the other:
 
 ```bash
+cd ~/ai4se/calcapp && git switch main
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \
   && gh repo rename calcapp-day2 -R "$r" --yes   # old calcapp kept as calcapp-day2
 gh repo create calcapp --public --source=. --remote=mine
-gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
 git push mine --all && git push mine --tags
-gh repo view calcapp --json url -q .url      # your repository address: copy it into your browser
+gh repo view calcapp --json url -q .url      # your repository address
 ```
 
-Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password. The first line does nothing if you have no `calcapp` repository yet; otherwise your old one is kept, renamed `calcapp-day2`, and nothing is deleted. No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). Other push problems: [recovery](recovery.md) « Pushing CalcApp to your GitHub fails ».
+Done when the last line prints your address, https://github.com/your-login/calcapp. Push again before each break and every evening. The invitation gives the trainer your repository: as advisor, the trainer can then label the tickets that `/gse-plan` reads (`gse-advisor`). If a line fails, send the address to the trainer by a Teams direct message or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password. The `gh repo rename` line does nothing if you have no `calcapp` repository yet; otherwise your old one is kept, renamed `calcapp-day2`, and nothing is deleted. No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). Other push problems: [recovery](recovery.md) « Pushing CalcApp to your GitHub fails ».
 
 **Phase 5 — Install GSE-One in CalcApp.** GSE-One is installed **per project**: the same command as on day 1, run inside your CalcApp folder this time.
 

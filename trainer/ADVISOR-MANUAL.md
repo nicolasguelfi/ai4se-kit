@@ -65,9 +65,15 @@ Where the addresses come from: learners send them by Teams direct message or e-m
 Columns: `id` (v01, v02… as in the tracking sheet), `name` (for you only), `repo` (`account/repo` or GitHub
 address), `project` (optional), `url` (live application address, optional).
 
-**Access to the repositories.** CalcApp is public (nothing to do). A **private** mini-project must invite you:
+**Access to the repositories.** Only a collaborator can put the `gse-advisor` label on an issue. CalcApp invites you
+from Phase 4 of hd06 (`gh api -X PUT repos/<login>/calcapp/collaborators/nicolasguelfi`, label created by the same block;
+a restart from a `pN-start` tag invites you again). A **private** mini-project must invite you too:
 GitHub → Settings → Collaborators → `nicolasguelfi` (sheet hd08 asks the learners to). Accept the invitations
-you receive by e-mail or on github.com/notifications.
+by e-mail, on github.com/notifications, or all at once:
+
+```sh
+for id in $(gh api user/repository_invitations -q '.[].id'); do gh api -X PATCH user/repository_invitations/$id; done
+```
 
 Prepare the folder for your coding agent (Claude Code, opencode, Codex or Gemini):
 
@@ -170,7 +176,7 @@ the next sprint).
 |---|---|
 | A board row says « cannot read the repository » | private repository without an invitation, or a wrong address in `roster.csv` |
 | The board does not show today's work | the learner has not pushed: `git push` |
-| `create` fails: insufficient rights | private repository: you need the collaborator invitation |
+| `create` fails: insufficient rights | invitation not accepted yet: labels need you as a collaborator, even on the public CalcApp (accept it, see § 2) |
 | The learner never saw your tickets | no new sprint opened yet, or their `gh` is not signed in (`gh auth status` on their side), or their GSE-One is older than 0.93.4 (`tutor version`) |
 | A ticket stays open after « Accepted » | normal: it closes when the matching task is delivered (`/gse-deliver`) |
 

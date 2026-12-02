@@ -66,7 +66,9 @@ git checkout --ours README.md && git add README.md && git commit --no-edit
 npm ci && npm run test:run
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p3 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
 ```
 
 **`p5-start`**:
@@ -79,7 +81,9 @@ cd calcapp && git switch -C main p5-start && npm ci && npm run test:run
 cp ../calcapp-before-p5/.gse/profile.yaml .gse/                     # your GSE-One profile
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p5 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
 ```
 
 **`p6-start`**:
@@ -92,7 +96,9 @@ cd calcapp && git switch -C main p6-start && npm ci && npm run test:run
 cp ../calcapp-before-p6/.gse/profile.yaml .gse/                     # your GSE-One profile
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p6 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
 ```
 
 **`p7-start`** (the sprint branches are recreated from their `p7-branch/*` tags):
@@ -106,11 +112,14 @@ cp ../calcapp-before-p7/.gse/profile.yaml .gse/                     # your GSE-O
 for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p7 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
 ```
 
 Then `cd ~/ai4se/calcapp && opencode`, and `/gse-go` (not `/gse-resume`, see below). Edge cases:
 - `calcapp-before-pN` already exists on GitHub (a second restart from the same tag): the rename and the creation fail with a visible message: raise your hand.
+- The trainer's invitation does not follow a renamed repository: the block invites the trainer again on the new `calcapp`.
 - `calcapp-before-pN` already exists as a folder: `mv` puts `calcapp` inside it; nothing is lost.
 
 From `p3-start` on (day 3), GSE-One takes `main` as the reference: restart on `main`, not
