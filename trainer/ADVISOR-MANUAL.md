@@ -177,6 +177,7 @@ the next sprint).
 | A board row says « cannot read the repository » | private repository without an invitation, or a wrong address in `roster.csv` |
 | The board does not show today's work | the learner has not pushed: `git push` |
 | `create` fails: insufficient rights | invitation not accepted yet: labels need you as a collaborator, even on the public CalcApp (accept it, see § 2) |
+| You run hd06 Phase 4 yourself (rehearsal): the invite line answers HTTP 422 « Repository owner cannot be a collaborator » | normal: you own the repository and cannot invite yourself; the other lines are not affected |
 | The learner never saw your tickets | no new sprint opened yet, or their `gh` is not signed in (`gh auth status` on their side), or their GSE-One is older than 0.93.4 (`tutor version`) |
 | A ticket stays open after « Accepted » | normal: it closes when the matching task is delivered (`/gse-deliver`) |
 
