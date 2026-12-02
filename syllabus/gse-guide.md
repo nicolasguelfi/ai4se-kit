@@ -93,18 +93,12 @@ Rarely needed in the course. Main chapters:
 
 In opencode each activity is the command `/gse-<name>`.
 
+**In the order of a sprint**
+
 | Command | File | What it does |
 |---|---|---|
 | `/gse-go` | `go.md` | Single entry point: detects project state and proposes/runs the next activity; adopts an existing project; recommends the mode. |
-| `/gse-status` | `status.md` | Where am I: sprint, current activity, artefacts, health, branches and worktrees. |
-| `/gse-health` | `health.md` | Health dashboard (8 dimensions in Full, 3 in Lightweight). |
-| `/gse-pause` | `pause.md` | Commits pending work and saves a checkpoint to resume later. |
-| `/gse-resume` | `resume.md` | Reloads the last checkpoint, checks worktrees, tells you where you stopped. |
-| `/gse-task` | `task.md` | Ad-hoc task outside the normal flow, on its own branch; `--spike` for a throw-away experiment. |
-| `/gse-audit` | `audit.md` | Checks the project for drift from the method (missing evidence, skipped steps). |
 | `/gse-hug` | `hug.md` | Builds or updates your user profile (expertise, language, involvement…); initialises git and `.gse/`. |
-| `/gse-learn` | `learn.md` | Learning session on a topic (quick, deep, roadmap of competencies). |
-| `/gse-backlog` | `backlog.md` | View and manage the unified list of work items (pool vs sprint). |
 | `/gse-collect` | `collect.md` | Inventories existing artefacts (this project, other sources). |
 | `/gse-assess` | `assess.md` | Gap analysis: what is covered, partial, missing with respect to the goals. |
 | `/gse-plan` | `plan.md` | Builds or adjusts the sprint plan (`.gse/plan.yaml`): tasks, budget, sprint branch. When a sprint opens, first shows your advisor's tickets (GitHub issues labelled `gse-advisor`): you accept, keep or decline each one. |
@@ -116,9 +110,22 @@ In opencode each activity is the command `/gse-<name>`.
 | `/gse-review` | `review.md` | Multi-perspective review of the sprint's branch diff, incl. devil's advocate; findings RVW-NNN. |
 | `/gse-fix` | `fix.md` | Fixes review findings on a fix branch, traced to the findings; a code defect starts with a failing regression test. |
 | `/gse-deliver` | `deliver.md` | Merges, tags, writes release notes, cleans branches; closes (freezes) the sprint. |
-| `/gse-deploy` | `deploy.md` | Deploys the project to a server (Solo / Instructor / Learner roles). |
 | `/gse-compound` | `compound.md` | End-of-sprint capitalization on 3 axes: project, methodology, competencies. |
 | `/gse-integrate` | `integrate.md` | Routes what compound captured (project rules, upstream issues, learning notes). |
+
+**At any time**
+
+| Command | File | What it does |
+|---|---|---|
+| `/gse-status` | `status.md` | Where am I: sprint, current activity, artefacts, health, branches and worktrees. |
+| `/gse-health` | `health.md` | Health dashboard (8 dimensions in Full, 3 in Lightweight). |
+| `/gse-pause` | `pause.md` | Commits pending work and saves a checkpoint to resume later. |
+| `/gse-resume` | `resume.md` | Reloads the last checkpoint, checks worktrees, tells you where you stopped. |
+| `/gse-backlog` | `backlog.md` | View and manage the unified list of work items (pool vs sprint). |
+| `/gse-task` | `task.md` | Ad-hoc task outside the normal flow, on its own branch; `--spike` for a throw-away experiment. |
+| `/gse-learn` | `learn.md` | Learning session on a topic (quick, deep, roadmap of competencies). |
+| `/gse-audit` | `audit.md` | Checks the project for drift from the method (missing evidence, skipped steps). |
+| `/gse-deploy` | `deploy.md` | Deploys the project to a server (Solo / Instructor / Learner roles). |
 
 Each activity file has the same skeleton: frontmatter (`description`), options, prerequisites,
 `## Workflow` with numbered steps. Search a step by its title: `git -C ~/ai4se/gensem grep -n "^### Step" -- gse-one/src/activities/NAME.md`.
@@ -135,18 +142,20 @@ The orchestrator is the session itself (on opencode, `AGENTS.md`). Some work run
 - `/gse-produce`: one generic sub-agent per task, one after the other;
 - `/gse-compound`: one isolated sub-agent.
 
+In the order you meet them.
+
 | File | Role |
 |---|---|
 | `gse-orchestrator.md` | The main identity: runs the lifecycle, the 16 principles, the decision tree behind `/gse-go`. |
+| `coach.md` | Watches the collaboration on 8 axes (pedagogy, velocity, engagement…) and gives advice. |
 | `requirements-analyst.md` | Checks that requirements are complete, testable, traceable (reqs, review). |
 | `architect.md` | Evaluates architecture decisions (design, review). |
-| `test-strategist.md` | Test coverage, strategy and evidence quality (tests, review). |
-| `code-reviewer.md` | Code quality, security, maintainability (review). |
 | `security-auditor.md` | Vulnerabilities and risks (design, review). |
 | `ux-advocate.md` | User experience and accessibility (preview, review). |
+| `test-strategist.md` | Test coverage, strategy and evidence quality (tests, review). |
+| `code-reviewer.md` | Code quality, security, maintainability (review). |
 | `devil-advocate.md` | Challenges the agent's own work: hallucinations, unverified claims (review, deliver). |
 | `guardrail-enforcer.md` | Reference rules for guardrails (Soft / Hard / Emergency); applied by the hooks (code) and by the « Step 0 » checks written in each skill (applied by the model); not spawned (its « Activated by » line). |
-| `coach.md` | Watches the collaboration on 8 axes (pedagogy, velocity, engagement…) and gives advice. |
 | `deploy-operator.md` | Safe, step-by-step deployment (deploy). |
 | `gse-orchestrator-lite.md` | Condensed orchestrator for one other agent (Codex) — ignore in the course. |
 
@@ -157,8 +166,53 @@ HIGH / MEDIUM / LOW (CRITICAL only by escalation — spec § 2 P15 — Agent Fal
 
 ## 6. The 16 principles — `gse-one/src/principles/`
 
-| # | Short title | File |
-|---|---|---|
+The rules GSE-One follows, grouped by what they change for you. Each file is short and can be read whole.
+
+### You decide
+
+| # | Principle | File | What you see |
+|---|---|---|---|
+| P4 | Human-in-the-Loop | `human-in-the-loop.md` | For every important decision the agent stops and asks you; small ones it makes alone. |
+| P7 | Risk Classification | `risk-classification.md` | Each decision is sorted by risk: Auto (the agent decides and logs it), Inform (it decides and tells you in one line), Gate (it stops, you choose). Your profile moves the threshold. |
+| P8 | Consequence Visibility | `consequence-visibility.md` | At a Gate, each option shows its consequences now, in 3 months and in 1 year. |
+
+### The agent is checked
+
+| # | Principle | File | What you see |
+|---|---|---|---|
+| P15 | Agent Fallibility | `agent-fallibility.md` | The agent says how sure it is (Verified / High / Moderate / Low) and never states a guess as a fact. |
+| P16 | Adversarial Review | `adversarial-review.md` | The agent challenges its own work and your choices (devil's advocate); after a run of proposals you accepted as is, it asks you to discuss one. |
+| P11 | Guardrails | `guardrails.md` | Three levels: Soft advises; Hard blocks until you confirm, with a reason; Emergency stops a dangerous action (force push, a secret in a commit, data loss). |
+| P13 | Hooks | `hooks.md` | Code that acts on project events without the model; in opencode, the hooks of § 8 (commit on `main` and force push blocked, a warning after a push with open review findings). |
+
+### Everything is written and linked
+
+| # | Principle | File | What you see |
+|---|---|---|---|
+| P3 | Artefacts Are Everything | `artefacts-are-everything.md` | Everything that matters is a file: code, requirements, design, tests, plans, decisions, lessons. |
+| P6 | Traceability | `traceability.md` | Each artefact has an ID (REQ-, DES-, TST-, TASK-, RVW-, DEC-…) and links to where it comes from: you can follow a requirement to its tests and its code. |
+| P1 | Iterative & Incremental | `iterative-incremental.md` | Work goes in sprints; each sprint adds its files to the project (`docs/sprints/sprint-NN/`). |
+| P12 | Version Control | `version-control.md` | `main` is protected; one branch per task (in its own worktree in Full mode); merging is a Gate. |
+
+### Plan within a budget
+
+| # | Principle | File | What you see |
+|---|---|---|---|
+| P5 | Planning at Every Level | `planning-at-every-level.md` | The agent plans before it acts, at every level: project, sprint, task. |
+| P10 | Complexity Budget | `complexity-budget.md` | Each sprint has a budget of complexity points (1 point ≈ one hour of work with the agent); what does not fit goes to the backlog. |
+
+### It adapts to you
+
+| # | Principle | File | What you see |
+|---|---|---|---|
+| P9 | Adaptive Communication | `adaptive-communication.md` | The agent explains with examples from your domain, at your level (your profile): it translates, it does not simplify. |
+| P14 | Knowledge Transfer | `knowledge-transfer.md` | The coach gives short tips during the work and proposes a learning session at natural pauses (`/gse-learn`); your progress is noted. |
+| P2 | Agile Terminology | `agile-terminology.md` | Shared agile words (sprint, backlog, user story, acceptance criterion…); the project glossary has the final word. |
+
+The spec (§ 2 — Core Principles) uses longer titles, e.g. "P7 — Risk-Based Decision
+Classification", "P14 — Knowledge Transfer (Coaching)".
+
+---|---|---|
 | P1 | Iterative & Incremental | `iterative-incremental.md` |
 | P2 | Agile Terminology | `agile-terminology.md` |
 | P3 | Artefacts Are Everything | `artefacts-are-everything.md` |
