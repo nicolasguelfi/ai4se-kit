@@ -56,7 +56,7 @@ At the end of this half-day you can:
 4. `/gse-deliver`: it first shows a map of its steps, then stops at Gates. At the merge strategy Gate, ask opencode: « What would the history of main look like with a merge commit, and with a squash, for my sprint? » Then choose. **Your own decision:** justify your choice in one sentence and note it in the tracking sheet.
 5. `/gse-compound`: read the lessons it captured in the capitalisation file (`compound.md`) and ask opencode: « Which lessons did you keep from my sprint, and on what evidence? » **Yours alone:** add one lesson of your own — what you would do differently next sprint (e.g. « write the edge cases, such as an amount of 0, before `/gse-tests` »).
 6. `/gse-health`: compare with the numbers you noted this morning in the tracking sheet. Ask opencode: « Compared with this morning, which health dimension changed most, and which of today's actions explains it? » **Your own answer:** your scores are not your neighbour's.
-7. Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were?
+7. Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were? If it offers to go on: answer **« Stop here, I continue in the next practice. »**
 
 **Done when:** `/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.
 

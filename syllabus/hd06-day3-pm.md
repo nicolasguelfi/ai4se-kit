@@ -161,6 +161,7 @@ The technical planning cycle of day 2, now with the method. A sprint is a cycle 
 3. Before the plan Gate, discuss the scope: « If I keep only these 2 or 3 tasks, what can I demo tomorrow, and what do I lose? Which task is the riskiest? » Ask « why? » until you understand its order.
 4. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog. **Your own decision:** your plan will differ from your neighbour's.
 5. Compare with the `docs/plan.md` you wrote by hand on day 2. Ask opencode: « Compare your sprint plan with my docs/plan.md: what did you add, what did I have that you missed? »
+6. When your plan is validated, GSE-One may offer to go on (requirements, design): answer **« Stop here, I continue in the next practice. »**
 
 **Done when:** `/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.
 
@@ -210,7 +211,8 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 4. `/gse-design`: a Gate. Before choosing, ask: « What are the consequences of each option for CalcApp, now and when it grows? » Then apply the grid. **Your own decision.**
 5. `/gse-preview`: compare with what you had in mind; if it differs, say what you want changed.
 6. `/gse-status`: check the chain requirement → design → task. Ask opencode: « Show me which task implements each of my requirements. »
-7. Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.
+7. Before you save, if GSE-One offers to go on (tests, production): answer **« Stop here, I continue in the next practice. »**
+8. Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.
 
 **Done when:** `reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; the design is validated; the links show in `/gse-status`.
 
