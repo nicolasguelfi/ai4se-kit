@@ -46,7 +46,7 @@ Then open the Actions tab of your repository on GitHub: one CI run per push sinc
 
 Yesterday's cycle (hd05): verification and validation, test levels, test cases from equivalence classes and boundaries, the oracle problem. This morning you apply it before the agent does: five lines of strategy on paper, then `/gse-tests` (strategy derived from the requirements), `/gse-produce` (on a feature branch: the acceptance test first, run red and committed, then the code and its unit tests; tests run, evidence kept), `/gse-review` (several reviewers, findings RVW-… ranked HIGH / MEDIUM / LOW). As on day 2, you are the judge: at least one reasoned refusal.
 
-### Exercise — Test Strategy, Production, Review (09:25 · 80 min + 11:00 · 30 min)
+### Exercise — Test Strategy, Production, Review (about 2 hours, in two parts)
 
 *Verification and validation*
 
@@ -57,12 +57,12 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 1. On paper, 5 lines: your test strategy for the next requirement — which levels, which edge cases.
 2. `/gse-tests`: compare with your strategy; accept or refuse at least one point.
 3. `/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
-4. Part 2 (11:00): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».
+4. Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».
 5. Do you agree with the triage? Refuse at least one finding, with a written reason.
 
 **Done when:** Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted with at least one reasoned refusal.
 
-**Mid-point:** 10:05 — your test strategy is validated.
+**Mid-point:** Your test strategy is validated.
 
 **If stuck:** Your tutor window → restart from the tag `p6-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
@@ -100,11 +100,11 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 - In Lightweight mode it keeps 3 of them: tests, review findings, git hygiene.
 - Tests leave evidence; the review reads the results of your tools, not the agent's word.
 
-### Exercise — Measure Your CalcApp (11:58 · 12 min)
+### Exercise — Measure Your CalcApp (about 15 minutes)
 
 *Measuring quality*
 
-**Goal:** Three measures of the quality of your code (the quality kit was checked at 09:00).
+**Goal:** Three measures of the quality of your code (the quality kit was checked this morning).
 
 **Steps:**
 

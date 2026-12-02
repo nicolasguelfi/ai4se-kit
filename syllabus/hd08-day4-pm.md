@@ -42,7 +42,7 @@ At the end of this half-day you can:
 - `/gse-compound` captures lessons on three axes: the project, the method, your competencies.
 - `/gse-pause` and `/gse-resume` keep the thread between sessions; `/gse-backlog` keeps ideas for later.
 
-### Exercise — Full Cycle and Continuity (13:30 · 60 min)
+### Exercise — Full Cycle and Continuity (about an hour)
 
 *Delivery, maintenance, capitalisation*
 
@@ -59,7 +59,7 @@ At the end of this half-day you can:
 
 **Done when:** `/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.
 
-**Mid-point:** 14:00 — the delivery is done.
+**Mid-point:** The delivery is done.
 
 **If stuck:** Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
@@ -95,7 +95,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 - The sprint has a complexity budget: what does not fit goes to the backlog.
 - `/gse-go --adopt` brings an existing project under GSE-One without starting again.
 
-### Exercise — Your Project Card (15:20 · 25 min)
+### Exercise — Your Project Card (about 25 minutes)
 
 *Framing a project*
 
@@ -112,11 +112,11 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **If stuck:** Your tutor window → ask your neighbour to read your card → raise your hand.
 
-**Going further:** Write the card of a smaller variant of your project (one user, one problem) and keep the one you can deliver by day 6, 11:30.
+**Going further:** Write the card of a smaller variant of your project (one user, one problem) and keep the one you can deliver by day 6, late morning.
 
 **Debrief:** The trainer reads each card in one minute: "green" or "reduce".
 
-### Exercise — Start Your Mini-Project in Full Mode (15:45 · 45 min)
+### Exercise — Start Your Mini-Project in Full Mode (about 45 minutes)
 
 *Framing a project*
 

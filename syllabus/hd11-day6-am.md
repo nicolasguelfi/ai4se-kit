@@ -61,7 +61,7 @@ At the end of this half-day you can:
 
 Saying your limits yourself is part of the delivery.
 
-### Exercise — Deliver, Then Freeze (Day 6 · 11:30 · 45 min)
+### Exercise — Deliver, Then Freeze (about 45 minutes)
 
 *Code review, living documentation, delivery*
 
@@ -69,15 +69,15 @@ Saying your limits yourself is part of the delivery.
 
 **Steps:**
 
-1. From 11:00, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder, filled in by the audit of sheet « Audit Your Project »).
-2. 11:30, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
+1. First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" placeholder, filled in by the audit of sheet « Audit Your Project »).
+2. When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
 3. Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, `git tag demo main`, `git push origin demo`.
-4. 12:00, freeze: no more change to the app's code. Rehearse your demo, step by step.
+4. Then the freeze: no more change to the app's code. Rehearse your demo, step by step.
 5. A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.
 
 **Done when:** The tag `demo` is on GitHub, on the delivered commit, and its README shows the project card and the known limits.
 
-**Mid-point:** 12:00 — the delivery is on `main`, tagged `demo` and pushed; the freeze starts.
+**Mid-point:** The delivery is on `main`, tagged `demo` and pushed; the freeze starts.
 
 **If stuck:** A HIGH finding blocks the merge? Small: fix it now. Otherwise accept the risk at the Gate and list it in the known limits. Then your tutor window → raise your hand.
 
@@ -114,7 +114,7 @@ GSE-One: `§ 3.7 — Quality` (`/gse-review` before delivery); `§ 10.4 — Merg
 - Personal data: <which, where, why, how long — or "none">
 ```
 
-### Exercise — Audit Your Project (Day 6 · 12:15 · 30 min)
+### Exercise — Audit Your Project (about 30 minutes)
 
 *The AI Act and practical rules, on your project*
 

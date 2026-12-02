@@ -39,7 +39,7 @@ At the end of this half-day you can:
 
 One line of notes per project you visit. Kind and precise: the same grid will be used on your project.
 
-### Exercise — Gallery Demo (Day 6 · 13:45 · 15 min + 14:00 · 90 min)
+### Exercise — Gallery Demo (about 2 hours)
 
 *All topics*
 
@@ -47,14 +47,14 @@ One line of notes per project you visit. Kind and precise: the same grid will be
 
 **Steps:**
 
-1. 13:45, prepare: launch your app from the `demo` tag (`git switch --detach demo`); open the files you will show.
+1. Before the first rotation, prepare: launch your app from the `demo` tag (`git switch --detach demo`); open the files you will show.
 2. Your 5-7 minutes, in this order: the problem (who, what) · the product, live · one GSE moment (a Gate you changed, a finding, a refusal) · one lesson · questions.
-3. Two rotations (14:00 and 14:45): half of the room presents at their laptop, the other half visits; then swap.
+3. Two rotations: half of the room presents at their laptop, the other half visits; then swap.
 4. As a visitor: try the product yourself, ask the 3 questions of the visitor grid, write one line per project.
 
 **Done when:** You presented during one rotation and visited during the other, with one line of notes per project visited.
 
-**Mid-point:** 14:45 — swap roles.
+**Mid-point:** Swap roles.
 
 **If stuck:** The app breaks during the demo? Show the requirements, the tests and the release notes instead: the process is what is judged.
 
@@ -74,7 +74,7 @@ One line of notes per project you visit. Kind and precise: the same grid will be
 
 **Your Monday-morning plan:** *On <day>, I will <one concrete action> on <project or team>. First step: <…>. I will know it worked when <something I can see>.* For example: a written plan before asking an agent for code; one branch per task, tests first; the 3-question grid before merging an AI suggestion; a README that states its limits. One action, small enough to start on Monday.
 
-### Exercise — Lessons Learned and Monday Morning (Day 6 · 15:45 · 50 min)
+### Exercise — Lessons Learned and Monday Morning (about 50 minutes)
 
 *All topics*
 
@@ -85,12 +85,12 @@ One line of notes per project you visit. Kind and precise: the same grid will be
 1. Alone, 5 min: three notes — one thing to keep, one to change, one to drop (the agent, the method, your habits).
 2. At your table, 15 min: group the notes; choose the table's top keep, change and drop.
 3. One voice per table: 2 minutes for the room.
-4. 16:15, alone: your Monday-morning plan — the first thing you will do differently at work, when, and how you will know it worked.
+4. Then, alone: your Monday-morning plan — the first thing you will do differently at work, when, and how you will know it worked.
 5. Tell it to your neighbour in one minute.
 
 **Done when:** Your table's keep / change / drop is reported, and your Monday-morning plan is in the tracking sheet.
 
-**Mid-point:** 16:15 — the table lists are reported.
+**Mid-point:** The table lists are reported.
 
 **If stuck:** No idea for Monday? Pick one habit of this week: a plan before code, tests first, a branch per task, the Gate grid, a README that states its limits.
 

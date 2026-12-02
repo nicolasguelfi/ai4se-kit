@@ -116,7 +116,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 **Compare the structure, not the words.** A longer, more fluent list is not a better one: count what can be tested, what is missing, and what the model asked before writing.
 
-### Exercise — Your Mini-Project in Short Sprints (Day 5 · 09:45 → day 6 · 11:30)
+### Exercise — Your Mini-Project in Short Sprints (a day and a half, in short sprints)
 
 *All topics, on your mini-project (Full mode)*
 
@@ -129,18 +129,18 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 3. Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.
 4. At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.
 5. `/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons. Push (`git push --all origin`), then open the next sprint.
-6. Day 5, 15:15-16:15: show your plan, requirements and deliveries to the trainer, one by one. At 16:15, deliver your current sprint; at 16:30, `/gse-pause` and push.
-7. Day 6 from 09:15: the next sprints; the last one holds, from 11:00, the empty-shell hunt and the README; delivery at 11:30 (sheet « Deliver, Then Freeze »).
+6. Day 5, late afternoon: show your plan, requirements and deliveries to the trainer, one by one. When the trainer calls it, deliver your current sprint; then `/gse-pause` and push.
+7. Day 6 morning: the next sprints; the last one holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).
 
-**Done when:** Day 5, 16:15: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. Day 6, 11:30: your last sprint delivered on `main`.
+**Done when:** End of day 5: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. Day 6, late morning: your last sprint delivered on `main`.
 
-**Mid-point:** Day 5, 12:15 — the plan is validated and the requirements are written.
+**Mid-point:** Day 5, end of the morning — the plan is validated and the requirements are written.
 
 **If stuck:** Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`) → your orientation page, "When the agent drifts" → raise your hand. No recovery tag: the project is yours.
 
-**Debrief:** Day 5, 16:40: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?
+**Debrief:** End of day 5: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?
 
-### Exercise — Compare Two Models (Day 5 · 09:45 · 60 min, with the plan)
+### Exercise — Compare Two Models (about an hour, with the plan)
 
 *Driving an agent and requirements elicitation*
 
@@ -177,7 +177,7 @@ GSE-One: `§ 14 — Standard Activity Groups (Lifecycle Phases)`; `§ 8 — Comp
 
 Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, while the others go on with their sprint: wave 1 at 11:00, wave 2 at 11:40, wave 3 at 13:15, wave 4 at 14:00. CalcApp first, so you learn the path on an app that is known to build.
 
-### Exercise — Deploy CalcApp (Day 5 · waves of 5 learners, 11:00-14:45 · 35-45 min per wave)
+### Exercise — Deploy CalcApp (about 40 minutes per wave)
 
 *Deployment*
 
@@ -196,7 +196,7 @@ Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, wh
 
 **If stuck:** The build failed? Run `npm run test:run && npm run build` on your laptop: the server runs the same steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page (« Service Unavailable »): the container is starting, wait one minute. Then the trainer, at the deployment table.
 
-**Debrief:** At 16:30, debrief of the deployment: what got stuck, where you read your logs, and what the robots in your log were looking for.
+**Debrief:** At the end of the day, debrief of the deployment: what got stuck, where you read your logs, and what the robots in your log were looking for.
 
 ## References
 

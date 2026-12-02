@@ -101,7 +101,7 @@ Or ask opencode (tutor window): « Show me the orientation page of the course ki
 
 The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4 commands, § 5 agents); keep it open until day 6. Then the sheet below.
 
-### Exercise — Discover GSE-One on Your CalcApp (13:50 · 40 min)
+### Exercise — Discover GSE-One on Your CalcApp (about 40 minutes)
 
 *Defining your GenSEM, now with GSE-One*
 
@@ -112,12 +112,13 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 1. In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and answer the profile questions in plain language — for « Learning goals » answer « the GSE-One method », and turn the « Contextual tips » on.
 2. Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.
 3. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
-4. Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.
-5. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
+4. After the mode Gate, `/gse-go` may offer to go on (collect, assess, plan): answer **« Stop here, I continue in the next practice. »** Planning the sprint is the next exercise.
+5. Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.
+6. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
 
 **Done when:** `/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) is noted in the tracking sheet.
 
-**Mid-point:** 14:15 — the profile questions are done.
+**Mid-point:** The profile questions are done.
 
 **If stuck:** Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
@@ -141,7 +142,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 0.2 — Quickstart — Your First 20
 
 The technical planning cycle of day 2, now with the method. A sprint is a cycle sized by a **complexity budget** in points, not a calendar period. GSE-One collects what exists (collect), finds what is missing (assess), then proposes a plan (plan): tasks, each with its size, its branch and its order. The plan is a Gate: nothing is built before you validate it. `.gse/plan.yaml` is a living plan, kept up to date during the sprint.
 
-### Exercise — Plan the Sprint with GSE-One (14:47 · 35 min)
+### Exercise — Plan the Sprint with GSE-One (about 35 minutes)
 
 *Technical planning, now with GSE-One*
 
@@ -182,7 +183,7 @@ GSE-One: `§ 3.5 — Discovery & Planning`; `§ 8 — Complexity Budget`; `§ 4.
 
 This morning's cycles, requirements elicitation and non-functional requirements, in practice. `/gse-reqs` starts with a conversation in plain language, then writes requirements (REQ-…) with Given / When / Then acceptance criteria, functional and non-functional, and ends with a quality checklist. `/gse-design` shows you the decisions that structure the sprint — components, data, interfaces, technologies — and you choose at a Gate. Each one is written in `design.md` (DES-…), and the Gate is recorded in the decision journal `.gse/decisions.md` (DEC-…), which points to it. The small code choices inside one task are made by the agent during production and listed at its end: you can go back on each. `/gse-preview` shows what will be built before building it. `/gse-status` shows the chain requirement → design → task: traceability.
 
-### Exercise — Requirements and Design (15:45 · 55 min)
+### Exercise — Requirements and Design (about an hour)
 
 *Requirements elicitation and non-functional requirements*
 
@@ -199,7 +200,7 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 
 **Done when:** `reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; the design is validated; the links show in `/gse-status`.
 
-**Mid-point:** 16:15 — the requirements are validated.
+**Mid-point:** The requirements are validated.
 
 **If stuck:** Your tutor window → restart from the tag `p5-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
