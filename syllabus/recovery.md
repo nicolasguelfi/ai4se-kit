@@ -50,6 +50,65 @@ From `p5-start` on (GSE-One installed), **do not merge `origin/main`**: it confl
 | `p6-start` | HD07 (day 4 morning): requirements, design and preview validated, quality kit in; start of tests |
 | `p7-start` | HD08 (day 4 afternoon): sprint produced and reviewed (`review.md`); start of fix and delivery |
 
+### From day 3 on: one block per tag
+
+Each block is copied as is, nothing to edit. It keeps your stuck CalcApp aside (folder and GitHub repository renamed `calcapp-before-pN`), starts a clean one from the tag, and pushes it to a new `calcapp` repository on your GitHub (no force push, nothing deleted).
+
+**`p3-start`** (then do Phase 5 — Install GSE-One in CalcApp, in hd06):
+
+```sh
+# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p3      # your stuck CalcApp, kept aside
+git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
+cd calcapp && git switch -C main p3-start && git tag v0.1      # « have diverged »: expected
+git merge --no-edit origin/main      # README.md conflicts: keep the tag's (next line)
+git checkout --ours README.md && git add README.md && git commit --no-edit
+npm ci && npm run test:run
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p3 -R "$r" --yes
+gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+```
+
+**`p5-start`**:
+
+```sh
+# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p5      # your stuck CalcApp, kept aside
+git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
+cd calcapp && git switch -C main p5-start && npm ci && npm run test:run
+cp ../calcapp-before-p5/.gse/profile.yaml .gse/                     # your GSE-One profile
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p5 -R "$r" --yes
+gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+```
+
+**`p6-start`**:
+
+```sh
+# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p6      # your stuck CalcApp, kept aside
+git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
+cd calcapp && git switch -C main p6-start && npm ci && npm run test:run
+cp ../calcapp-before-p6/.gse/profile.yaml .gse/                     # your GSE-One profile
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p6 -R "$r" --yes
+gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+```
+
+**`p7-start`** (the sprint branches are recreated from their `p7-branch/*` tags):
+
+```sh
+# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p7      # your stuck CalcApp, kept aside
+git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
+cd calcapp && git switch -C main p7-start && npm ci && npm run test:run
+cp ../calcapp-before-p7/.gse/profile.yaml .gse/                     # your GSE-One profile
+for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p7 -R "$r" --yes
+gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+```
+
+Then `cd ~/ai4se/calcapp && opencode`, and `/gse-go` (not `/gse-resume`, see below). Edge cases:
+- `calcapp-before-pN` already exists on GitHub (a second restart from the same tag): the rename and the creation fail with a visible message: raise your hand.
+- `calcapp-before-pN` already exists as a folder: `mv` puts `calcapp` inside it; nothing is lost.
+
 From `p3-start` on (day 3), GSE-One takes `main` as the reference: restart on `main`, not
 on `mywork` — `git switch -C main p3-start` instead of `git checkout -b mywork j2-start`.
 Exception, `p7-start`: the sprint work sits on the sprint branches, each saved by a tag
@@ -65,11 +124,11 @@ Then copy your profile (below) and run `/gse-go`: the tag carries no checkpoint,
 answers "No checkpoint found"; `/gse-go` finds the next step of your sprint (fix, then delivery).
 
 The tags `p5-start`, `p6-start`, `p7-start` and `p7-branch/*` carry no learner profile. Before `/gse-go`
-(or `/gse-resume`), copy your own from your old folder: `cp ../calcapp-old/.gse/profile.yaml .gse/`.
+(or `/gse-resume`), copy your own from your old folder (the blocks above do it): `cp ../calcapp-before-p5/.gse/profile.yaml .gse/` (or `p6`, `p7`).
 Otherwise GSE-One asks you the profile questions again.
 
 The half-day sheet says which tag to use; `git fetch --tags && git tag` lists them all.
-Keep your old folder (`~/ai4se/calcapp-old`): nothing is deleted, you can compare later. The tutor
+Keep your old folder (`~/ai4se/calcapp-old` on day 2, `~/ai4se/calcapp-before-pN` from day 3): nothing is deleted, you can compare later. The tutor
 window already sees it, as everything under `~/ai4se`.
 
 ## GSE-One: stopping and resuming

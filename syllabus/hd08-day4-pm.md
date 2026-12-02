@@ -61,7 +61,7 @@ At the end of this half-day you can:
 
 **Mid-point:** 14:00 — the delivery is done.
 
-**If stuck:** Your tutor window → restart from the tag `p7-start` → raise your hand.
+**If stuck:** Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
 **Going further:** Run `/gse-compound` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.
 

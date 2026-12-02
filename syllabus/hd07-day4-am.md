@@ -34,7 +34,7 @@ ls .github/workflows        # ci.yml: the CI, merged from the starter on day 2
 npm run test:coverage       # the tests, then the coverage table
 ```
 
-*Or ask opencode:* "Check that this project has a CI workflow in .github/workflows and a test:coverage script, run the tests with coverage, and show me the result."
+*Or ask opencode:* "In my project ~/ai4se/calcapp, check that it has a continuous-integration workflow for GitHub and a script that measures test coverage; then run the tests with coverage and show me the coverage table."
 
 Then open the Actions tab of your repository on GitHub: one CI run per push since day 3. No `ci.yml`? (only if you never merged `origin/main`): `git fetch origin && git merge --no-edit origin/main && npm ci`, then `git push mine --all`.
 
@@ -64,7 +64,7 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 
 **Mid-point:** 10:05 — your test strategy is validated.
 
-**If stuck:** Your tutor window → restart from the tag `p6-start` → raise your hand.
+**If stuck:** Your tutor window → restart from the tag `p6-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
 **Going further:** During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.
 

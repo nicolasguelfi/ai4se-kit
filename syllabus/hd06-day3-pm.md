@@ -66,7 +66,7 @@ r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \
   && gh repo rename calcapp-day2 -R "$r" --yes   # old calcapp kept as calcapp-day2
 gh repo create calcapp --public --source=. --remote=mine
 git push mine --all && git push mine --tags
-gh repo view --web
+gh repo view --json url -q .url      # your repository address: copy it into your browser
 ```
 
 Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password. The first line does nothing if you have no `calcapp` repository yet; otherwise your old one is kept, renamed `calcapp-day2`, and nothing is deleted. No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). Other push problems: [recovery](recovery.md) « Pushing CalcApp to your GitHub fails ».
@@ -107,7 +107,7 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 
 **Mid-point:** 14:15 — the profile questions are done.
 
-**If stuck:** Your tutor window → restart from the tag `p3-start` → raise your hand.
+**If stuck:** Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
 **Going further:** Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.
 
@@ -144,7 +144,7 @@ The technical planning cycle of day 2, now with the method. A sprint is a cycle 
 
 **Done when:** `/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.
 
-**If stuck:** Your tutor window → restart from the tag `p3-start` → raise your hand.
+**If stuck:** Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
 **Going further:** Ask `/gse-plan` to fit the sprint in half the budget and see which task the agent defers; or evaluate a library first with `/gse-task --spike` (at most 3 points, not delivered) and compare its decision (DEC-) with the plan.
 
@@ -189,7 +189,7 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 
 **Mid-point:** 16:15 — the requirements are validated.
 
-**If stuck:** Your tutor window → restart from the tag `p5-start` → raise your hand.
+**If stuck:** Your tutor window → restart from the tag `p5-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
 **Going further:** Before `/gse-reqs`, write one requirement yourself with Given / When / Then, then compare it with the agent's; at the design Gate, ask for the consequences of one choice now, in 3 months and in 1 year.
 
