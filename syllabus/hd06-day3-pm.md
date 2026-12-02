@@ -109,10 +109,11 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 
 **Steps:**
 
-1. In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and answer the profile questions in plain language.
-2. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
-3. Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.
-4. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
+1. In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and answer the profile questions in plain language — for « Learning goals » answer « the GSE-One method », and turn the « Contextual tips » on.
+2. Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.
+3. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
+4. Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.
+5. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
 
 **Done when:** `/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) is noted in the tracking sheet.
 

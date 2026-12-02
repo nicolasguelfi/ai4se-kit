@@ -154,6 +154,7 @@ sh ~/ai4se/ai4se-kit/setup-learner.sh
   [ide-guide](ide-guide.md)) — then commit only what you understood.
 - **One task per session**: start a new one (Ctrl+X, then N) when you change task; long sessions get slow
   and confused. With GSE-One, `/gse-pause` first.
+- **Learning GSE-One (days 3-6)**: at the start of each opencode session (after each restart or new session), tell it « Ensure that, in your outputs, messages and questions, you explain clearly any GSE-One concept you use, since I am learning it. »
 - **Stop early**: Esc as soon as the agent goes the wrong way, then say what you want instead.
 - **Never paste your key** into a request, a file, a screenshot or an issue.
 - **The model of the course** is set by the kit; change it only when an exercise asks (Ctrl+X, then M).
