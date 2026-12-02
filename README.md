@@ -25,6 +25,7 @@ It contains:
 | Stop the tutor reading a folder | `~/ai4se/ai4se-kit/tutor remove ~/path/to/your-project` |
 | Update the kit (start of each half-day) | `~/ai4se/ai4se-kit/tutor update` |
 | Show versions (kit, GSE-One clone, opencode) | `~/ai4se/ai4se-kit/tutor version` |
+| List your opencode sessions (all projects), or print one | `~/ai4se/ai4se-kit/tutor history`, then `~/ai4se/ai4se-kit/tutor history ses_…` |
 | Check the machine | `sh ~/ai4se/ai4se-kit/check-learner.sh` (from your project folder) |
 
 Kit cloned elsewhere than `~/ai4se/ai4se-kit`? The folder that holds the kit becomes the course folder (GSE-One clone, tutor's default readable folder, check): replace `~/ai4se` by it in the commands above.
@@ -63,7 +64,10 @@ It **can**:
 - find files by name (glob) and search text with `git grep` (tracked files only);
 - run read-only commands: `git status / log / diff / show / grep`, `git branch` and `git tag`
   (list only), also as `git -C <folder> …` for the listed folders; `ls` on the listed folders;
-  `opencode / node / npm --version`.
+  `opencode / node / npm --version`;
+- read the history of every opencode session of the machine (all projects): `tutor history`
+  lists them, `tutor history ses_…` prints one transcript. This goes through opencode's own
+  commands: the opencode database, which also holds the model key, stays unreadable.
 
 It **cannot**:
 

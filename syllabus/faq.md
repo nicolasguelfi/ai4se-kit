@@ -71,6 +71,10 @@ anywhere, not even in the tutor window).
   `~/ai4se/ai4se-kit/tutor add "$PWD"`.
 - It never reads secrets (`.env` files, keys, `~/.ssh`, cloud or opencode credentials) and
   never changes a file: it tells you what to type, you type it in your work terminal.
+- It can read what your coding agent did: the history of all your opencode sessions, every
+  project (ask it « look at my last session in calcapp »). It reads them through opencode
+  (`~/ai4se/ai4se-kit/tutor history`), never the file that holds your model key. A key or
+  password you pasted into a prompt stays in that history: revoke it, and do not paste it again.
 - It is an AI prepared by the trainer, not the trainer: it can be wrong, and it tells you
   when to call the trainer (keys or quota, server, machine problems that persist, lost work).
 
@@ -79,7 +83,9 @@ Update the kit — do it at the start of every half-day:
 `~/ai4se/ai4se-kit/tutor update`. Then restart the tutor window.
 
 ## 13. "Permission denied" or "Blocked by configuration policy" in the tutor window
-That is intended: the folder is outside the tutor's list, or the file is a secret.
+That is intended: the folder is outside the tutor's list, or the file is a secret. The opencode
+data folder (`~/.local/share/opencode`) is refused too, because it holds your model key: the tutor
+reads your session history with `~/ai4se/ai4se-kit/tutor history` instead.
 For a folder you want it to see, run `~/ai4se/ai4se-kit/tutor add "$PWD"` in it. Never try to work around the
 secret rules — show the error (not the secret) to the trainer if it blocks you.
 

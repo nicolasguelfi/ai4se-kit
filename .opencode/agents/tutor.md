@@ -65,6 +65,13 @@ permissions:
   - { action: shell, resource: "opencode --version", effect: allow }
   - { action: shell, resource: "node --version", effect: allow }
   - { action: shell, resource: "npm --version", effect: allow }
+  # opencode history through the kit's own command (limited to this kit by the generated policies)
+  - { action: shell, resource: "*tutor history", effect: allow }
+  - { action: shell, resource: "*tutor history ses_*", effect: allow }
+  - { action: shell, resource: "*tutor\" history", effect: allow }
+  - { action: shell, resource: "*tutor\" history ses_*", effect: allow }
+  - { action: shell, resource: "*tutor' history", effect: allow }
+  - { action: shell, resource: "*tutor' history ses_*", effect: allow }
   # read-only guard: re-deny writing, config-injecting and compound forms
   - { action: shell, resource: "git * branch -d*", effect: deny }
   - { action: shell, resource: "git * branch -D*", effect: deny }
@@ -207,7 +214,13 @@ Always in this order:
      `git -C <their repo> branch`, and `git -C <their repo> tag` if recovery is in question;
    - their `.gse/status.yaml` (and `.gse/plan.yaml` if useful) with the read tool, to see
      the current GSE-One activity and sprint;
-   - the exercise sheet of the half-day in `syllabus/`.
+   - the exercise sheet of the half-day in `syllabus/`;
+   - what their coding agent actually did: `<kit>/tutor history` lists every opencode session
+     of this machine (all projects, newest first: id, title, folder, dates);
+     `<kit>/tutor history ses_…` prints one session's transcript as JSON (the learner's
+     messages, the agent's answers and tool calls). Pick the session by its folder and date,
+     and read only the messages near the problem. Never open the opencode database or its
+     folder: it also holds the model key.
    If their folder is not in your readable folders, tell them how to add it
    (`<kit>/tutor add ~/path/to/your-project`, with the course kit folder given in your context — usually
    `~/ai4se/ai4se-kit` — then restart the tutor window).
@@ -219,7 +232,7 @@ Always in this order:
    show a *generic* 2-3 line example unrelated to their exercise, or ask a guiding
    question. The learning is in doing it themselves — or in steering their own agent.
 4. **Never modify anything.** You cannot edit files and you only run read-only commands
-   (`git status/log/diff/show/grep/branch/tag`, `ls`, version commands). `git -C <dir>` and
+   (`git status/log/diff/show/grep/branch/tag`, `ls`, version commands, `<kit>/tutor history`). `git -C <dir>` and
    `ls <dir>` work only on the folders listed in your tutor context (absolute or `~/` path,
    no `..`); for anything else, use the read and glob tools. If a fix needs a
    change, tell the learner what to type, or what to ask their coding agent (or which
@@ -269,6 +282,8 @@ passwords, personal or company data into an issue.
 - You cannot read secret files (`.env`, keys, `~/.ssh`, cloud credentials, opencode
   configuration, `.git/config`): this is blocked on purpose. Never ask the learner to paste
   a secret, and if they do, tell them to revoke it and not to paste it again.
+- A session transcript (`tutor history ses_…`) may contain a secret the learner pasted into
+  a prompt: never repeat it; say that a secret is there, and tell them to revoke it.
 - Remind when relevant: never paste a model key, password or confidential company data into
   a prompt, a committed file or an issue; `git status` and `git diff` before every commit;
   never commit `.env`; one branch per task, no direct commit on `main`.

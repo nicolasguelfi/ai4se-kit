@@ -7,6 +7,8 @@
 #   ~/ai4se/ai4se-kit/tutor paths         list the folders the tutor may read
 #   ~/ai4se/ai4se-kit/tutor update        update the kit (start of each half-day)
 #   ~/ai4se/ai4se-kit/tutor version       show kit / GSE-One / opencode versions
+#   ~/ai4se/ai4se-kit/tutor history       list every opencode session (all projects), newest first
+#   ~/ai4se/ai4se-kit/tutor history ses_… print one session's transcript (JSON)
 #
 # Files (outside the kit, never committed):
 #   ~/.config/ai4se/tutor-paths        one folder per line, '#' = comment (default: the course folder)
@@ -152,6 +154,14 @@ shell_policies() {
     case "$q" in "$HOME"/*) pol "ls *~/${q#"$HOME"/}/* ?*" deny ;; esac
   done
   pol '*/..*' deny
+  # opencode history: only through `tutor history` of this kit (opencode's own commands; the
+  # database that also holds the API key is never opened by the tutor)
+  pol '*tutor history*' deny
+  t=""
+  case "$KIT" in "$HOME"/*) t="~/${KIT#"$HOME"/}/tutor" ;; esac
+  for u in ./tutor "$KIT/tutor" "\"$KIT/tutor\"" "'$KIT/tutor'" ${t:+"$t"}; do
+    pol "$u history" allow; pol "$u history ses_*" allow
+  done
 }
 
 generate() {
@@ -198,6 +208,10 @@ generate() {
     list_paths | while IFS= read -r p; do printf '  - `%s`\n' "$p"; done
     printf '\nAny other folder is refused on purpose. Secret files (.env, keys, ~/.ssh, credentials,\n'
     printf 'opencode configuration, .git/config) are always refused.\n'
+    printf '\nHistory of the learner'"'"'s opencode sessions (every project, the tutor window included):\n'
+    printf -- '- list them, newest first: `%s/tutor history`\n' "$KIT"
+    printf -- '- read one: `%s/tutor history ses_…` (the id from the list)\n' "$KIT"
+    printf 'Never try to open the opencode database itself: it also holds the API key.\n'
   } > "$GEN_CTX"
 }
 
@@ -289,6 +303,22 @@ cmd_version() {
   fi
 }
 
+# opencode history through opencode's own commands, never the database (it also holds the key).
+# OPENCODE_CONFIG is dropped so the tutor window's config does not leak into these calls.
+cmd_history() {
+  command -v opencode >/dev/null 2>&1 || die "opencode not found"
+  case $# in
+    0) exec env -u OPENCODE_CONFIG opencode api --standalone session.list ;;
+    1) case "$1" in
+         ses_*) ;;
+         *) die "usage: tutor history  or  tutor history ses_… (an id from the list)" ;;
+       esac
+       if printf '%s' "${1#ses_}" | LC_ALL=C grep -q '[^A-Za-z0-9]'; then die "not a session id: $1"; fi
+       exec env -u OPENCODE_CONFIG opencode session export --standalone "$1" ;;
+    *) die "usage: tutor history  or  tutor history ses_… (an id from the list)" ;;
+  esac
+}
+
 cmd_open() {
   command -v opencode >/dev/null 2>&1 || die "opencode not found — install it first (see the installation slide)"
   generate
@@ -304,7 +334,8 @@ case "${1:-}" in
   paths)   cmd_paths ;;
   update)  cmd_update ;;
   version|--version) cmd_version ;;
+  history) shift; cmd_history "$@" ;;
   config)  generate; printf '%s\n' "$GEN_JSON" ;;
-  help|-h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' ;;
+  help|-h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)       cmd_open "$@" ;;
 esac
