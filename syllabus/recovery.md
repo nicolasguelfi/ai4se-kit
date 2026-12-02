@@ -115,6 +115,13 @@ This is the section « When the agent drifts » of your orientation page. Stop a
 You can ask your tutor window at any step: it reads your `git status`, `git log` and
 `.gse/` state and tells you which step fits.
 
+## Pushing CalcApp to your GitHub fails
+
+- `remote mine already exists` (you ran the commands twice): `git remote remove mine`, then run them again.
+- Your company account forbids public repositories: create it private, `gh repo create calcapp --private --source=. --remote=mine`, then on GitHub, Settings → Collaborators → add `nicolasguelfi`.
+- git asks for a password: `gh auth login`, then `gh auth setup-git`, then push again.
+- github.com is blocked by your company network: use another network (for example your phone's hotspot) or raise your hand.
+
 ## The tutor window itself does not work
 
 1. Close it and reopen it: `~/ai4se/ai4se-kit/tutor`.
