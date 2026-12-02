@@ -107,7 +107,7 @@ if [ -n "$gse_ver" ] && ver_ge "$gse_ver" "$GSE_MIN"; then
 elif [ -n "$gse_ver" ]; then
   ko "GSE-One v$gse_ver found in $gse_where is too old (need v$GSE_MIN or newer)" "in your project folder run: $GSE_FIX"
 else
-  ko "GSE-One not found (from this folder)" "normal before installation step 5; otherwise cd to your project folder and re-run this check; if still red run: $GSE_FIX"
+  ko "GSE-One not found (from this folder)" "normal before installation step 5; otherwise cd to your project folder (e.g. cd ~/ai4se/gse-check) and re-run this check; if still red run: $GSE_FIX"
 fi
 
 # 4. tutor: kit clone, launcher, folders list, GSE-One clone, no leftover global @tutor

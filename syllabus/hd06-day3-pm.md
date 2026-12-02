@@ -26,6 +26,8 @@ At the end of this half-day you can:
 
 ### Key ideas
 
+**Joining on day 3?** Do the day-1 installation (hd02), run the check from ~/ai4se/gse-check, get CalcApp v0.1 from p3-start and install GSE-One in it, then join the others.
+
 **Opening of the session (13:30, 20 min).** First the kit and your CalcApp, then GSE-One. Restarted from `p3-start` (see [recovery](recovery.md))? Your restart already merged `origin/main`: skip the merge below.
 
 ```bash
