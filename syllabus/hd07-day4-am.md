@@ -54,11 +54,13 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 
 **Steps:**
 
-1. On paper, 5 lines: your test strategy for the next requirement — which levels, which edge cases.
-2. `/gse-tests`: compare with your strategy; accept or refuse at least one point.
-3. `/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
-4. Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».
-5. Do you agree with the triage? Refuse at least one finding, with a written reason.
+1. Find the requirement you test first. Ask opencode: « In my project ~/ai4se/calcapp, show me the first task of my sprint, the requirement it implements and its acceptance criteria. » **Yours alone:** you wrote your requirements yesterday; your neighbour's may differ.
+2. On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) **Your own answer:** there is no single right strategy.
+3. Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: … What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least once, until you understand its reasons.
+4. `/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at least one point and say why. **Your own decision:** note it in the tracking sheet.
+5. `/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
+6. Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».
+7. Do you agree with the triage? Refuse at least one finding, with a written reason.
 
 **Done when:** Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted with at least one reasoned refusal.
 
