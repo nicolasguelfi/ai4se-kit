@@ -106,12 +106,14 @@ In opencode each activity is the command `/gse-<name>`.
 | `/gse-design` | `design.md` | Architecture, components, interfaces, shared state; decisions logged. |
 | `/gse-preview` | `preview.md` | Shows what will be built before building it (description or scaffold). |
 | `/gse-tests` | `tests.md` | Test strategy, test environment, tests, test campaigns and evidence. |
-| `/gse-produce` | `produce.md` | Implements a task, as set by `git.strategy` in `.gse/config.yaml`: Full (`worktree`) — a feature branch in its own worktree ([git-worktree-guide](git-worktree-guide.md)); Lightweight (`branch-only`) — a feature branch, no worktree; Micro (`none`) — no branch. When `testing.strategy` resolves to ATDD (default `auto`: a code task that traces a REQ with Given / When / Then criteria, never in Micro), the acceptance test comes first (run red, committed), then the code; then it runs the tests (Step 3.1 — Acceptance Test First). |
+| `/gse-produce` | `produce.md` | Implements a task on its own branch (in its own worktree in Full mode); for a code task with Given / When / Then criteria, the acceptance test comes first (run red, committed), then the code; then it runs the tests. |
 | `/gse-review` | `review.md` | Multi-perspective review of the sprint's branch diff, incl. devil's advocate; findings RVW-NNN. |
 | `/gse-fix` | `fix.md` | Fixes review findings on a fix branch, traced to the findings; a code defect starts with a failing regression test. |
 | `/gse-deliver` | `deliver.md` | Merges, tags, writes release notes, cleans branches; closes (freezes) the sprint. |
 | `/gse-compound` | `compound.md` | End-of-sprint capitalization on 3 axes: project, methodology, competencies. |
 | `/gse-integrate` | `integrate.md` | Routes what compound captured (project rules, upstream issues, learning notes). |
+
+`/gse-produce` in detail, as set in `.gse/config.yaml`: `git.strategy` is `worktree` in Full (a feature branch in its own worktree, see [git-worktree-guide](git-worktree-guide.md)), `branch-only` in Lightweight (a feature branch, no worktree), `none` in Micro (no branch). The acceptance test comes first when `testing.strategy` resolves to ATDD: with the default `auto`, a code task that traces a REQ with Given / When / Then criteria, never in Micro (`produce.md` Step 3.1 — Acceptance Test First).
 
 **At any time**
 
@@ -181,9 +183,9 @@ The rules GSE-One follows, grouped by what they change for you. Each file is sho
 | # | Principle | File | What you see |
 |---|---|---|---|
 | P15 | Agent Fallibility | `agent-fallibility.md` | The agent says how sure it is (Verified / High / Moderate / Low) and never states a guess as a fact. |
-| P16 | Adversarial Review | `adversarial-review.md` | The agent challenges its own work and your choices (devil's advocate); after a run of proposals you accepted as is, it asks you to discuss one. |
+| P16 | Adversarial Review | `adversarial-review.md` | The agent challenges its own work and your choices (devil's advocate); after 3, 5 or 8 proposals you accepted as is in a row (beginner, intermediate, expert), it asks you to challenge one. |
 | P11 | Guardrails | `guardrails.md` | Three levels: Soft advises; Hard blocks until you confirm, with a reason; Emergency stops a dangerous action (force push, a secret in a commit, data loss). |
-| P13 | Hooks | `hooks.md` | Code that acts on project events without the model; in opencode, the hooks of § 8 (commit on `main` and force push blocked, a warning after a push with open review findings). |
+| P13 | Hooks | `hooks.md` | Automatic actions on project events. Three are code that acts without the model (in opencode, § 8): a commit on `main` and a force push are blocked, a push with open review findings gets a warning. The others (a commit at `/gse-pause`, checks before delivery) are applied by the agent. |
 
 ### Everything is written and linked
 
@@ -206,29 +208,8 @@ The rules GSE-One follows, grouped by what they change for you. Each file is sho
 | # | Principle | File | What you see |
 |---|---|---|---|
 | P9 | Adaptive Communication | `adaptive-communication.md` | The agent explains with examples from your domain, at your level (your profile): it translates, it does not simplify. |
-| P14 | Knowledge Transfer | `knowledge-transfer.md` | The coach gives short tips during the work and proposes a learning session at natural pauses (`/gse-learn`); your progress is noted. |
+| P14 | Knowledge Transfer | `knowledge-transfer.md` | The agent gives 2-3 sentence tips during the work and proposes a learning session at natural pauses (`/gse-learn`); your progress is noted in a competency map. |
 | P2 | Agile Terminology | `agile-terminology.md` | Shared agile words (sprint, backlog, user story, acceptance criterion…); the project glossary has the final word. |
-
-The spec (§ 2 — Core Principles) uses longer titles, e.g. "P7 — Risk-Based Decision
-Classification", "P14 — Knowledge Transfer (Coaching)".
-
----|---|---|
-| P1 | Iterative & Incremental | `iterative-incremental.md` |
-| P2 | Agile Terminology | `agile-terminology.md` |
-| P3 | Artefacts Are Everything | `artefacts-are-everything.md` |
-| P4 | Human-in-the-Loop | `human-in-the-loop.md` |
-| P5 | Planning at Every Level | `planning-at-every-level.md` |
-| P6 | Traceability | `traceability.md` |
-| P7 | Risk Classification | `risk-classification.md` |
-| P8 | Consequence Visibility | `consequence-visibility.md` |
-| P9 | Adaptive Communication | `adaptive-communication.md` |
-| P10 | Complexity Budget | `complexity-budget.md` |
-| P11 | Guardrails | `guardrails.md` |
-| P12 | Version Control | `version-control.md` |
-| P13 | Hooks | `hooks.md` |
-| P14 | Knowledge Transfer | `knowledge-transfer.md` |
-| P15 | Agent Fallibility | `agent-fallibility.md` |
-| P16 | Adversarial Review | `adversarial-review.md` |
 
 The spec (§ 2 — Core Principles) uses longer titles, e.g. "P7 — Risk-Based Decision
 Classification", "P14 — Knowledge Transfer (Coaching)".
