@@ -9,9 +9,9 @@
 | 09:05 | 20 | Deployment (theory) |
 | 09:25 | 10 | Deployment — how GSE-One solves it; how we deploy in this course |
 | 09:35 | 10 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
-| 09:45 | 60 | Short sprints: your trainer's advice, the plan, then the requirements on two models |
+| 09:45 | 60 | PRACTICE-23 Short sprints: your trainer's advice, the plan, then the requirements on two models (PRACTICE-24) |
 | 10:45 | 15 | Break |
-| 11:00 | 75 | The sprint goes on; deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer |
+| 11:00 | 75 | The sprint goes on; deployment waves 1 (11:00) and 2 (11:40) deploy CalcApp with the trainer (PRACTICE-25) |
 | 12:15 | 60 | Lunch |
 
 ## Learning goals

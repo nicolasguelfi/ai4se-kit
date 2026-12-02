@@ -5,11 +5,11 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Agenda (2), then the test strategy session opens: opener, `tutor update`, `/gse-resume`, the quality kit (13) |
-| 09:15 | 120 | Exercise — Test strategy, production, review (recall 10, exercise 80 + 30 around the break) — verification and validation in practice |
+| 09:00 | 15 | Agenda (2), then the test strategy session opens: opener, `tutor update`, PRACTICE-15 Resume (`/gse-resume`), the quality kit (13) |
+| 09:15 | 120 | Test strategy, production, review, one lesson before each practice: PRACTICE-16 Test strategy (steps 1-4), PRACTICE-17 Produce (steps 5-6), then after the break PRACTICE-18 Review (steps 7-8) (lessons 10, practice 80 + 30 around the break) — verification and validation in practice |
 | 10:45 | 15 | Break |
 | 11:30 | 15 | Debrief of the review triage |
-| 11:45 | 30 | Measuring quality (theory 10, GSE-One 3, exercise 12, debrief 5) |
+| 11:45 | 30 | PRACTICE-19 — Measuring quality (theory 10, GSE-One 3, exercise 12, debrief 5) |
 
 First step of the session (09:02): `~/ai4se/ai4se-kit/tutor update`; if it prints a `fix:` line, run that line; open your tutor window (`~/ai4se/ai4se-kit/tutor`) in a second terminal; then `cd ~/ai4se/calcapp && opencode` and `/gse-resume`.
 

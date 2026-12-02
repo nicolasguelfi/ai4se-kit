@@ -7,10 +7,10 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:30 | 65 | Exercise — Discover GSE-One on your CalcApp (opening 20: Phases 1-6 — toolchain and clean CalcApp if needed, tutor and starter update, push, GSE-One install, orientation page; exercise 40, debrief 5) — cycle: defining your GenSEM |
-| 14:35 | 50 | Exercise — Plan the sprint with GSE-One (opener and recall 12, exercise 35, debrief 3) — technical planning, again |
+| 13:30 | 65 | PRACTICE-11 Set Up CalcApp (20: Phases 1-6 — toolchain and clean CalcApp if needed, tutor and starter update, push, GSE-One install, orientation page), then PRACTICE-12 — Discover GSE-One on your CalcApp (exercise 40, debrief 5) — cycle: defining your GenSEM |
+| 14:35 | 50 | PRACTICE-13 — Plan the sprint with GSE-One (opener and recall 12, exercise 35, debrief 3) — technical planning, again |
 | 15:25 | 15 | Break |
-| 15:40 | 65 | Exercise — Requirements and design (opener and recall 5, exercise 55, debrief 5) — requirements elicitation and non-functional requirements |
+| 15:40 | 65 | PRACTICE-14 — Requirements and design (opener and recall 5, exercise 55, debrief 5) — requirements elicitation and non-functional requirements |
 | 16:45 | 15 | Day close: hands-up quiz, laptops closed (the save is the last step of the requirements and design sheet) |
 
 ## Learning goals

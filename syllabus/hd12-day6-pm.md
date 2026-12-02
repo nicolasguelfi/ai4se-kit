@@ -6,10 +6,10 @@
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
 | 13:45 | 15 | Prepare your demo; the trainer checks the final repositories |
-| 14:00 | 45 | Gallery, rotation 1 |
+| 14:00 | 45 | PRACTICE-28 Gallery, rotation 1 |
 | 14:45 | 45 | Gallery, rotation 2 |
 | 15:30 | 15 | Break |
-| 15:45 | 30 | Exercise — Lessons learned, in groups (keep, change, drop) |
+| 15:45 | 30 | PRACTICE-29 — Lessons learned, in groups (keep, change, drop) |
 | 16:15 | 20 | Your Monday-morning plan |
 | 16:35 | 15 | Final questionnaire |
 | 16:50 | 10 | Certificates, resources |

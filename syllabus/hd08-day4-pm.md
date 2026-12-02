@@ -5,10 +5,10 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 75 | Delivery, maintenance, capitalisation (theory 9, GSE-One 3, capitalisation commands 3, exercise 60) |
+| 13:15 | 75 | Delivery, maintenance, capitalisation (theory 9, GSE-One 3, capitalisation commands 3, PRACTICE-20 Full cycle and continuity 60) |
 | 14:30 | 15 | Debrief of the exercise |
 | 14:45 | 15 | Break |
-| 15:00 | 90 | Framing a project (theory 15, GSE-One 5, project card 25, start in Full mode 45) |
+| 15:00 | 90 | Framing a project (theory 15, GSE-One 5, PRACTICE-21 project card 25, PRACTICE-22 start in Full mode 45) |
 | 16:30 | 15 | Save both projects (last step of the « Start Your Mini-Project in Full Mode » sheet), then debrief and hands-up quiz, laptops closed |
 | 16:45 | 15 | Buffer |
 

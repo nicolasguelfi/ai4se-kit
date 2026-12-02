@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 105 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) (sheet « Deploy CalcApp », hd09) |
+| 13:15 | 105 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) (PRACTICE-25, sheet « Deploy CalcApp », hd09) |
 | 15:00 | 15 | Break |
 | 15:15 | 60 | Sprints; milestone: the trainer validates plans and requirements, one by one |
 | 16:15 | 15 | Deliver your current sprint (`/gse-deliver`; « Deliver partial » for an unfinished task) |

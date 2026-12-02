@@ -9,8 +9,8 @@
 | 09:15 | 75 | Short sprints: `/gse-plan --strategic` with your trainer's advice, then the sprints |
 | 10:30 | 15 | Break |
 | 10:45 | 45 | Your last sprint; from 11:00, its last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
-| 11:30 | 45 | Exercise — Deliver and tag `demo` (11:30), then freeze: rehearse your demo (12:00) |
-| 12:15 | 30 | Exercise — Audit your project (the AI Act and practical rules, applied) |
+| 11:30 | 45 | PRACTICE-26 — Deliver and tag `demo` (11:30), then freeze: rehearse your demo (12:00) |
+| 12:15 | 30 | PRACTICE-27 — Audit your project (the AI Act and practical rules, applied) |
 | 12:45 | 60 | Lunch |
 
 ## Learning goals
