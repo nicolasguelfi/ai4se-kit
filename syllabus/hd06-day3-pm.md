@@ -126,6 +126,12 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 
 **Debrief:** Which principles from this morning did you see: a Gate, a guardrail, the memory in files?
 
+**What to remember:**
+
+- At a Gate, you decide: read the options with the 3 questions before you choose.
+- A guardrail protects main by itself: the agent refuses, explains, and offers a safe path.
+- GSE-One remembers in files (.gse/profile.yaml, status.yaml), not in the conversation.
+
 ### Frequent errors
 
 - `/gse-go` is not recognised → opencode was started before the install, or in another folder: quit, `cd ~/ai4se/calcapp`, restart `opencode`.
@@ -163,6 +169,12 @@ The technical planning cycle of day 2, now with the method. A sprint is a cycle 
 **Going further:** Ask `/gse-plan` to fit the sprint in half the budget and see which task the agent defers; or evaluate a library first with `/gse-task --spike` (at most 3 points, not delivered) and compare its decision (DEC-) with the plan.
 
 **Debrief:** What did GSE-One's plan see that your `docs/plan.md` missed — and the other way round? How many Gates did you accept as proposed? (After 3 in a row as a beginner, GSE-One shows a « Critical checkpoint » with your 3 most important recent decisions.)
+
+**What to remember:**
+
+- The plan is a contract you change at the Gate: split, reorder or remove.
+- A sprint holds 2 or 3 tasks; everything else waits in the backlog.
+- Accepting every proposal is not deciding: after 3 in a row, GSE-One stops you (Critical checkpoint).
 
 ### Real case — when the coach says "Discuss once"
 
@@ -209,6 +221,12 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 **Going further:** Before `/gse-reqs`, write one requirement yourself with Given / When / Then, then compare it with the agent's; at the design Gate, ask for the consequences of one choice now, in 3 months and in 1 year.
 
 **Debrief:** Which elicitation technique did the agent use? Which non-functional requirement was missing?
+
+**What to remember:**
+
+- Every requirement has Given / When / Then criteria that a test can check.
+- A non-functional requirement is measurable (200 ms, keyboard only), or it is a wish.
+- Requirement → design → task is a chain you can read in /gse-status.
 
 ### Frequent errors
 

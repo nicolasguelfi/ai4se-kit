@@ -73,6 +73,18 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 
 **Debrief:** What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?
 
+**What to remember:**
+
+- Your strategy first, then compare with the agent's: you see what each of you misses.
+- Three levels: unit (one function), integration (parts together), acceptance (what the user checks).
+- Edge cases (0, -5, empty, 1,000 items) are where bugs live.
+- The acceptance test is written and seen red before any code.
+- A red test left for later blocks the delivery: fix it now.
+- Read what the agent produced; try it by hand in the browser.
+- A review finds what you missed by hand: edge cases, security, types.
+- Some findings are wrong: refusing with a reason is part of the job.
+- Each finding gets a decision: fix, refuse, or keep as a known limit.
+
 ### Frequent errors
 
 - Skipping the paper strategy → you can no longer tell what the agent added or forgot.
@@ -126,6 +138,12 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 **Going further:** In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog`.
 
 **Debrief:** What does coverage not tell you? Hint: a file no test loads is not even listed. And are green tests a green build? (Each check sees a different thing.)
+
+**What to remember:**
+
+- Lint, coverage and CI are three different signals.
+- A high coverage is not a proof: a test can run code without checking its result.
+- Green tests can come with a red build: read the whole CI run.
 
 ### Links
 

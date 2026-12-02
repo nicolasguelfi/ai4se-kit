@@ -68,6 +68,12 @@ At the end of this half-day you can:
 
 **Debrief:** What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?
 
+**What to remember:**
+
+- No delivery while a finding has no decision.
+- The merge strategy shapes the history of main: choose it and say why.
+- /gse-compound turns the sprint into lessons for the next one.
+
 ### Links
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery`; `§ 3.9 — Capitalization`; `§ 12.3 — Unified Backlog`. Glossary: merge strategy, release, change log, maintenance, retrospective.
@@ -118,6 +124,12 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **Debrief:** The trainer reads each card in one minute: "green" or "reduce".
 
+**What to remember:**
+
+- One user, one problem, 2 to 4 requirements a test can check.
+- What is out of scope is written down: it goes to the backlog, not to the bin.
+- A demo of 5 to 7 minutes sets the size of the project.
+
 ### Exercise — Start Your Mini-Project in Full Mode (about 45 minutes)
 
 *Framing a project*
@@ -141,6 +153,12 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 **Going further:** Ask the agent what Lightweight mode would leave out of your project compared with Full mode, and note in your card which of those steps matters most to you.
 
 **Debrief:** Push both repositories (CalcApp and your project) — from now on, before each break; hands-up quiz.
+
+**What to remember:**
+
+- The same cycle as on CalcApp: Full mode, chosen at the Gate.
+- The .gse/ folder is committed: it is your project's memory, and what the trainer reads.
+- Save the day in both projects: /gse-pause, then push.
 
 ### Frequent errors
 
