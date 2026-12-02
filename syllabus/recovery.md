@@ -18,7 +18,7 @@ git checkout -b mywork j2-part1
 git merge --no-edit origin/main   # j2-start and j2-part1 only: see below
 npm ci
 npm run test:run
-# first quit opencode and stop npm run dev, then:
+# first: /exit in opencode, Ctrl+C in the npm run dev terminal, then:
 cd ~/ai4se && test ! -e calcapp-old && mv calcapp calcapp-old && mv calcapp-restart calcapp
 ```
 

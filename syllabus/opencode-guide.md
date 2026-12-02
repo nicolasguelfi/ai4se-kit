@@ -67,7 +67,7 @@ A good request names the file, the goal and the check:
 | Copy the last message | Ctrl+X, then Y |
 | All commands (palette) | Ctrl+P |
 | Scroll | PageUp / PageDown |
-| **Quit opencode** | Ctrl+X, then Q |
+| **Quit opencode** | `/exit` (or Ctrl+X, then Q) |
 
 ## 5. Commands inside opencode
 

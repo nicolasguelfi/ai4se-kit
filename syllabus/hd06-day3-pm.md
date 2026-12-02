@@ -34,7 +34,7 @@ At the end of this half-day you can:
 cd ~/ai4se/gse-check && sh ~/ai4se/ai4se-kit/check-learner.sh
 ```
 
-**Phase 2 — Start From a Clean CalcApp.** Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3. Otherwise quit opencode and stop `npm run dev` first, then:
+**Phase 2 — Start From a Clean CalcApp.** Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3. Otherwise first type `/exit` in opencode, and press Ctrl+C in the terminal of `npm run dev`, then:
 
 ```bash
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2      # your old CalcApp, kept aside

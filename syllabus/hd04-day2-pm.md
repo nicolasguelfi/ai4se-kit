@@ -42,7 +42,7 @@ At the end of this half-day you can:
 cd ~/ai4se
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp-restart
 cd calcapp-restart && git checkout -b mywork j2-part1 && git merge --no-edit origin/main && npm ci
-# first quit opencode and stop npm run dev, then:
+# first: /exit in opencode, Ctrl+C in the npm run dev terminal, then:
 cd ~/ai4se && test ! -e calcapp-old && mv calcapp calcapp-old && mv calcapp-restart calcapp
 ```
 

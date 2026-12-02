@@ -55,7 +55,7 @@ At the end of this half-day you can:
 3. `/gse-deliver`: choose the merge strategy at the Gate and justify it.
 4. `/gse-compound`: read the lessons captured, add your own.
 5. `/gse-health`: compare with this morning.
-6. Continuity: note an idea with `/gse-backlog`; `/gse-pause`, close opencode, reopen it, `/gse-resume`.
+6. Continuity: note an idea with `/gse-backlog`; `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`.
 
 **Done when:** `/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.
 
