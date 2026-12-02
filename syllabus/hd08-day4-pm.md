@@ -50,12 +50,13 @@ At the end of this half-day you can:
 
 **Steps:**
 
-1. `/gse-fix` on 2 findings, regression test first.
-2. Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One records each decision). `/gse-deliver` refuses a task that still has open findings with no decision.
-3. `/gse-deliver`: choose the merge strategy at the Gate and justify it.
-4. `/gse-compound`: read the lessons captured, add your own.
-5. `/gse-health`: compare with this morning.
-6. Continuity: note an idea with `/gse-backlog`; `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`.
+1. Choose the 2 findings you fix first. Ask opencode: « In my project ~/ai4se/calcapp, list the review findings of my sprint that are still open, with their severity, and tell me which two you would fix first and why. » **Your own choice:** your review and your triage of this morning are not your neighbour's.
+2. `/gse-fix`: at its first Gate (the fix plan), keep only your 2 findings. Regression test first: read the test it commits alone (commit `gse(…/test)`) and check that it fails for the reason of the finding (e.g. an amount of -5 is accepted and saved). Then ask opencode: « Why did you write the test before the fix, and what does this test protect CalcApp from in the next sprints? »
+3. Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One records each decision). `/gse-deliver` refuses a task that still has open findings with no decision. Before deciding, ask opencode: « In my project ~/ai4se/calcapp, for each review finding still open, what would a CalcApp user see if I delivered with it? » **Your own decision:** for each finding, one sentence of reason.
+4. `/gse-deliver`: it first shows a map of its steps, then stops at Gates. At the merge strategy Gate, ask opencode: « What would the history of main look like with a merge commit, and with a squash, for my sprint? » Then choose. **Your own decision:** justify your choice in one sentence and note it in the tracking sheet.
+5. `/gse-compound`: read the lessons it captured in the capitalisation file (`compound.md`) and ask opencode: « Which lessons did you keep from my sprint, and on what evidence? » **Yours alone:** add one lesson of your own — what you would do differently next sprint (e.g. « write the edge cases, such as an amount of 0, before `/gse-tests` »).
+6. `/gse-health`: compare with the numbers you noted this morning in the tracking sheet. Ask opencode: « Compared with this morning, which health dimension changed most, and which of today's actions explains it? » **Your own answer:** your scores are not your neighbour's.
+7. Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were?
 
 **Done when:** `/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.
 
@@ -103,10 +104,11 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **Steps:**
 
-1. Pick a subject: professional or personal. An existing project is allowed if reduced to one small change.
-2. Fill one page: the user, the problem, 2 to 4 essential requirements, what is out of scope (backlog).
-3. Add the technology (deployable, or with your own Dockerfile) and the 5-7 minute demo you will give.
-4. Check it against the mini-project rules on the slide.
+1. Pick a subject. **Yours alone:** professional or personal; an existing project is allowed if you reduce it to one small change. No idea yet? Ask opencode: « I have a day and a half to build a small app with GSE-One. Here are my interests and my work: … Propose three small project ideas, each with one user and one problem, and tell me which one I can really finish. »
+2. Fill one page: the user, the problem, 2 to 4 essential requirements, and what is out of scope (backlog). CalcApp as a card: the user is a student who shares a flat; the problem is that she does not know where her month's money goes; the requirements are to add an expense (amount > 0, a non-empty category), to see the list and the total (42.50 Food + 7.50 Transport → total 50.00), and to keep the expenses after a reload; out of scope are accounts, currencies and charts. **Your own card:** your user and your problem are yours, not CalcApp's.
+3. Add the technology (deployable, or with your own Dockerfile) and the 5-7 minute demo you will give. CalcApp: React + Vite + TypeScript; the demo adds two expenses, shows the total 50.00, reloads the page, shows one GSE-One Gate and tells one lesson. **Your own choice:** a technology you can make run and deploy by day 6.
+4. Check your card against the mini-project rules: one app with no multi-service infrastructure, a deployable technology or your own Dockerfile, an existing project reduced to one small change, a demo of 5 to 7 minutes. Then discuss it with opencode: « Here is my project card: … I have a day and a half, in short sprints of about 3 complexity points. Does it have one user, one problem, 2 to 4 requirements a test can check, and one app? What would you cut or move to the backlog, and why? »
+5. Ask « why? » at least once, until you understand its reasons. Then accept or refuse at least one of its suggestions and say why. **Your own decision:** an idea you cut is not lost: write it under « Out of scope », and it goes to the backlog in the next practice. Keep the card on paper: you create the project folder in the next practice.
 
 **Done when:** The card is written in the project repository (`docs/project.md`).
 
@@ -124,12 +126,13 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 10.4 — Merge Strategy (Gate Decisi
 
 **Steps:**
 
-1. Create the project folder, `git init`, and its GitHub repository. Private? Invite the trainer to read it: on GitHub, Settings → Collaborators → add `nicolasguelfi`. Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. The trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.
-2. Install GSE-One in the folder; run `/gse-go` and choose Full mode, the cycle you ran on CalcApp (for a small project it proposes Lightweight: choose Full at that Gate). Commit the `.gse/` folder (never list it in `.gitignore`): it is your project's memory, and what the trainer reads.
-3. Put every extra idea in the backlog, not in the plan.
-4. Folder outside `~/ai4se`? In that folder, run `~/ai4se/ai4se-kit/tutor add "$PWD"` (`$PWD` = the current folder).
-5. Show your card to the trainer: "green" or "reduce".
-6. Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.
+1. Create your project folder and its GitHub repository: `mkdir -p ~/ai4se/miniproject && cd ~/ai4se/miniproject && git init`, then `gh repo create miniproject --private --source=. --remote=origin`. Invite the trainer to read it: on GitHub, Settings → Collaborators → add `nicolasguelfi`; send the repository address by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. Existing project in a folder outside `~/ai4se`? Work in that folder, run `~/ai4se/ai4se-kit/tutor add "$PWD"` there (`$PWD` = the current folder), and type `/gse-go --adopt` instead of `/gse-go` in the next step.
+2. Install GSE-One with the Phase 5 command: `curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh | GSE_PLATFORM=opencode sh`, then start `opencode` and type `/gse-go`; answer its profile questions as on CalcApp. As the folder is still empty, GSE-One first asks what you want to build: answer from your card (user, problem, 2 to 4 requirements, out of scope) and correct its reformulation before you confirm; it writes `docs/intent.md` and turns it into first backlog items. **Yours alone:** your project and your words; nobody else has the same intent.
+3. At the mode Gate, GSE-One may propose Lightweight (or even Micro) for a small project: choose Full, the cycle you ran on CalcApp. Before you choose, ask opencode: « In my project ~/ai4se/miniproject, why do you recommend this mode, and what would Full mode make me do in my first sprint that this mode would skip? » After the Gate, `/gse-go` offers to go on (collect, assess, plan): answer « Stop here, I continue in the next practice. » Your first sprint opens on day 5 with `/gse-plan --strategic`.
+4. Check that the `.gse/` folder is committed: `git ls-files .gse` must list its files. If it lists nothing, ask opencode: « In my project ~/ai4se/miniproject, commit the `.gse/` folder and make sure `.gitignore` does not list it. » Never list `.gse/` in `.gitignore`: it is your project's memory, and what the trainer reads.
+5. Put every extra idea in the backlog, not in the plan: `/gse-backlog add` followed by the idea (on CalcApp it would be `/gse-backlog add Export the expenses to a CSV file`), then `/gse-backlog` to see it in the pool. Not sure? Ask opencode: « Is this idea needed for my 5 to 7 minute demo, or can it wait in the backlog? Why? » **Your own decision:** your ideas come from the « out of scope » part of your card.
+6. Show your card to the trainer when the trainer calls you: « green » or « reduce ». **Your own decision:** on « reduce », choose the requirement you cut and move it to the backlog with `/gse-backlog add`. From now on the trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.
+7. Save the day: `/gse-pause` in each project, then push both — CalcApp: `cd ~/ai4se/calcapp && git push mine --all && git push mine --tags`; your mini-project: `cd ~/ai4se/miniproject && git push --all origin`.
 
 **Done when:** `/gse-status` shows Full mode, the card is "green", the repository is pushed.
 

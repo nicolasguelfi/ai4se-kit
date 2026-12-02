@@ -58,9 +58,10 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 2. On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) **Your own answer:** there is no single right strategy.
 3. Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: … What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least once, until you understand its reasons.
 4. `/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at least one point and say why. **Your own decision:** note it in the tracking sheet.
-5. `/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
-6. Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».
-7. Do you agree with the triage? Refuse at least one finding, with a written reason.
+5. `/gse-produce`, once for each task of your sprint (2 or 3). Before any code, it writes the acceptance test, shows it failing and commits it alone (commit `gse(…/test)`): read it — is it the Given / When / Then of your requirement? (e.g. « Given an amount of 0, when I save, then the expense is refused ».) If it is not, tell opencode before it writes the code: it never changes that test silently. **Yours alone:** your tasks and your tests are not your neighbour's.
+6. After each task, read its summary: how many tests pass? Then follow the manual testing procedure it gives you in the browser (e.g. add 42.50 Food and 7.50 Transport: the total shows 50.00). Ask opencode: « In my project ~/ai4se/calcapp, why did the acceptance test of this task fail before the code and pass after? What would we have missed without it? » A red test left for later blocks the delivery: fix it now.
+7. Part 2 (after the break): `/gse-review`. It checks what your sprint changed from several points of view (requirements, design, code, security, tests, user experience, then a devil's advocate) and writes its findings, ranked HIGH / MEDIUM / LOW, in `docs/sprints/sprint-01/review.md`. Then ask opencode: « Show me the 3 most severe findings of the review, and for each one, why it is that severe for CalcApp. » **Yours alone:** your findings depend on your own code.
+8. Do you agree with the triage? For each of the 3 findings, decide: fix it, refuse it, or keep it as a known limit. Before refusing, discuss with opencode: « I think this finding is wrong, or not worth fixing, because … Convince me otherwise, or tell me what I am missing. » Refuse at least one finding, with a written reason. **Your own decision:** note it in the tracking sheet; a task with a HIGH or MEDIUM finding goes to `/gse-fix` before delivery.
 
 **Done when:** Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted with at least one reasoned refusal.
 
@@ -110,10 +111,13 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 **Steps:**
 
-1. Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems?
-2. `npm run test:coverage`: which percentage? Which source files are missing from the table, and why?
-3. `gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran?
-4. Back in opencode (first terminal): `/gse-health`; compare with your three numbers.
+1. Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems? **Yours alone:** the count depends on the code your agent wrote for your requirements; zero is possible.
+2. `npm run test:coverage`: which percentage? Which source files are missing from the table, and why? (e.g. if no test imports `ExpenseForm.tsx`, it does not show 0 %: it is not listed at all.) **Your own answer:** your table differs from your neighbour's.
+3. Back in opencode (first terminal), reason about what coverage hides: « In my project ~/ai4se/calcapp, which source files does no test load, and which test runs the total computation without checking its result (for example, that 42.50 Food + 7.50 Transport gives 50.00)? » Ask « why? » at least once, until you understand why a high percentage is not a proof.
+4. In the second terminal, `gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran? **Yours alone:** the colour depends on your last push.
+5. If your last run is red, or if you wonder why the CI checks more than the tests, ask opencode: « In my project ~/ai4se/calcapp, my last CI run on GitHub is green / red: explain which checks it runs and how the tests can be green while the build is red. »
+6. Back in opencode: `/gse-health`; compare with your three numbers. Its scores (0 to 10 per dimension) come from what GSE-One recorded — tests, review findings, git — not from lint or coverage. Ask: « Which of my health scores reflects my lint count, my coverage percentage and my CI colour, and which of these measures does it not see at all? »
+7. Note your measures: ask opencode « In my project ~/ai4se/calcapp, add to `docs/tracking.md` my lint count, my coverage percentage, the colour of my last CI run and my overall health score. » **Your own decision:** add one sentence — which measure you trust most, and why.
 
 **Done when:** The three numbers and the CI colour are in the tracking sheet (ask opencode to note them in `docs/tracking.md`).
 
