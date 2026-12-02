@@ -57,7 +57,7 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 1. On paper, 5 lines: your test strategy for the next requirement — which levels, which edge cases.
 2. `/gse-tests`: compare with your strategy; accept or refuse at least one point.
 3. `/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?
-4. Part 2 (11:00): `/gse-review`; read the 3 most severe findings in `review.md`.
+4. Part 2 (11:00): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».
 5. Do you agree with the triage? Refuse at least one finding, with a written reason.
 
 **Done when:** Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted with at least one reasoned refusal.
@@ -108,12 +108,12 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 **Steps:**
 
-1. `npm run lint`: how many problems?
+1. Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems?
 2. `npm run test:coverage`: which percentage? Which source files are missing from the table, and why?
-3. On GitHub, tab Actions: open the last CI run of your repository. Which steps ran? Green or red?
-4. `/gse-health`: compare with your three numbers.
+3. `gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran?
+4. Back in opencode (first terminal): `/gse-health`; compare with your three numbers.
 
-**Done when:** The three numbers and the CI colour are written in the tracking sheet.
+**Done when:** The three numbers and the CI colour are in the tracking sheet (ask opencode to note them in `docs/tracking.md`).
 
 **If stuck:** No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.
 

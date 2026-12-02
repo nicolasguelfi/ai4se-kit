@@ -52,12 +52,12 @@ From `p5-start` on (GSE-One installed), **do not merge `origin/main`**: it confl
 
 ### From day 3 on: one block per tag
 
-Each block is copied as is, nothing to edit. It keeps your stuck CalcApp aside (folder and GitHub repository renamed `calcapp-before-pN`), starts a clean one from the tag, and pushes it to a new `calcapp` repository on your GitHub (no force push, nothing deleted).
+First close every terminal window (this also stops opencode and npm run dev), then open a new terminal, as on day 1 (Windows: the Ubuntu app). Each block is copied as is, nothing to edit. It keeps your stuck CalcApp aside (folder and GitHub repository renamed `calcapp-before-pN`), starts a clean one from the tag, and pushes it to a new `calcapp` repository on your GitHub (no force push, nothing deleted).
 
 **`p3-start`** (then do Phase 5 — Install GSE-One in CalcApp, in hd06):
 
 ```sh
-# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+# in a new terminal, every old one closed
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p3      # your stuck CalcApp, kept aside
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git switch -C main p3-start && git tag v0.1      # « have diverged »: expected
@@ -66,36 +66,39 @@ git checkout --ours README.md && git add README.md && git commit --no-edit
 npm ci && npm run test:run
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p3 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
 ```
 
 **`p5-start`**:
 
 ```sh
-# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+# in a new terminal, every old one closed
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p5      # your stuck CalcApp, kept aside
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git switch -C main p5-start && npm ci && npm run test:run
 cp ../calcapp-before-p5/.gse/profile.yaml .gse/                     # your GSE-One profile
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p5 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
 ```
 
 **`p6-start`**:
 
 ```sh
-# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+# in a new terminal, every old one closed
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p6      # your stuck CalcApp, kept aside
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git switch -C main p6-start && npm ci && npm run test:run
 cp ../calcapp-before-p6/.gse/profile.yaml .gse/                     # your GSE-One profile
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p6 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
 ```
 
 **`p7-start`** (the sprint branches are recreated from their `p7-branch/*` tags):
 
 ```sh
-# first: /exit in opencode, Ctrl+C in the npm run dev terminal
+# in a new terminal, every old one closed
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p7      # your stuck CalcApp, kept aside
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git switch -C main p7-start && npm ci && npm run test:run
@@ -103,6 +106,7 @@ cp ../calcapp-before-p7/.gse/profile.yaml .gse/                     # your GSE-O
 for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p7 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
+gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
 ```
 
 Then `cd ~/ai4se/calcapp && opencode`, and `/gse-go` (not `/gse-resume`, see below). Edge cases:

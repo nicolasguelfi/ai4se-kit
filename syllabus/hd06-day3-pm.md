@@ -34,7 +34,11 @@ At the end of this half-day you can:
 cd ~/ai4se/gse-check && sh ~/ai4se/ai4se-kit/check-learner.sh
 ```
 
-**Phase 2 — Start From a Clean CalcApp.** Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3. Otherwise first type `/exit` in opencode, and press Ctrl+C in the terminal of `npm run dev`, then:
+**Phase 2 — Start From a Clean CalcApp.** Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3. Otherwise:
+
+1. Close every terminal window (this also stops opencode and npm run dev).
+2. Open a new terminal, as on day 1 (Windows: the Ubuntu app).
+3. Copy these lines into it, one after the other:
 
 ```bash
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2      # your old CalcApp, kept aside
@@ -44,6 +48,8 @@ git merge --no-edit origin/main      # README.md conflicts: keep the tag's (next
 git checkout --ours README.md && git add README.md && git commit --no-edit
 npm ci && npm run test:run           # every test green
 ```
+
+Done when the last line shows every test passed. Your old CalcApp stays in ~/ai4se/calcapp-day2: nothing is deleted.
 
 **Phase 3 — Update Tutor and Starter.** For everyone. After Phase 2 the merge prints « Already up to date »: normal.
 
@@ -65,8 +71,9 @@ The merge brings the starter's last fix: the tests pass on Node 26, and the copi
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \
   && gh repo rename calcapp-day2 -R "$r" --yes   # old calcapp kept as calcapp-day2
 gh repo create calcapp --public --source=. --remote=mine
+gh repo set-default "$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)"   # gh: your repository
 git push mine --all && git push mine --tags
-gh repo view --json url -q .url      # your repository address: copy it into your browser
+gh repo view calcapp --json url -q .url      # your repository address: copy it into your browser
 ```
 
 Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password. The first line does nothing if you have no `calcapp` repository yet; otherwise your old one is kept, renamed `calcapp-day2`, and nothing is deleted. No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). Other push problems: [recovery](recovery.md) « Pushing CalcApp to your GitHub fails ».
@@ -97,11 +104,10 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 
 **Steps:**
 
-1. `cd ~/ai4se/calcapp` (since yesterday `main` holds your v0.1); install GSE-One on a branch merged into `main` (commands just before this sheet; same install command as day 1, installation step 5); the same commands copy your [tracking sheet](tracking-sheet.md) to `docs/tracking.md`.
-2. Start `opencode`, type `/gse-go`, answer the profile questions in plain language.
-3. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
-4. Open `.gse/profile.yaml` (do you recognise yourself?) and `.gse/status.yaml`, then run `/gse-status`.
-5. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
+1. In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and answer the profile questions in plain language.
+2. At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).
+3. Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.
+4. Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. (The hook would block the commit only if the agent tried anyway.)
 
 **Done when:** `/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) is noted in the tracking sheet.
 
@@ -109,7 +115,7 @@ The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4
 
 **If stuck:** Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
-**Going further:** Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.
+**Going further:** Ask opencode: « Which lifecycle mode and which git strategy did my choices set in GSE-One? » Then type `/gse-health` and name its two weakest dimensions.
 
 **Debrief:** Which principles from this morning did you see: a Gate, a guardrail, the memory in files?
 
@@ -138,7 +144,7 @@ The technical planning cycle of day 2, now with the method. A sprint is a cycle 
 **Steps:**
 
 1. Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).
-2. Open `.gse/plan.yaml`: count the tasks and the complexity points.
+2. Ask opencode: « Show me the sprint plan: its tasks and their complexity points »; count them.
 3. At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog.
 4. Compare with the `docs/plan.md` you wrote by hand on day 2.
 
