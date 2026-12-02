@@ -34,7 +34,7 @@ At the end of this half-day you can:
 
 ```bash
 ~/ai4se/ai4se-kit/tutor update     # in the tutor window
-PROJECT=~/ai4se/my-project         # your project's folder
+PROJECT=~/ai4se/miniproject        # your project's folder (created yesterday; an existing project: its own folder)
 cd "$PROJECT"
 opencode
 /gse-resume                        # in opencode
