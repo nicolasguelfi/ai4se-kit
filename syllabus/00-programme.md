@@ -311,9 +311,9 @@ validation and design test cases.
 
 | Time | Session |
 |---|---|
-| 13:30 | **Exercise — Discover GSE-One on your CalcApp** (65 min): the session opens with `tutor update`, the starter's last fix and your CalcApp pushed to your GitHub; then install it in the project, open your orientation page, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
-| 14:35 | **Exercise — Plan the sprint with GSE-One** (50 min): collect → assess → plan, validate at the Gate |
-| 15:40 | **Exercise — Requirements and design** (65 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
+| 13:30 | **PRACTICE-11 Set Up CalcApp, then PRACTICE-12 — Discover GSE-One on your CalcApp** (65 min): the session opens with `tutor update`, the starter's last fix and your CalcApp pushed to your GitHub; then install it in the project, open your orientation page, `/gse-go`, profile, **Full** mode at the Gate, `.gse/`, a guardrail refusal |
+| 14:35 | **PRACTICE-13 — Plan the sprint with GSE-One** (50 min): collect → assess → plan, validate at the Gate |
+| 15:40 | **PRACTICE-14 — Requirements and design** (65 min): `/gse-reqs`, `/gse-design`, `/gse-preview`, traceability |
 | 16:45 | Hands-up quiz, laptops closed (the day was saved by the last step of the requirements and design sheet) |
 
 **Goals.** Use GSE-One on a real project; pass Gates with the grid (at least one change or
@@ -343,10 +343,10 @@ refusal per activity); obtain a validated plan, requirements and design, traced 
 
 | Time | Session |
 |---|---|
-| 09:00 | Agenda, then the session opens: `tutor update`, `/gse-resume`, check the quality kit (CI + coverage, merged from the starter on day 2) |
-| 09:15 | **Exercise — Test strategy, production, review** (verification and validation in practice): your strategy first, then `/gse-tests` → `/gse-produce` (80 min, then 30 min after the break) |
+| 09:00 | Agenda, then the session opens: `tutor update`, PRACTICE-15 Resume (`/gse-resume`), check the quality kit (CI + coverage, merged from the starter on day 2) |
+| 09:15 | **PRACTICE-16 to 18 — Test strategy, production, review** (verification and validation in practice), one lesson before each: PRACTICE-16 your strategy first, then `/gse-tests`; PRACTICE-17 `/gse-produce`; after the break PRACTICE-18 `/gse-review` (80 min, then 30 min after the break) |
 | 11:30 | Debrief: what you fix first, what you refuse |
-| 11:45 | **Measuring quality** (30 min): lint, coverage, CI; exercise « Measure Your CalcApp » |
+| 11:45 | **Measuring quality** (30 min): lint, coverage, CI; PRACTICE-19 « Measure Your CalcApp » |
 
 **Goals.** Let the method drive test strategy, production and review, checked against your
 own strategy; read a review report critically; get an objective quality signal instead of
@@ -376,10 +376,10 @@ the agent's word.
 
 | Time | Session |
 |---|---|
-| 13:15 | **Delivery, maintenance, capitalisation**: theory, then **Exercise — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
+| 13:15 | **Delivery, maintenance, capitalisation**: theory, then **PRACTICE-20 — Full cycle and continuity** (fix, deliver, compound, health, pause/resume) |
 | 14:30 | Debrief |
-| 15:00 | **Framing a project**: theory, then **Exercise — Your project card** |
-| 15:45 | **Exercise — Start your mini-project** in **Full** mode; the trainer validates each card ("green" or "reduce") |
+| 15:00 | **Framing a project**: theory, then **PRACTICE-21 — Your project card** |
+| 15:45 | **PRACTICE-22 — Start your mini-project** in **Full** mode; the trainer validates each card ("green" or "reduce") |
 | 16:30 | Save both projects (last step of the « Start Your Mini-Project » sheet), then debrief and hands-up quiz, laptops closed |
 | 16:45 | Buffer |
 
@@ -417,8 +417,8 @@ checkpoints (see [recovery](recovery.md)).
 | 09:00 | Agenda |
 | 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
 | 09:35 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
-| 09:45 | **Exercise — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements, compared on two models (**Exercise — Compare two models**) |
-| 11:00 | The sprint goes on; **Exercise — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
+| 09:45 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements, compared on two models (**PRACTICE-24 — Compare two models**) |
+| 11:00 | The sprint goes on; **PRACTICE-25 — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
 run short sprints on your own project in Full mode, with your trainer's advice; compare two models with a grid rather than by feel.
@@ -492,8 +492,8 @@ everything that did not fit moved to the backlog.
 |---|---|
 | 09:00 | Agenda, then the session opens: back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) |
 | 09:15 | Your last sprints: `/gse-plan --strategic` with your trainer's advice; from 11:00, the last task: hunt the empty shells, README project card and known limits |
-| 11:30 | **Exercise — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
-| 12:15 | **Exercise — Audit your project** (the AI Act and practical rules, applied): AI Act, licences, secrets, personal data |
+| 11:30 | **PRACTICE-26 — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
+| 12:15 | **PRACTICE-27 — Audit your project** (the AI Act and practical rules, applied): AI Act, licences, secrets, personal data |
 
 **Goals.** Deliver something that really works; say honestly what is real and what is a
 placeholder; look at your own project through law, licences, security and data.
@@ -528,10 +528,10 @@ project card, known limits, and "Ethics and compliance".
 
 | Time | Session |
 |---|---|
-| 13:45 | Prepare your demo (exercise « Gallery Demo »); the trainer checks the final repositories |
+| 13:45 | Prepare your demo (PRACTICE-28 « Gallery Demo »); the trainer checks the final repositories |
 | 14:00 | **Gallery, rotation 1** — half of the group presents at their laptop, the other half visits |
 | 14:45 | **Gallery, rotation 2** — roles swap |
-| 15:45 | **Exercise — Lessons learned** in groups: keep, change, drop |
+| 15:45 | **PRACTICE-29 — Lessons learned** in groups: keep, change, drop |
 | 16:15 | Your "Monday morning" plan |
 | 16:35 | Final questionnaire (link given in class) |
 | 16:50 | Certificates, resources |
