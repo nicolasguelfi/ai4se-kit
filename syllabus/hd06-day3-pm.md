@@ -7,7 +7,7 @@ This afternoon you use GSE-One for the first time, on your own CalcApp, in **Ful
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:30 | 65 | Exercise — Discover GSE-One on your CalcApp (opening 20: tutor update and window, `p3-start` if needed, the starter fix, push, then the GSE-One install; exercise 40, debrief 5) — cycle: defining your GenSEM |
+| 13:30 | 65 | Exercise — Discover GSE-One on your CalcApp (opening 20: Phases 1-6 — toolchain and clean CalcApp if needed, tutor and starter update, push, GSE-One install, orientation page; exercise 40, debrief 5) — cycle: defining your GenSEM |
 | 14:35 | 50 | Exercise — Plan the sprint with GSE-One (opener and recall 12, exercise 35, debrief 3) — technical planning, again |
 | 15:25 | 15 | Break |
 | 15:40 | 65 | Exercise — Requirements and design (opener and recall 5, exercise 55, debrief 5) — requirements elicitation and non-functional requirements |
@@ -26,9 +26,26 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Joining on day 3?** Do the day-1 installation (hd02), run the check from ~/ai4se/gse-check, get CalcApp v0.1 from p3-start and install GSE-One in it, then join the others.
+**Opening of the session (13:30, 20 min): six phases, in order.** Only Phases 1 and 2 can be skipped; Phases 3 to 6 are for everyone.
 
-**Opening of the session (13:30, 20 min).** First the kit and your CalcApp, then GSE-One. Restarted from `p3-start` (see [recovery](recovery.md))? Your restart already merged `origin/main`: skip the merge below.
+**Phase 1 — Install Your Toolchain.** Installed on day 1? Go to Phase 2. Otherwise do the day-1 installation (hd02-day1-pm.md « Installation in the room »), then the check — all green:
+
+```bash
+cd ~/ai4se/gse-check && sh ~/ai4se/ai4se-kit/check-learner.sh
+```
+
+**Phase 2 — Start From a Clean CalcApp.** Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3. Otherwise quit opencode and stop `npm run dev` first, then:
+
+```bash
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2      # your old CalcApp, kept aside
+git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
+cd calcapp && git switch -C main p3-start && git tag v0.1      # « have diverged »: expected
+git merge --no-edit origin/main      # README.md conflicts: keep the tag's (next line)
+git checkout --ours README.md && git add README.md && git commit --no-edit
+npm ci && npm run test:run           # every test green
+```
+
+**Phase 3 — Update Tutor and Starter.** For everyone. After Phase 2 the merge prints « Already up to date »: normal.
 
 ```bash
 ~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line
@@ -40,7 +57,9 @@ git merge --no-edit origin/main ||       # conflict on README.md? the next line 
 npm ci && npm run test:run
 ```
 
-The merge brings the starter's last fix: the tests pass on Node 26, and the copies of the tests that GSE-One keeps in `.worktrees/` are left out. Then your CalcApp goes to your own GitHub repository, pushed before each break and every evening:
+The merge brings the starter's last fix: the tests pass on Node 26, and the copies of the tests that GSE-One keeps in `.worktrees/` are left out.
+
+**Phase 4 — Push CalcApp to GitHub.** Your CalcApp goes to your own GitHub repository, pushed before each break and every evening:
 
 ```bash
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \
@@ -52,7 +71,7 @@ gh repo view --web
 
 Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password. The first line does nothing if you have no `calcapp` repository yet; otherwise your old one is kept, renamed `calcapp-day2`, and nothing is deleted. No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). Other push problems: [recovery](recovery.md) « Pushing CalcApp to your GitHub fails ».
 
-GSE-One is installed **per project**: the same command as on day 1, run inside your CalcApp folder this time.
+**Phase 5 — Install GSE-One in CalcApp.** GSE-One is installed **per project**: the same command as on day 1, run inside your CalcApp folder this time.
 
 ```bash
 git switch -c chore/gse-one main
@@ -66,9 +85,9 @@ git switch main && git merge --no-ff --no-edit chore/gse-one
 
 The new files are part of your project: committed on a branch, merged into `main` (since yesterday evening `main` holds your v0.1, and it only receives merges). `/gse-go` is the single entry point: it profiles you (expertise, language, how much you want to be involved), proposes a mode at a Gate, and chooses the next activity. Its state lives in `.gse/`: `profile.yaml` (you), `status.yaml` (where the project is), `backlog.yaml` (the work items), `plan.yaml` (the current sprint).
 
-**Open your orientation page** before your first `/gse-go`: on GitHub, https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md, or ask your tutor window « Show me the orientation page ». Keep it open in a browser tab until day 6. « Where am I? »: the activities of a sprint in order, and the commands to find your place. « When the agent drifts »: the 6 steps to try, in order.
+**Phase 6 — Open Your Orientation Page** before your first `/gse-go`: on GitHub, https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md, or ask your tutor window « Show me the orientation page ». Keep it open in a browser tab until day 6. « Where am I? »: the activities of a sprint in order, and the commands to find your place. « When the agent drifts »: the 6 steps to try, in order.
 
-The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4 commands, § 5 agents); keep it open until day 6.
+The plugin's details are in syllabus/gse-guide.md (§ 8 what was installed, § 4 commands, § 5 agents); keep it open until day 6. Then the sheet below.
 
 ### Exercise — Discover GSE-One on Your CalcApp (13:50 · 40 min)
 
