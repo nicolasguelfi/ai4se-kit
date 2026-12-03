@@ -207,7 +207,7 @@ This morning's cycles, requirements elicitation and non-functional requirements,
 
 1. `/gse-reqs`: answer its questions in plain language — what should the next version of CalcApp do, for whom? Example: « As a user, I want the total of my expenses per category. » **Your own answer:** you decide what your CalcApp does next; your requirements are yours.
 2. Check that every functional requirement has testable acceptance criteria (Given / When / Then). Example: Given the expenses 42.50 Food and 7.50 Transport, When I open the dashboard, Then the total shows 50.00. If one is vague, ask: « Rewrite this requirement with Given / When / Then criteria I can test. »
-3. Add yourself at least one measurable non-functional requirement, for example "1,000 expenses are listed in less than 200 ms" or "the form works with the keyboard only". First ask opencode: « Which non-functional requirements matter for CalcApp, and how would we measure each one? » **Your own choice.**
+3. Ask opencode: « In my project ~/ai4se/calcapp, propose measurable non-functional requirements for CalcApp, and how we would measure each one. » (e.g. "1,000 expenses are listed in less than 200 ms", "the form works with the keyboard only"). Choose at least one and say why. **Your own choice.**
 4. `/gse-design`: a Gate. Before choosing, ask: « What are the consequences of each option for CalcApp, now and when it grows? » Then apply the grid. **Your own decision.**
 5. `/gse-preview`: compare with what you had in mind; if it differs, say what you want changed.
 6. `/gse-status`: check the chain requirement → design → task. Ask opencode: « Show me which task implements each of my requirements. »

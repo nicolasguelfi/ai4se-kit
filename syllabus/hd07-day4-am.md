@@ -50,14 +50,14 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 
 *Verification and validation*
 
-**Goal:** The tasks of your sprint, tested according to your strategy, then reviewed.
+**Goal:** The tasks of your sprint, tested according to the strategy you decided, then reviewed.
 
 **Steps:**
 
 1. Find the requirement you test first. Ask opencode: « In my project ~/ai4se/calcapp, show me the first task of my sprint, the requirement it implements and its acceptance criteria. » **Yours alone:** you wrote your requirements yesterday; your neighbour's may differ.
-2. On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) **Your own answer:** there is no single right strategy.
-3. Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: … What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least once, until you understand its reasons.
-4. `/gse-tests --strategy`: compare its strategy with yours — levels, edge cases, number of tests — and read its three reasons and the alternative it rejected (Rationale / Alternative considered in `docs/sprints/sprint-01/test-strategy.md`). It asks nothing: to refuse a point, tell opencode, and say why. **Your own decision:** note it in the tracking sheet.
+2. `/gse-tests --strategy`: GSE-One proposes the test strategy of your sprint and writes it in `docs/sprints/sprint-01/test-strategy.md`, with its three reasons and the alternative it rejected (Rationale / Alternative considered). It asks nothing: read it.
+3. Understand it. Ask opencode: « In my project ~/ai4se/calcapp, explain the levels of this strategy with one example from my first requirement. » Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Ask « why? » at least once.
+4. Question it. Ask opencode: « Which edge cases does this strategy cover, and which not: amount 0, negative amount, empty list, 1,000 expenses? » Then decide: accept it, or refuse one point — tell opencode which, and why. **Your own decision:** note it in the tracking sheet.
 5. After `/gse-tests --strategy`, GSE-One may offer to start producing: answer **« Stop here, I continue in the next practice. »**
 6. `/gse-produce`, once for each task of your sprint (2 or 3). Before any code, it writes the acceptance test, shows it failing and commits it alone (commit `gse(…/test)`): read it — is it the Given / When / Then of your requirement? (e.g. « Given an amount of 0, when I save, then the expense is refused ».) If it is not, tell opencode before it writes the code: it never changes that test silently. **Yours alone:** your tasks and your tests are not your neighbour's.
 7. After each task, read its summary: how many tests pass? Then follow the manual testing procedure it gives you in the browser (e.g. add 42.50 Food and 7.50 Transport: the total shows 50.00). Ask opencode: « In my project ~/ai4se/calcapp, why did the acceptance test of this task fail before the code and pass after? What would we have missed without it? » A red test left for later blocks the delivery: fix it now.
@@ -72,13 +72,13 @@ Yesterday's cycle (hd05): verification and validation, test levels, test cases f
 
 **If stuck:** Your tutor window → restart from the tag `p6-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
-**Going further:** During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.
+**Going further:** Before `/gse-tests --strategy`, sketch your own strategy in 5 lines, then compare. During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.
 
 **Debrief:** What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?
 
 **What to remember:**
 
-- Your strategy first, then compare with the agent's: you see what each of you misses.
+- GSE-One proposes the strategy; you question it (why? which edge cases?) and decide.
 - Three levels: unit (one function), integration (parts together), acceptance (what the user checks).
 - Edge cases (0, -5, empty, 1,000 items) are where bugs live.
 - The acceptance test is written and seen red before any code.
