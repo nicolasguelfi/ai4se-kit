@@ -200,13 +200,13 @@ Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, wh
 
 1. Before your wave, in `~/ai4se/calcapp` on `main`: make your own repository the one that gets deployed (`git remote rename origin starter`, then `git remote rename mine origin`), then `git push origin main`. The server builds what is on GitHub, not what is on your laptop.
 2. Your `.env` is ready since this morning (slide « Receive the Course File Now »). Check it: `git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.
-3. In opencode: `/gse-deploy`, choose Learner. It checks `.env` and your remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.
+3. In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.
 4. Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.
 5. `/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?
 6. Write your address in the tracking sheet.
 7. Your own project, on your own, when it builds on your laptop: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in `docs/deploy-target.md`: one container, ARM64, 512 MB.
 8. Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.
-9. In opencode: `/gse-deploy`, role Learner. No Dockerfile? GSE-One proposes one and shows it: read it before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first successful deployment.
+9. In opencode: `/gse-deploy` (« Training mode detected », no role question). No Dockerfile? GSE-One proposes one and shows it: read it before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first successful deployment.
 10. It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. It works? Write its address as « Live » in the tracking sheet and in your README.
 
 **The trainer:**
