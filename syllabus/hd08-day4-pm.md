@@ -64,7 +64,7 @@ At the end of this half-day you can:
 
 **If stuck:** Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.
 
-**Going further:** Run `/gse-compound --axis methodology` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.
+**Going further:** Finished early? Open a second sprint on CalcApp with one task only: `/gse-plan --strategic` (take one task from your backlog), then `/gse-reqs`, `/gse-tests --strategy`, `/gse-produce`, `/gse-review`. About 30 minutes; do not start a second task. When the trainer closes the practice: task finished → `/gse-deliver`; not finished → `/gse-pause`. Then `git push mine --all && git push mine --tags`.
 
 **Debrief:** What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?
 
