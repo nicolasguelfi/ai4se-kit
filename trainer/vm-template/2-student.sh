@@ -15,7 +15,7 @@
 set -euo pipefail
 
 KIT_URL="https://github.com/nicolasguelfi/ai4se-kit"
-GSE_TAG="v0.93.5"
+GSE_TAG="v0.93.6"
 
 say()  { printf '\n== %s\n' "$*"; }
 step() { printf '  - %s\n' "$*"; }

@@ -173,7 +173,7 @@ that turns the coding agent into an orchestrator of a structured lifecycle
 with 24 commands. *HD04 (bridge), HD05.*
 
 **Guardrail** — A protection against risky actions, at three levels: Soft (warns), Hard
-(blocks until you justify), Emergency (halts until you acknowledge the risk). Example:
+(blocks until you choose « Override — proceed anyway » and give a reason), Emergency (refuses, no override). Example:
 commit on `main` is blocked. *HD06.*
 
 **Hallucination** — A confident but false output: an invented function, library, API or

@@ -1,7 +1,7 @@
-# Where to find what in GSE-One (v0.93.5)
+# Where to find what in GSE-One (v0.93.6)
 
 GSE-One is the methodology plugin used from day 3. Its full source is cloned on your
-machine at tag **v0.93.5** in **`~/ai4se/gensem`** (done by `setup-learner.sh`). It is a
+machine at tag **v0.93.6** in **`~/ai4se/gensem`** (done by `setup-learner.sh`). It is a
 reference: read it, never edit it — your projects use the installed copy, not this clone.
 
 > **Command spelling.** Type the dash form: `/gse-go`, `/gse-status`, `/gse-reqs`, … —
@@ -103,7 +103,7 @@ In opencode each activity is the command `/gse-<name>`.
 | `/gse-assess` | `assess.md` | Gap analysis: what is covered, partial, missing with respect to the goals. |
 | `/gse-plan` | `plan.md` | Builds or adjusts the sprint plan (`.gse/plan.yaml`): tasks, budget, sprint branch. When a sprint opens, first shows your advisor's tickets (GitHub issues labelled `gse-advisor`): you accept, keep or decline each one. |
 | `/gse-reqs` | `reqs.md` | Elicits and writes functional and non-functional requirements with acceptance criteria. |
-| `/gse-design` | `design.md` | Architecture, components, interfaces, shared state; decisions logged. |
+| `/gse-design` | `design.md` | The decisions that structure the sprint (architecture, data, technologies and infrastructure, cross-cutting concerns), components, interfaces, shared state; decisions logged. `--decision` records one at any time. |
 | `/gse-preview` | `preview.md` | Shows what will be built before building it (description or scaffold). |
 | `/gse-tests` | `tests.md` | Test strategy, test environment, tests, test campaigns and evidence. |
 | `/gse-produce` | `produce.md` | Implements a task on its own branch (in its own worktree in Full mode); for a code task with Given / When / Then criteria, the acceptance test comes first (run red, committed), then the code; then it runs the tests. |
@@ -184,7 +184,7 @@ The rules GSE-One follows, grouped by what they change for you. Each file is sho
 |---|---|---|---|
 | P15 | Agent Fallibility | `agent-fallibility.md` | The agent says how sure it is (Verified / High / Moderate / Low) and never states a guess as a fact. |
 | P16 | Adversarial Review | `adversarial-review.md` | The agent challenges its own work and your choices (devil's advocate); after 3, 5 or 8 proposals you accepted as is in a row (beginner, intermediate, expert), it asks you to challenge one. |
-| P11 | Guardrails | `guardrails.md` | Three levels: Soft advises; Hard blocks until you confirm, with a reason; Emergency stops a dangerous action (force push, a secret in a commit, data loss). |
+| P11 | Guardrails | `guardrails.md` | Three levels: Soft advises; Hard blocks until you choose « Override — proceed anyway » with a one-sentence reason (recorded as a DEC-); Emergency refuses a dangerous action, with no override (force push, a secret in a commit, destroying data or a server). |
 | P13 | Hooks | `hooks.md` | Automatic actions on project events, of two kinds. Built into the coding agent as code, the model cannot skip them (§ 8): a commit on `main` and a force push are blocked, a push with open review findings gets a warning, the dashboard is rebuilt after a state file changes. Applied by the GSE-One agent from its instructions: a commit at `/gse-pause`, a health check before delivery, and the five others listed in `hooks.md`. |
 
 ### Everything is written and linked
@@ -200,7 +200,7 @@ The rules GSE-One follows, grouped by what they change for you. Each file is sho
 
 | # | Principle | File | What you see |
 |---|---|---|---|
-| P5 | Planning at Every Level | `planning-at-every-level.md` | The agent plans before it acts, at every level: project, sprint, task. |
+| P5 | Planning at Every Level | `planning-at-every-level.md` | The agent plans before it acts: the project as an ordered backlog (goals in `docs/intent.md`), then one sprint at a time, then each task. It does not plan a sequence of sprints. |
 | P10 | Complexity Budget | `complexity-budget.md` | Each sprint has a budget of complexity points (1 point ≈ one hour of work with the agent); what does not fit goes to the backlog. |
 
 ### It adapts to you
@@ -260,7 +260,7 @@ tool with that line as offset; in your terminal, open the file at that line).
 
 **Rules for the tutor.** Search with a precise pattern, read at most the one or two
 sections found, cite them ("spec § 9.2 — Levels"), and say when the course or the spec
-does not cover the question. The clone is pinned to v0.93.5, the version the course was built on; a project may run
+does not cover the question. The clone is pinned to v0.93.6, the version the course uses; a project may run
 a newer patch (`cat .opencode/VERSION`).
 
 ---

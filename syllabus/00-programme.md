@@ -79,7 +79,7 @@ sibling repositories, none nested in another:
 | Folder | What it is |
 |---|---|
 | `~/ai4se/ai4se-kit` | this kit: tutor, syllabus (CC BY 4.0), scripts (MIT) |
-| `~/ai4se/gensem` | GSE-One source at tag v0.93.5: spec, design, activities (read-only reference) |
+| `~/ai4se/gensem` | GSE-One source at tag v0.93.6: spec, design, activities (read-only reference) |
 | `~/ai4se/freeselfapp` | your day-1 vibe-coded prototype |
 | `~/ai4se/calcapp` | CalcApp, from the starter to the GSE-One sprints, with its tags (`v0.1`, …) |
 | your mini-project | your own project (may live elsewhere: in that folder, add it with `~/ai4se/ai4se-kit/tutor add "$PWD"`) |
@@ -157,7 +157,7 @@ day 2 can show what discipline changes.
   iterations: v1, one more feature the client asks for, a 6-minute presentation made by opencode.
   *Done when:* v1 and the client's feature both run, `git log` shows 2+ commits, and your presentation opens in the browser.
 
-**Artefacts produced.** `~/ai4se/ai4se-kit`, `~/ai4se/gensem` (v0.93.5),
+**Artefacts produced.** `~/ai4se/ai4se-kit`, `~/ai4se/gensem` (v0.93.6),
 `~/.config/ai4se/tutor-paths`, `~/ai4se/gse-check` (test install of GSE-One),
 `~/ai4se/freeselfapp` with 2+ commits and your presentation, your notes.
 
