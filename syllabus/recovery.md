@@ -107,7 +107,7 @@ gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
 # in a new terminal, every old one closed
 cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p7      # your stuck CalcApp, kept aside
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
-cd calcapp && git switch -C main p7-start && npm ci && npm run test:run
+cd calcapp && git switch -C main p7-start && git tag v0.1 && npm ci && npm run test:run   # v0.1: so delivery makes v0.2
 cp ../calcapp-before-p7/.gse/profile.yaml .gse/                     # your GSE-One profile
 for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p7 -R "$r" --yes
@@ -121,6 +121,7 @@ Then `cd ~/ai4se/calcapp && opencode`, and `/gse-go` (not `/gse-resume`, see bel
 - `calcapp-before-pN` already exists on GitHub (a second restart from the same tag): the rename and the creation fail with a visible message: raise your hand.
 - The trainer's invitation does not follow a renamed repository: the block invites the trainer again on the new `calcapp`.
 - `calcapp-before-pN` already exists as a folder: `mv` puts `calcapp` inside it; nothing is lost.
+- After a `p7-start` restart, `/gse-deliver` may find task folders missing at cleanup (they were not recreated): expected; `git worktree prune` clears them.
 
 From `p3-start` on (day 3), GSE-One takes `main` as the reference: restart on `main`, not
 on `mywork` — `git switch -C main p3-start` instead of `git checkout -b mywork j2-start`.

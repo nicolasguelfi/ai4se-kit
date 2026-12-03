@@ -19,7 +19,7 @@ server. Check my technology against it and tell me what to change. »
 3. **Copy the course file** (the same one as for CalcApp) and keep your identifier:
    `cp ~/ai4se/calcapp/.env .env`. `git status` must not list `.env`.
 4. **Push `main`:** `git push origin main`. The server builds what is on GitHub, not what is on your laptop.
-5. **Deploy:** in opencode, `/gse-deploy`, role Learner. If your project has no Dockerfile, GSE-One
+5. **Deploy:** in opencode, `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set). If your project has no Dockerfile, GSE-One
    proposes one (Node, Python, Streamlit or a static site) and shows it before writing it; for another
    technology, ask opencode to write one that respects the limits below.
 6. **Open the address** it gives: your project's name, a dash, your identifier (e.g. `myapp-v07.`…).
