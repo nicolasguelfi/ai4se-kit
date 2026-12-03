@@ -10,7 +10,7 @@ published in phases: HD01-HD04 now, HD05-HD08 before day 3, HD09-HD12 before day
 Times are indicative: practice may run longer, and each day ends with a buffer.
 
 Related pages: [glossary](glossary.md) · [FAQ](faq.md) · [recovery](recovery.md) ·
-[where to find what in GSE-One](gse-guide.md).
+[where to find what in GSE-One](gse-guide.md) · [deploying your mini-project](deploy-target.md).
 
 ---
 
@@ -433,8 +433,8 @@ run short sprints on your own project in Full mode, with your trainer's advice; 
 - Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
 **Activities.** Short sprints on your mini-project (your trainer's advice, plan and requirements first, from 09:45); Compare two models (the same `/gse-reqs` on
-two models, 60 min with the plan); Deploy CalcApp when your wave is called (steps given with the
-sheet once the deployment server is chosen).
+two models, 60 min with the plan); Deploy CalcApp when your wave is called; then deploy your own project the same way, on your own
+([deploying your mini-project](deploy-target.md): public repository, one container, data under `/data` with `tutor data`).
 
 **Artefacts produced.** Mini-project `.gse/plan.yaml` and `docs/sprints/sprint-01/reqs.md`;
 your comparison grid; CalcApp online (wave of the morning or of the afternoon).
