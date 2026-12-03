@@ -141,7 +141,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 6.1 — Test Strategy Framework`; `�
 
 **Going further:** In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog add "test for REQ-00x"`.
 
-**Debrief:** What does coverage not tell you? Hint: a file no test loads is not even listed. And are green tests a green build? (Each check sees a different thing.)
+**Debrief:** What does coverage not tell you? Hint: a file that no test uses is missing from the table. And are green tests a green build? (Each check sees a different thing.)
 
 **What to remember:**
 
