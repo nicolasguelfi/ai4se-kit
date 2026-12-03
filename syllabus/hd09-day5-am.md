@@ -7,7 +7,7 @@
 |---|--:|---|
 | 09:00 | 5 | Agenda |
 | 09:05 | 20 | Deployment (theory) |
-| 09:25 | 10 | Deployment — how GSE-One solves it; how we deploy in this course |
+| 09:25 | 10 | Deployment — how GSE-One solves it; how we deploy in this course; receive the course file |
 | 09:35 | 10 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
 | 09:45 | 60 | PRACTICE-23 Short sprints: your trainer's advice, the plan, then the requirements on two models (PRACTICE-24) |
 | 10:45 | 15 | Break |
@@ -86,11 +86,24 @@ HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/
 
 - **Your repository.** Your own CalcApp repository becomes `origin` (`mine` until now; the starter becomes `starter`). Push `main`: the server builds what is on GitHub, not what is on your laptop.
 - **Your identifier.** `v` + your number in the tracking sheet, e.g. `v07`. Your app lives at `https://calcapp-v07.<course domain>` — never your name: the address is public.
-- **The course file.** The trainer gives you `.env.training` at the deployment table; copy it into CalcApp as `.env`. Git ignores it: never commit it.
+- **The course file.** The trainer sends it to you at 09:35, before your wave, as a private Teams message (`env-training.txt`); you paste it into CalcApp's `.env` right away (next section). Git ignores it: never commit it.
 - **The command.** `/gse-deploy`, role Learner: it checks the file and your remote, builds the image, starts the container, gets the HTTPS certificate and calls the app until it answers (1-3 min). Run it again after a fix: it reuses your app.
 - **Your logs.** `/gse-deploy --logs` shows the last 100 lines of your running app (`--lines 300` for more). A build that fails leaves no running app: run `npm run test:run && npm run build` on your laptop, the server runs the same steps.
 - **The waves.** 5 learners at the deployment table: 11:00, 11:40, 13:15, 14:00; the others go on with their sprint.
-- **The token.** The course file holds a token that reaches every app on the server: deploy only your own. After the course the token is revoked and every app removed.
+- **The token.** The course file holds a token that gives power over the whole server: deploy only your own app. After the course the token is revoked and every app removed.
+
+### Receive the course file now (09:35)
+
+**The trainer:** sends `env-training.txt` (a copy of `.env.training`: some mail and chat apps hide files whose name starts with a dot) as a private Teams message to each learner, all at the same time, then walks around to check each `.env`.
+
+**You, one command at a time:**
+
+1. In Teams, open the trainer's private message and the file `env-training.txt`; select all its text and copy it.
+2. In your terminal (never in opencode): `nano ~/ai4se/calcapp/.env`
+3. Paste. On the line `DEPLOY_USER=`, write `v` + your number in the tracking sheet (e.g. `DEPLOY_USER=v07`). Save: Ctrl+O, Enter, then Ctrl+X.
+4. Check: `cd ~/ai4se/calcapp && git status` does not list `.env`; `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`.
+
+Never paste this file into opencode or any chat, never commit it: it can change every app on the server. It is revoked after the course.
 
 ### Links
 
@@ -186,11 +199,24 @@ Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, wh
 **Steps:**
 
 1. Before your wave, in `~/ai4se/calcapp` on `main`: make your own repository the one that gets deployed (`git remote rename origin starter`, then `git remote rename mine origin`), then `git push origin main`. The server builds what is on GitHub, not what is on your laptop.
-2. At the deployment table, the trainer gives you the course file `.env.training`. Copy it into CalcApp as `.env`, open it and set `DEPLOY_USER=` to your learner identifier (`v` + your number in the tracking sheet, e.g. `v07`) — never your name: the address is public. `git status` must not list `.env`.
+2. Your `.env` is ready since this morning (slide « Receive the Course File Now »). Check it: `git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.
 3. In opencode: `/gse-deploy`, choose Learner. It checks `.env` and your remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.
 4. Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.
 5. `/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?
 6. Write your address in the tracking sheet.
+7. Your own project, on your own, when it builds on your laptop: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in `docs/deploy-target.md`: one container, ARM64, 512 MB.
+8. Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.
+9. In opencode: `/gse-deploy`, role Learner. No Dockerfile? GSE-One proposes one and shows it: read it before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first successful deployment.
+10. It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. It works? Write its address as « Live » in the tracking sheet and in your README.
+
+**The trainer:**
+
+- Welcome the wave of 5 at the deployment table.
+- Check each `.env`: `git status` does not list it, and `DEPLOY_USER` is v + two digits.
+- A failed deployment: read `/gse-deploy --logs` with the learner, then fix together.
+- Write each CalcApp address in the tracking sheet.
+- Help only once the learner has read `/gse-deploy --logs`.
+- Write each project address as « Live » in the tracking sheet.
 
 **Done when:** CalcApp answers at its HTTPS address, you found your own visit in its logs, and the address is in the tracking sheet.
 
