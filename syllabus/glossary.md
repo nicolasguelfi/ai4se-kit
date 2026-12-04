@@ -40,6 +40,11 @@ every start, and again when it changes (conventions, commands, rules). `/init` d
 **AI Act** — The EU regulation on artificial intelligence: obligations depend on the risk
 category of the system. Applied to your own project on day 6. *HD01, HD11.*
 
+**Alignment report** — `docs/sprints/sprint-NN/alignment.md`, written at the end of each sprint
+by the sprint consolidation (Full mode): requirements added, changed and retired, tests added,
+and whether every requirement still has its test. The next `/gse-plan` shows it in a few lines;
+`/gse-status` gives its last result. *HD08.*
+
 **Artefact** — Any project deliverable: code, requirements, design, tests, docs, notes.
 In GSE-One, "artefacts are everything" (P3): what is not written down does not exist. *HD05.*
 
@@ -84,7 +89,8 @@ photo notes the one before it, so photos form a series: your history. *HD02, HD0
 work for the AI + you pair). A sprint ends when the budget is used or tasks are delivered. *HD06.*
 
 **Compound** — End-of-sprint capitalization (`/gse-compound`) on three axes: Axe 1 project
-learnings, Axe 2 feedback on the method, Axe 3 your competencies. *HD08.*
+learnings, Axe 2 feedback on the method, Axe 3 your competencies. In Full mode it then
+prepares the next sprint (see *Sprint consolidation*). *HD08.*
 
 **Confidence level** — The tag GSE-One puts on a claim: Verified, High, Moderate or Low.
 A low-confidence claim on a critical point becomes a Gate. *HD07.*
@@ -137,6 +143,11 @@ data). Hunted on day 6 before the demo. *HD11.*
 **Environment variable** — A named value a program reads from its environment when it
 starts (`PORT`, an API key): how the same image gets a different configuration on each
 machine. *HD09.*
+
+**Feature (of a requirement)** — A short name shared by the requirements of one feature
+(e.g. `reading-filter`), written in each requirement. Before writing a requirement, `/gse-reqs`
+looks for an active one with the same feature and proposes to add a new one, modify it, or
+replace it. *HD06.*
 
 **FR / NFR** — Functional requirement (what the system does) / non-functional requirement
 (a quality: performance, accessibility, security…). *HD06.*
@@ -293,8 +304,15 @@ extract a function, rename. Fowler: "a change made to the internal structure of 
 it easier to understand and cheaper to modify without changing its observable behavior". Commit
 prefix `refactor:`. *HD03.*
 
-**REQ-NNN (requirement)** — A requirement with testable acceptance criteria, in
-`docs/sprints/sprint-NN/reqs.md`. No production without one (Full and Lightweight). *HD06.*
+**REQ-NNN (requirement)** — A requirement with testable acceptance criteria. Its number is
+unique in the whole project and never reused. The requirements are carried over from sprint to
+sprint: the latest `docs/sprints/sprint-NN/reqs.md` holds all of them, each with its Feature,
+Status (draft, reviewed, approved, retired), Since (the sprint that created it) and Changed (the
+last sprint that modified it). No production without one (Full and Lightweight). *HD06.*
+
+**Retired (requirement)** — The status of a requirement replaced by a newer one. It is kept,
+never deleted, in the Retired Requirements section of `reqs.md`, with links both ways: the new
+one *supersedes* it, it is *superseded by* the new one. No new test is written for it. *HD06.*
 
 **Review** — Critical reading of a change. Day 2: AI review of your diff, triaged by hand.
 GSE-One: `/gse-review`, several perspectives, findings in `review.md`. *HD04, HD07.*
@@ -309,14 +327,25 @@ severity. *HD07.*
 `.env.example` committed); a leaked secret is revoked, not just deleted. *HD02, HD09,
 HD11.*
 
+**Seeded (sprint files)** — The starting files of the next sprint, written in advance by the
+sprint consolidation and marked `status: seeded`: in `docs/sprints/sprint-NN/`, the complete
+`reqs.md`, the design overview (`design.md`) and the test strategy (`test-strategy.md`). The
+sprint's activities then complete them. *HD08.*
+
 **Spike** — A short throw-away experiment to answer a technical question
 (`/gse-task --spike`, max 3 points); produces a DEC, the code is not kept. *HD08.*
 
 **Sprint** — A GSE-One work cycle bounded by a complexity budget, not by the calendar.
 *HD05, HD06.*
 
-**Sprint freeze** — Once a sprint is delivered it is closed: new work opens the next
-sprint (GSE-One proposes "Start next sprint now"). *HD08.*
+**Sprint consolidation** — The last step of `/gse-compound` in Full mode: it prepares the
+next sprint's folder (seeded files), checks requirements against tests across all sprints, and
+writes the alignment report. It asks nothing, except if a requirement number has disappeared. *HD08.*
+
+**Sprint freeze** — Once a sprint is delivered it is closed: no new task, and no change to its
+requirements, design, preview or tests. New work — a task, a new requirement — first offers
+"Start next sprint now". Only the sprint consolidation still writes, to prepare the next
+sprint. *HD08.*
 
 **Starter** — The public repository `nicolasguelfi/calcapp-starter`: the CalcApp code base
 with its recovery tags. *HD03.*
@@ -332,9 +361,12 @@ GSE-One applies the same idea at the level of acceptance tests: see ATDD. *HD03.
 **Token** — The unit of text a model reads and writes; every token sent and received
 costs money. *HD01.*
 
-**Traceability** — Links between artefacts: requirement → design → test → code (P6). *HD06.*
+**Traceability** — Links between artefacts: requirement → design → test → code (P6). In Full
+mode, the requirement ↔ test links are checked across all sprints at each sprint end (see
+*Alignment report*). *HD06.*
 
-**TST-NNN (test)** — A test definition traced to a requirement or a design element. *HD07.*
+**TST-NNN (test)** — A test definition traced to a requirement (*Validates*) or a design
+element. Its number is unique in the whole project. *HD07.*
 
 **Tutor window** — A second terminal running the course tutor (`~/ai4se/ai4se-kit/tutor`):
 an AI prepared by the trainer, read-only, which answers from the syllabus and GSE-One and
@@ -344,6 +376,9 @@ tells you when to call the trainer. Stuck? → tutor window → recovery tag →
 sentence of a functional requirement. In GSE-One the requirement keeps it in three fields, Actor, the
 function and Rationale. A user story is not a separate artefact; a non-functional requirement is not
 written as a story. Day 2 uses it lightly (no backlog, no estimates); day 3 adds INVEST. *HD03, HD05.*
+
+**Validates (test link)** — The line `Validates: REQ-NNN` in a test definition: the
+requirement this test checks. It is how GSE-One knows that every requirement has its test. *HD07.*
 
 **Verification / Validation** — Verification: "did we build it right?" (traced to design).
 Validation: "did we build the right thing?" (traced to requirements). *HD07.*

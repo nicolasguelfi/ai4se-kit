@@ -72,7 +72,7 @@ Write the sentence to the agent: the orchestrator picks the command and its opti
 | `/gse-pause --no-commit` | "Save where we are, but don't commit anything." |
 | `/gse-pause --note "…"` | "Save where we are, with this note for next time: …" |
 | `/gse-plan` | "Let's plan the work." |
-| `/gse-plan --strategic` | "Open the next sprint: choose its tasks from the backlog." |
+| `/gse-plan --strategic` | "Open the next sprint: choose its tasks from the backlog." / "The sprint is delivered: start the next sprint now." (after a delivery, a new requirement or task first offers this) |
 | `/gse-plan --tactical` | "This task is taking longer than planned / priorities changed: adjust the sprint." |
 | `/gse-preview` | "Show me what we are going to build before building it." |
 | `/gse-preview --compare` | "Compare the imported element with what we have." |
@@ -83,7 +83,7 @@ Write the sentence to the agent: the orchestrator picks the command and its opti
 | `/gse-produce --dry-run` | "Show me what you would build, without building it." |
 | `/gse-produce --skip-tests` | "Build it without running the tests afterwards." (asks for confirmation, recorded as a decision) |
 | `/gse-produce --task TASK-…` | "Build this task: TASK-…" |
-| `/gse-reqs` | "Let's define what the next version should do." |
+| `/gse-reqs` | "Let's define what the next version should do." / "Requirement REQ-… must change: …" (it proposes to modify or replace it; a replaced requirement is retired, never deleted) |
 | `/gse-reqs --elicit` | "I'm not sure yet what I want: let's just talk about my needs first." |
 | `/gse-reqs --fr` | "Let's focus on what the app must do (the features)." |
 | `/gse-reqs --nfr` | "Let's focus on qualities: speed, security, accessibility…" |
@@ -97,7 +97,7 @@ Write the sentence to the agent: the orchestrator picks the command and its opti
 | `/gse-review --severity HIGH` | "Show me only the serious review findings." |
 | `/gse-review --standard-only` | "Do the standard review, without the devil's advocate." |
 | `/gse-review --task TASK-…` | "Review this task only: TASK-…" |
-| `/gse-status` | "Where is the project?" |
+| `/gse-status` | "Where is the project?" / "Does every requirement still have its test?" (the last alignment report) |
 | `/gse-status --branches` | "Show me the branches." |
 | `/gse-status --compact` | "Where are we, in one line?" |
 | `/gse-status --decisions` | "Which decisions did you take, and why?" |
@@ -126,7 +126,7 @@ Write the sentence to the agent: the orchestrator picks the command and its opti
 | Command | Why |
 |---|---|
 | `--help` | Works with every command. You can also ask: "How do I use …?" |
-| `/gse-audit --auto` | Called by the orchestrator itself (process drift, or every 3 sprints). |
+| `/gse-audit --auto` | Called by the orchestrator itself (process drift, or every 3 sprints). The requirements ↔ tests check does not wait: in Full mode it runs at each sprint end, in `/gse-compound`. |
 | `/gse-deploy --silent` | Scripts and CI: skips the first-time orientation. |
 | `/gse-deploy --training-init` | Trainer: generates the course file `.env.training`. |
 | `/gse-deploy --training-reap` | Trainer: deletes the learners' apps after the course. |

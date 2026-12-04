@@ -115,6 +115,8 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 **Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint about 3 complexity points (one to two hours), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push, then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. Milestones: day 5, 15:15-16:15 plan and requirements validated, your current sprint delivered at 16:15 · day 6 11:30 your last sprint delivered · 12:00 freeze.
 
+**From one sprint to the next: one list of requirements.** Your requirements are carried over from sprint to sprint: the latest `docs/sprints/sprint-NN/reqs.md` always holds all of them, so you never rewrite the earlier ones. At the end of a sprint, the capitalisation prepares the next sprint's folder (requirements, design overview, test strategy) and writes an alignment report, `alignment.md`: does every requirement still have its test? When you open the next sprint, the plan shows that report in a few lines and proposes again every task the last sprint did not deliver. In a later sprint, say what you need, e.g. "Users must also be able to sort the list by date." (You can also type /gse-reqs directly.) Before writing a requirement, the agent looks for one of the same feature and proposes, in the approval Gate, to add a new one, modify the existing one, or replace it — a replaced requirement is retired, kept but no longer active. Asking for a new requirement right after a delivery first offers « Start next sprint now »: the delivered sprint is closed.
+
 **Your trainer as advisor, at every sprint.** The trainer reads what you pushed, during the sprints and in the evening, and may leave advice (GitHub issues labelled `gse-advisor`). `/gse-plan` shows it when the next sprint opens: decide each one with the 3-question grid — accept, keep for later, or decline with a reason.
 
 **Two models, one grid.** The same `/gse-reqs` on the course model (A: `openrouter/deepseek/deepseek-v4.1-flash`) and on the backup model (B: `openrouter/minimax/minimax-m3.1-flash`, chosen in opencode with `/models`), with the same answers, then:
@@ -178,11 +180,12 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 - A plan over 10 points "because each task is small" → move tasks to the backlog now, not tomorrow at 11:00.
 - Running model B in your own project instead of the copy → it overwrites model A's requirements; keep the copy for B.
 - Judging the models on style or length → count testable requirements and forgotten qualities instead.
+- A new requirement that repeats an existing one → when the agent proposes « modify » or « replace », check the existing requirement before choosing « add ».
 - Waiting for the trainer's validation without working → keep producing; the validation comes to you between 15:15 and 16:30.
 
 ### Links
 
-GSE-One: `§ 14 — Standard Activity Groups (Lifecycle Phases)`; `§ 8 — Complexity Budget`; `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-produce`); `§ 3.7 — Quality` (`/gse-review`); `§ 3.4 — Backlog`. Glossary: modes, complexity budget, backlog, requirement, acceptance criteria, finding.
+GSE-One: `§ 14 — Standard Activity Groups (Lifecycle Phases)`; `§ 8 — Complexity Budget`; `§ 3.6 — Engineering` (`/gse-reqs`, `/gse-produce`); `§ 3.7 — Quality` (`/gse-review`); `§ 3.4 — Backlog`. Glossary: modes, complexity budget, backlog, requirement, acceptance criteria, finding, sprint consolidation, alignment report, retired, sprint freeze.
 
 ## Deployment waves
 

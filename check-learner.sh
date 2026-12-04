@@ -7,8 +7,8 @@
 # Run it from your project folder: GSE-One is usually installed per project.
 # Writes nothing, prints no secret (the model-key store is only tested for existence).
 
-GSE_MIN="0.93.6"        # GSE-One installed in the project: this version or newer
-GSE_DOC_TAG="v0.93.6"   # documentation clone read by the tutor: exactly this tag
+GSE_MIN="0.93.7"        # GSE-One installed in the project: this version or newer
+GSE_DOC_TAG="v0.93.7"   # documentation clone read by the tutor: exactly this tag
 OPENCODE_MIN="2.0.0"
 NODE_MIN="20.19.0"   # Vite 7 needs Node 20.19+ (or 22.12+)
 

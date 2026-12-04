@@ -1,7 +1,7 @@
-# Where to find what in GSE-One (v0.93.6)
+# Where to find what in GSE-One (v0.93.7)
 
 GSE-One is the methodology plugin used from day 3. Its full source is cloned on your
-machine at tag **v0.93.6** in **`~/ai4se/gensem`** (done by `setup-learner.sh`). It is a
+machine at tag **v0.93.7** in **`~/ai4se/gensem`** (done by `setup-learner.sh`). It is a
 reference: read it, never edit it — your projects use the installed copy, not this clone.
 
 > **Command spelling.** Type the dash form: `/gse-go`, `/gse-status`, `/gse-reqs`, … —
@@ -34,6 +34,9 @@ Course-level material (programme, half-day sheets, glossary, FAQ, recovery) is i
 | "What does this term mean?" | spec § 16 — Glossary (start with "Essential Concepts") | also `syllabus/glossary.md` |
 | "Which command when?" | spec § 3.10 — Commands by Lifecycle Phase; Appendix A — Activity Summary | |
 | "What are the files in `.gse/` and `docs/sprints/`?" | spec § 12.1 — Project Layout | |
+| "Which requirements does my project have now?" | your project: the **latest** `docs/sprints/sprint-NN/reqs.md` — it holds all of them, carried over from sprint to sprint (the retired ones in its Retired Requirements section) | spec § 2 P1 — Iterative & Incremental Lifecycle ("Carried-over requirements") |
+| "Does every requirement still have its test?" | your project: `docs/sprints/sprint-NN/alignment.md`, the alignment report written at the end of each sprint (Full mode) | `compound.md` Step 4.5 — Sprint Consolidation |
+| "Why does the next sprint's folder already exist?" | your project: `docs/sprints/sprint-NN/` of the next sprint, prepared at the end of the previous one (`reqs.md`, `design.md`, `test-strategy.md` marked `status: seeded`) | `compound.md` Step 4.5.1 — Write the seeded next-sprint folder |
 
 ---
 
@@ -102,8 +105,8 @@ You rarely need to type it: write your intention to the agent and it calls the r
 | `/gse-hug` | `hug.md` | Builds or updates your user profile (expertise, language, involvement…); initialises git and `.gse/`. |
 | `/gse-collect` | `collect.md` | Inventories existing artefacts (this project, other sources). |
 | `/gse-assess` | `assess.md` | Gap analysis: what is covered, partial, missing with respect to the goals. |
-| `/gse-plan` | `plan.md` | Builds or adjusts the sprint plan (`.gse/plan.yaml`): tasks, budget, sprint branch. When a sprint opens, first shows your advisor's tickets (GitHub issues labelled `gse-advisor`): you accept, keep or decline each one. |
-| `/gse-reqs` | `reqs.md` | Elicits and writes functional and non-functional requirements with acceptance criteria. |
+| `/gse-plan` | `plan.md` | Builds or adjusts the sprint plan (`.gse/plan.yaml`): tasks, budget, sprint branch. When a sprint opens, first shows your advisor's tickets (GitHub issues labelled `gse-advisor`): you accept, keep or decline each one; it also shows the last alignment report and proposes again every task the previous sprint did not deliver. |
+| `/gse-reqs` | `reqs.md` | Elicits and writes functional and non-functional requirements with acceptance criteria. Before writing one, looks for an active requirement of the same feature and proposes to add, modify or replace it (Step 1.5 — Search Existing Requirements); a replaced requirement is retired, never deleted. |
 | `/gse-design` | `design.md` | The decisions that structure the sprint (architecture, data, technologies and infrastructure, cross-cutting concerns), components, interfaces, shared state; decisions logged. `--decision` records one at any time. |
 | `/gse-preview` | `preview.md` | Shows what will be built before building it (description or scaffold). |
 | `/gse-tests` | `tests.md` | Test strategy, test environment, tests, test campaigns and evidence. |
@@ -111,7 +114,7 @@ You rarely need to type it: write your intention to the agent and it calls the r
 | `/gse-review` | `review.md` | Multi-perspective review of the sprint's branch diff, incl. devil's advocate; findings RVW-NNN. |
 | `/gse-fix` | `fix.md` | Fixes review findings on a fix branch, traced to the findings; a code defect starts with a failing regression test. |
 | `/gse-deliver` | `deliver.md` | Merges, tags, writes release notes, cleans branches; closes (freezes) the sprint. |
-| `/gse-compound` | `compound.md` | End-of-sprint capitalization on 3 axes: project, methodology, competencies. |
+| `/gse-compound` | `compound.md` | End-of-sprint capitalization on 3 axes: project, methodology, competencies. In Full mode, then prepares the next sprint's folder and writes the alignment report (Step 4.5 — Sprint Consolidation). |
 | `/gse-integrate` | `integrate.md` | Routes what compound captured (project rules, upstream issues, learning notes). |
 
 `/gse-produce` in detail, as set in `.gse/config.yaml`: `git.strategy` is `worktree` in Full (a feature branch in its own worktree, see [git-worktree-guide](git-worktree-guide.md)), `branch-only` in Lightweight (a feature branch, no worktree), `none` in Micro (no branch). The acceptance test comes first when `testing.strategy` resolves to ATDD: with the default `auto`, a code task that traces a REQ with Given / When / Then criteria, never in Micro (`produce.md` Step 3.1 — Acceptance Test First).
@@ -120,7 +123,7 @@ You rarely need to type it: write your intention to the agent and it calls the r
 
 | Command | File | What it does |
 |---|---|---|
-| `/gse-status` | `status.md` | Where am I: sprint, current activity, artefacts, health, branches and worktrees. |
+| `/gse-status` | `status.md` | Where am I: sprint, current activity, artefacts (requirements active and retired), the last requirements ↔ tests check, health, branches and worktrees. |
 | `/gse-health` | `health.md` | Health dashboard (8 dimensions in Full, 3 in Lightweight). |
 | `/gse-pause` | `pause.md` | Commits pending work and saves a checkpoint to resume later. |
 | `/gse-resume` | `resume.md` | Reloads the last checkpoint, checks worktrees, tells you where you stopped. |
@@ -194,7 +197,7 @@ The rules GSE-One follows, grouped by what they change for you. Each file is sho
 |---|---|---|---|
 | P3 | Artefacts Are Everything | `artefacts-are-everything.md` | Everything that matters is a file: code, requirements, design, tests, plans, decisions, lessons. |
 | P6 | Traceability | `traceability.md` | Each artefact has an ID (REQ-, DES-, TST-, TASK-, RVW-, DEC-…) and links to where it comes from: you can follow a requirement to its tests and its code. |
-| P1 | Iterative & Incremental | `iterative-incremental.md` | Work goes in sprints; each sprint adds its files to the project (`docs/sprints/sprint-NN/`). |
+| P1 | Iterative & Incremental | `iterative-incremental.md` | Work goes in sprints; each sprint has its folder (`docs/sprints/sprint-NN/`). Requirements, design overview and test strategy are carried over to the next sprint, so the latest folder holds the complete current state. |
 | P12 | Version Control | `version-control.md` | `main` is protected; one branch per task (in its own worktree in Full mode); merging is a Gate. |
 
 ### Plan within a budget
@@ -233,7 +236,7 @@ tool with that line as offset; in your terminal, open the file at that line).
 | Gates, Auto / Inform / Gate | `git -C ~/ai4se/gensem grep -n -e "^### P7" -e "Gate decision" -- gse-one-spec.md` | spec § 2 P7 — Risk-Based Decision Classification; P8 — Consequence Visibility |
 | Modes Full / Lightweight / Micro | `git -C ~/ai4se/gensem grep -n -e "^### 13.2" -e "Micro mode" -- gse-one-spec.md` | spec § 13.2 — Lightweight Mode (the comparison matrix) |
 | How the mode is chosen | `git -C ~/ai4se/gensem grep -n -e "Complexity assessment" -e "Step 6" -- gse-one-spec.md` | spec § 14.3 — Orchestrator Decision Logic |
-| Sprint freeze ("sprint is frozen") | `git -C ~/ai4se/gensem grep -n "Sprint Freeze" -- gse-one-spec.md gse-one/src/activities/task.md gse-one/src/activities/deliver.md` | spec § 14.3, guardrail list "Sprint Freeze (Hard…)" |
+| Sprint freeze ("sprint is frozen") | `git -C ~/ai4se/gensem grep -n "Sprint Freeze" -- gse-one-spec.md gse-one/src/activities/task.md gse-one/src/activities/reqs.md gse-one/src/activities/deliver.md` | spec § 14.3, guardrail list "Sprint Freeze (Hard…)" |
 | Backup tags, restore after a bad merge | `git -C ~/ai4se/gensem grep -n "gse-backup" -- gse-one-spec.md` | spec § 10.6 — Safety and Recovery |
 | Pause / resume, checkpoints | `git -C ~/ai4se/gensem grep -n -e "^### 12.5" -e "checkpoint" -- gse-one-spec.md`; read `gse-one/src/activities/pause.md`, `gse-one/src/activities/resume.md` | spec § 12.5 — Checkpoint Format |
 | Deploy | `git -C ~/ai4se/gensem grep -n "^### 3.8" -- gse-one-spec.md`; `git -C ~/ai4se/gensem grep -n -e "^### " -e "Learner" -- gse-one/src/activities/deploy.md` | spec § 3.8 — Deployment; `deploy.md` (Phase/Step structure) |
@@ -250,6 +253,7 @@ tool with that line as offset; in your terminal, open the file at that line).
 | Health score dimensions | `git -C ~/ai4se/gensem grep -n "^### 7.1" -- gse-one-spec.md` | spec § 7.1 — Health Score |
 | HUG profile questions | `git -C ~/ai4se/gensem grep -n "^### 3.2.1" -- gse-one-spec.md` | spec § 3.2.1 — HUG Profile Dimensions |
 | Spikes | `git -C ~/ai4se/gensem grep -n -e "--spike" -- gse-one-spec.md gse-one/src/activities/task.md` | spec § 3.1 — Orchestration & Session (`/gse-task`) |
+| Requirements carried over, retired, sprint consolidation | `git -C ~/ai4se/gensem grep -n -e "Carried-over requirements" -e "^### Step 4.5" -e "^### Step 1.5" -- gse-one-spec.md gse-one/src/activities/compound.md gse-one/src/activities/reqs.md` | spec § 2 P1 — Iterative & Incremental Lifecycle; `compound.md` Step 4.5 — Sprint Consolidation; `reqs.md` Step 1.5 — Search Existing Requirements |
 | Lifecycle LC00-LC03 | `git -C ~/ai4se/gensem grep -n "^## 14\." -- gse-one-spec.md` | spec § 14 — Lifecycle Flow diagram |
 | Compound axes (Axe 1/2/3) | `git -C ~/ai4se/gensem grep -n "^### 3.9" -- gse-one-spec.md` | spec § 3.9 — Capitalization; `gse-one/src/activities/compound.md` |
 | Devil's advocate | `git -C ~/ai4se/gensem grep -n "^### P16" -- gse-one-spec.md` | spec § 2 P16 — Adversarial Self-Review and User Pushback |
@@ -261,7 +265,7 @@ tool with that line as offset; in your terminal, open the file at that line).
 
 **Rules for the tutor.** Search with a precise pattern, read at most the one or two
 sections found, cite them ("spec § 9.2 — Levels"), and say when the course or the spec
-does not cover the question. The clone is pinned to v0.93.6, the version the course uses; a project may run
+does not cover the question. The clone is pinned to v0.93.7, the version the course uses; a project may run
 a newer patch (`cat .opencode/VERSION`).
 
 ---
@@ -277,8 +281,8 @@ Source: `INSTALL-OPENCODE.md` § 3 — Files written (Mode A, the course install
 | `.opencode/skills/` + `.opencode/commands/` | The 24 activities | When you type `/gse-<name>` | You: the skill's instructions are loaded into the agent's context |
 | `.opencode/agents/` | The specialised agents (`mode: subagent`) | When an activity needs one (§ 5) | The orchestrator, through opencode's task tool; each runs in its own session |
 | `.opencode/plugins/gse-guardrails.ts` | The hooks: plain code, it does not go through the model | Before each bash command: blocks a direct commit on `main` (exceptions: a record-only commit under `.gse/`, `docs/sprints/`…, the first commit, protection switched off in `.gse/config.yaml`) and a force push (`-f`, `--force`, `--force-with-lease`, `+refspec`). After a `git push`: appends « WARNING: N open review findings » to the result the model reads — the push has already happened, so the real block is `/gse-deliver`'s pre-flight. After an edit of a GSE-One state file: rebuilds `docs/dashboard.html` | opencode, automatically. The rules match the command text: a command run another way (for example from a script) can slip through |
-| `.opencode/templates/` (29 files) | Starting files for `.gse/` (config, profile, status, plan, backlog, decisions, sources, checkpoint), sprint artefacts (`sprint/…`, test-campaign, intent, learning-note), deployment (`Dockerfile.node` / `python` / `static` / `streamlit`, `deploy.json`), plus `MANIFEST.yaml` | When an activity creates a file | The activity copies the template |
-| `.opencode/tools/` (5 Python scripts) | `dashboard.py` regenerates `docs/dashboard.html`; `project-audit.py` runs `/gse-audit` (also headless for CI, exit codes 0-3 by severity); `deploy.py` and `coolify_client.py` serve `/gse-deploy`; `counters.py` allocates IDs | When an activity runs them (the dashboard after edits) | The activity, through a shell command |
+| `.opencode/templates/` (30 files) | Starting files for `.gse/` (config, profile, status, plan, backlog, decisions, sources, checkpoint), sprint artefacts (`sprint/…`, including the alignment report; test-campaign, intent, learning-note), deployment (`Dockerfile.node` / `python` / `static` / `streamlit`, `deploy.json`), plus `MANIFEST.yaml` | When an activity creates a file | The activity copies the template |
+| `.opencode/tools/` (5 Python scripts) | `dashboard.py` regenerates `docs/dashboard.html`; `project-audit.py` runs `/gse-audit` (also headless for CI, exit codes 0-3 by severity) and the requirements ↔ tests check of each sprint end; `deploy.py` and `coolify_client.py` serve `/gse-deploy`; `counters.py` keeps the agent's self-check counters (e.g. fix attempts on the same problem). New REQ and TST numbers are not allocated by a script: the agent takes the highest number in all sprints + 1 | When an activity runs them (the dashboard after edits) | The activity, through a shell command |
 | `.opencode/references/` (3 files) | Operations notes for `/gse-deploy` (Hetzner, SSH, private repository) | During `/gse-deploy` | The activity reads them |
 | `opencode.json` (deep-merged) | Permissions: skills allowed; task tool allowed only for the GSE agents plus « general »; bash denies `git push --force *` | On every tool call | opencode |
 | `~/.gse-one` | A one-line registry giving the install path | When a skill looks for a tool, template or reference | The skill's shell command |
