@@ -84,11 +84,13 @@ An expense counts if its date is **after** the same calendar date one year earli
 > **C4** End-to-end tests never create their data through the user interface: they write it directly into storage before opening the page.
 > **C5** At most 3 end-to-end tests for this feature.
 > **C6** Storage is tested for real at integration level: create, delete, change category, reopen.
+> **C7** You specify one synthetic dataset yourself and the agent generates it: 2,000 expenses over the last 24 months, 30 % fuel, amounts from 0.01 to 500, some dates on 29 February and on the 12-month limits, fixed seed. It is declared in the Test Data table of the strategy.
 
 **Answers:**
 - **C1 and C3 are independent.** C3 says how to make expenses; C1 says where to check the rule. `alertLevel(49)` takes a number: no expense, no generator, a few milliseconds. The same 5 thresholds checked end-to-end, even with a generator, each need: generate, write to storage, open a browser, read a colour. That takes seconds, fails for reasons unrelated to the rule, and when it fails you cannot tell whether the rule, the storage or the display is wrong.
 - **C1 and C4 work together.** C1 reduces the number of end-to-end tests (the thresholds move down to unit tests); C4 makes the remaining ones feasible: the "99 → 100" test writes 99 expenses into storage, opens the page and clicks "add" once. Without C4: 99 clicks before the test even starts.
 - **C3 is how tests reuse data.** Share the generator, with a fixed seed, not the data: a common dataset that each test adds to makes tests depend on their order, and one failure hides others.
+- **C7** changes the integration level (and gives a realistic demo): 2,000 mixed expenses, with dates on the tricky limits, check that counting stays right on a realistic volume with the real storage. The test compares the level shown with the level computed from the generator's own list. It does not replace the small data of unit tests: a threshold test needs a number, not 2,000 expenses. If you do not specify the dataset, the agent invents one that may not look like your domain.
 - **C2** avoids the test that fails once a year. It is also a design decision (an injected clock) imposed by a testing need.
 
 ---
@@ -97,9 +99,9 @@ An expense counts if its date is **after** the same calendar date one year earli
 
 | Level | Tests | Requirements |
 |---|---|---|
-| Unit (about 12, 63 %) | `alertLevel` at 0, 49, 50, 99, 100 (5) · level → colour + word (3) · REQ-013 S1, S2, S3 (3) · fuel-only filter (1) | REQ-012, 013, 014, 018 |
-| Integration (about 4, 21 %) | create, delete, change category, reopen, with the real storage | REQ-015, 016 |
-| End-to-end (3, 16 %) | 99 → 100: red + "High" with a screenshot · delete: red → orange · reopen: red | REQ-012 S4, 015 S1, 016, 018 |
+| Unit (about 12, 60 %) | `alertLevel` at 0, 49, 50, 99, 100 (5) · level → colour + word (3) · REQ-013 S1, S2, S3 (3) · fuel-only filter (1) | REQ-012, 013, 014, 018 |
+| Integration (about 5, 25 %) | create, delete, change category, reopen, with the real storage · the 2,000-expense dataset (C7) | REQ-013, 014, 015, 016 |
+| End-to-end (3, 15 %) | 99 → 100: red + "High" with a screenshot · delete: red → orange · reopen: red | REQ-012 S4, 015 S1, 016, 018 |
 
 Questions for the group:
 1. What if the 5 thresholds were tested only end-to-end?
@@ -127,7 +129,7 @@ Questions for the group:
 
 2. Ask again, with the constraints:
 
-   > Please redo the test strategy for REQ-012 to REQ-018 with these constraints: check every level threshold and every date of REQ-013 with unit tests on pure functions, with "today" passed as a parameter; write one seeded generator makeExpenses(category, count, dates, seed) used by every level; in end-to-end tests, write data directly into storage; at most 3 end-to-end tests; record the generator in the Test Data table.
+   > Please redo the test strategy for REQ-012 to REQ-018 with these constraints: check every level threshold and every date of REQ-013 with unit tests on pure functions, with "today" passed as a parameter; write one seeded generator makeExpenses(category, count, dates, seed) used by every level; in end-to-end tests, write data directly into storage; at most 3 end-to-end tests; record the generator in the Test Data table. Also generate this synthetic dataset I specify, for the integration tests and the demo: 2,000 expenses over the last 24 months, 30 % fuel, amounts from 0.01 to 500, some dates on 29 February and on the 12-month limits, fixed seed; record it in the Test Data table too.
 
    (You can also type `/gse-tests --strategy` directly, then give the constraints.)
 

@@ -155,3 +155,11 @@ Calling an agent directly is fine to ask an expert a question. To apply the meth
 | `/gse-tests --review-strategy` | test-strategist | "Have the test strategy reviewed." |
 
 The coach is called by GSE-One itself at the right moments; the guardrail rules are applied automatically and are never called.
+
+## Your own test data
+
+You can describe the test data you want and let the agent generate it. Say it when you ask for the test strategy: the dataset is recorded in the Test Data table of `docs/sprints/sprint-NN/test-strategy.md`, so every test level can use it. Give the volume, the categories, the period, the tricky cases and a fixed seed (the same data on every run).
+
+| Command | What you say to the agent |
+|---|---|
+| `/gse-tests --strategy` | "Define the test strategy, and generate this test dataset I specify: 2,000 expenses over the last 24 months, 30 % fuel, amounts from 0.01 to 500, some dates on 29 February and on the 12-month limits, fixed seed. Record it in the Test Data table." |
