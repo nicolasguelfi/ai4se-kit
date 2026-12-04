@@ -1,0 +1,132 @@
+# GSE-One — Say It, Don't Type It
+
+Write the sentence to the agent: the orchestrator picks the command and its options for you. You can also type the command directly.
+
+| Command | What you say to the agent |
+|---|---|
+| `/gse-assess` | "What is missing between my project and its goals?" |
+| `/gse-assess --external` | "Does the external source fit my project?" |
+| `/gse-assess --report` | "Write a report of what is missing." |
+| `/gse-assess --sprint` | "What is missing in the current sprint only?" |
+| `/gse-audit` | "Check that the project still follows the method." |
+| `/gse-audit --fix` | "Check the project and fix the small safe problems yourself." |
+| `/gse-audit --no-fix` | "Check the project, just a report, change nothing." |
+| `/gse-audit --quick` | "Do a quick check of the project." |
+| `/gse-backlog` | "Show me the backlog." |
+| `/gse-backlog --type …` | "Show me only the backlog items of type …" |
+| `/gse-backlog add …` | "Add this idea to the backlog for later: …" |
+| `/gse-backlog pool` | "Show me only the ideas not yet planned." |
+| `/gse-backlog sprint` | "Show me only what is in the current sprint." |
+| `/gse-backlog sync` | "Synchronise the backlog with the GitHub issues." |
+| `/gse-collect` | "What does this project already contain?" |
+| `/gse-collect --sources` | "Which external sources have we registered?" |
+| `/gse-collect <path or url>` | "Look at this folder / repository as a source for my project: …" |
+| `/gse-compound` | "What did we learn from this sprint?" |
+| `/gse-compound --axis competencies` | "What did I learn, and what should I learn next?" |
+| `/gse-compound --axis methodology` | "What did we learn about the method itself?" |
+| `/gse-compound --axis project` | "What did we learn about the project only?" |
+| `/gse-compound --learn` | "Propose what I should study, from what you saw in this sprint." |
+| `/gse-deliver` | "Deliver the finished tasks of this sprint." |
+| `/gse-deliver --dry-run` | "Show me how you would deliver, without changing anything." |
+| `/gse-deliver --skip-cleanup` | "Deliver, but keep the task branches and folders." |
+| `/gse-deliver --skip-tag` | "Deliver, but don't create a version tag." |
+| `/gse-deploy` | "Put my app online." |
+| `/gse-deploy --destroy` | "Take my app and its server offline, with all their data." (asks twice) |
+| `/gse-deploy --logs` | "My app does not start: show me its logs." |
+| `/gse-deploy --logs --lines 300` | "Show me more of the logs, the last 300 lines." |
+| `/gse-deploy --redeploy` | "Rebuild and redeploy my app." |
+| `/gse-deploy --registrar …` | "How do I set the DNS with my registrar …?" |
+| `/gse-deploy --status` | "Is my app online? Show me its address and health." |
+| `/gse-design` | "Let's design how to build this sprint." |
+| `/gse-design --decision …` | "I need to decide this now: … What are the options and their consequences?" |
+| `/gse-design --interfaces` | "Define how these components talk to each other." |
+| `/gse-design --show` | "Show me the design, without changing it." |
+| `/gse-design --validate` | "Check the design: anything missing or inconsistent?" |
+| `/gse-fix` | "Fix the problems the review found." |
+| `/gse-fix --dry-run` | "Show me how you would fix them, without changing anything." |
+| `/gse-fix --finding RVW-…` | "Fix this finding only: RVW-…" |
+| `/gse-fix --severity HIGH` | "Fix only the serious findings." |
+| `/gse-fix --task TASK-…` | "Fix the findings of this task: TASK-…" |
+| `/gse-go` | "Let's start working with GSE-One on this project." / "What should we do next?" |
+| `/gse-go --adopt` | "This project was not created with GSE-One: bring it under GSE-One without changing my code." |
+| `/gse-go --status` | "Where is the project now? Don't start anything." |
+| `/gse-health` | "How healthy is the project?" |
+| `/gse-health --alerts-only` | "Show me only the health risks." |
+| `/gse-health --dimension …` | "Explain this health score: …" |
+| `/gse-health --trend` | "How has the project's health changed across sprints?" |
+| `/gse-hug` | "Let's set up my profile: ask me how I like to work." |
+| `/gse-hug --show` | "Show me what GSE-One knows about me." |
+| `/gse-hug --team` | "Several people work on this project: switch to team mode." |
+| `/gse-hug --update` | "My way of working changed: update my profile." |
+| `/gse-integrate` | "Apply the lessons we just captured." |
+| `/gse-integrate --axis project, methodology or competencies` | "Apply the project lessons only." / "…the method lessons only." / "…my learning lessons only." |
+| `/gse-integrate --dry-run` | "Show me how you would apply the lessons, without changing anything." |
+| `/gse-learn --deep …` | "Explain … in depth." |
+| `/gse-learn --notes` | "Show me my learning notes." |
+| `/gse-learn --notes --recent` | "Show me the notes of this sprint." |
+| `/gse-learn --notes …` | "Show me my note on …" |
+| `/gse-learn --quick …` | "Explain … in five minutes." |
+| `/gse-learn --roadmap` | "What have I learned, and what should I learn next?" |
+| `/gse-learn …` | "Explain … to me." |
+| `/gse-pause` | "I'm stopping for today: save where we are." |
+| `/gse-pause --no-commit` | "Save where we are, but don't commit anything." |
+| `/gse-pause --note "…"` | "Save where we are, with this note for next time: …" |
+| `/gse-plan` | "Let's plan the work." |
+| `/gse-plan --strategic` | "Open the next sprint: choose its tasks from the backlog." |
+| `/gse-plan --tactical` | "This task is taking longer than planned / priorities changed: adjust the sprint." |
+| `/gse-preview` | "Show me what we are going to build before building it." |
+| `/gse-preview --compare` | "Compare the imported element with what we have." |
+| `/gse-preview --type ui, api, arch or data` | "Show me only the screens / the API / the architecture / the data…" |
+| `/gse-preview TASK-…` | "Show me what this task will look like: TASK-…" |
+| `/gse-produce` | "Build the next task of the sprint." |
+| `/gse-produce --all` | "Build all the remaining tasks, one after the other." |
+| `/gse-produce --dry-run` | "Show me what you would build, without building it." |
+| `/gse-produce --skip-tests` | "Build it without running the tests afterwards." (asks for confirmation, recorded as a decision) |
+| `/gse-produce --task TASK-…` | "Build this task: TASK-…" |
+| `/gse-reqs` | "Let's define what the next version should do." |
+| `/gse-reqs --elicit` | "I'm not sure yet what I want: let's just talk about my needs first." |
+| `/gse-reqs --fr` | "Let's focus on what the app must do (the features)." |
+| `/gse-reqs --nfr` | "Let's focus on qualities: speed, security, accessibility…" |
+| `/gse-reqs --show` | "Show me the requirements, without changing them." |
+| `/gse-reqs --validate` | "Check my requirements: anything vague, contradictory or duplicated?" |
+| `/gse-resume` | "Let's continue where I stopped." |
+| `/gse-resume --checkpoint …` | "Continue from that stopping point: …" |
+| `/gse-resume --list` | "Show me the saved stopping points." |
+| `/gse-review` | "Review what this sprint changed." |
+| `/gse-review --devil-only` | "Challenge my work: play the devil's advocate only." |
+| `/gse-review --severity HIGH` | "Show me only the serious review findings." |
+| `/gse-review --standard-only` | "Do the standard review, without the devil's advocate." |
+| `/gse-review --task TASK-…` | "Review this task only: TASK-…" |
+| `/gse-status` | "Where is the project?" |
+| `/gse-status --branches` | "Show me the branches." |
+| `/gse-status --compact` | "Where are we, in one line?" |
+| `/gse-status --decisions` | "Which decisions did you take, and why?" |
+| `/gse-status --worktrees` | "Show me the task folders (worktrees)." |
+| `/gse-task --complexity N …` | "Do this; I estimate it at N points." |
+| `/gse-task --no-review …` | "Do this trivial change, no review needed: …" |
+| `/gse-task --quick …` | "Make this small fix quickly: …" |
+| `/gse-task --spike …` | "Before building, try out this library / idea in a small experiment: …" |
+| `/gse-task --type … …` | "Do this, it is a … (code, doc, config…) task." |
+| `/gse-task …` | "Do this small piece of work: …" |
+| `/gse-tests` | "Where are we with the tests? What should I do next?" |
+| `/gse-tests --coverage` | "Which part of the code do the tests cover?" |
+| `/gse-tests --deep-review` | "Review both the strategy and the test specifications, thoroughly." |
+| `/gse-tests --evidence` | "Gather the test evidence of this sprint." |
+| `/gse-tests --review-specs` | "Have the test specifications reviewed." |
+| `/gse-tests --review-strategy` | "Have the test strategy reviewed." |
+| `/gse-tests --run` | "Run all the tests." |
+| `/gse-tests --run --level …` | "Run only the unit / integration / end-to-end tests." |
+| `/gse-tests --run TST-…` | "Run this test only: TST-…" |
+| `/gse-tests --setup` | "Set up the test tools for this project." |
+| `/gse-tests --strategy` | "Define the test strategy for these requirements." |
+| `/gse-tests --visual` | "Check the screens with screenshot tests." |
+
+## Options you do not need to use
+
+| Command | Why |
+|---|---|
+| `--help` | Works with every command. You can also ask: "How do I use …?" |
+| `/gse-audit --auto` | Called by the orchestrator itself (process drift, or every 3 sprints). |
+| `/gse-deploy --silent` | Scripts and CI: skips the first-time orientation. |
+| `/gse-deploy --training-init` | Trainer: generates the course file `.env.training`. |
+| `/gse-deploy --training-reap` | Trainer: deletes the learners' apps after the course. |

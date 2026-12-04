@@ -92,6 +92,7 @@ Rarely needed in the course. Main chapters:
 ## 4. The 24 activities — `gse-one/src/activities/<name>.md`
 
 In opencode each activity is the command `/gse-<name>`.
+You rarely need to type it: write your intention to the agent and it calls the right command and options. [gse-commands](gse-commands.md) gives, for every command and option, the sentence to write.
 
 **In the order of a sprint**
 
