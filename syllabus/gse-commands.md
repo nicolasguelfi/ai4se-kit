@@ -130,3 +130,28 @@ Write the sentence to the agent: the orchestrator picks the command and its opti
 | `/gse-deploy --silent` | Scripts and CI: skips the first-time orientation. |
 | `/gse-deploy --training-init` | Trainer: generates the course file `.env.training`. |
 | `/gse-deploy --training-reap` | Trainer: deletes the learners' apps after the course. |
+
+## Calling the specialised agents
+
+GSE-One has specialised agents: a devil's advocate, reviewers (requirements, architecture, code, security, tests, user experience), a deployment operator and a coach. **You do not call them yourself: the activity that needs them calls them**, gives them the right context and records what they find.
+
+You *can* call one directly (in opencode, mention it: `@devil-advocate challenge my last commit`), but its answer then stays in the conversation:
+
+- nothing is written in `review.md`: its findings get no `RVW-` number and no severity;
+- a serious finding does not stop the delivery, the project health does not see it, and `/gse-fix` cannot fix it;
+- reviewers may only read: they change nothing.
+
+Calling an agent directly is fine to ask an expert a question. To apply the method, write your intention instead:
+
+| Command | Agent it calls | What you say to the agent |
+|---|---|---|
+| `/gse-deploy` | deploy-operator | "Put my app online." |
+| `/gse-design --decision …` | architect | "I need to decide this now: … What are the options and their consequences?" |
+| `/gse-reqs --validate` | requirements-analyst | "Check my requirements: anything vague, contradictory or duplicated?" |
+| `/gse-review` | all reviewers, then devil-advocate | "Review what this sprint changed." |
+| `/gse-review --devil-only` | devil-advocate | "Challenge my work: play the devil's advocate only." |
+| `/gse-review --task TASK-…` | all reviewers, on one task | "Review this task only: TASK-…" |
+| `/gse-tests --review-specs` | test-strategist | "Have the test specifications reviewed." |
+| `/gse-tests --review-strategy` | test-strategist | "Have the test strategy reviewed." |
+
+The coach is called by GSE-One itself at the right moments; the guardrail rules are applied automatically and are never called.
