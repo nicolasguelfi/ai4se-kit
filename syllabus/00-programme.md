@@ -10,7 +10,8 @@ published in phases: HD01-HD04 now, HD05-HD08 before day 3, HD09-HD12 before day
 Times are indicative: practice may run longer, and each day ends with a buffer.
 
 Related pages: [glossary](glossary.md) · [FAQ](faq.md) · [recovery](recovery.md) ·
-[where to find what in GSE-One](gse-guide.md) · [deploying your mini-project](deploy-target.md).
+[where to find what in GSE-One](gse-guide.md) · [deploying your mini-project](deploy-target.md) ·
+[project card template](project-card-template.md).
 
 ---
 
