@@ -11,6 +11,7 @@
 #   ~/ai4se/ai4se-kit/tutor history ses_… print one session's transcript (JSON)
 #   ~/ai4se/ai4se-kit/tutor data          in your deployed project: give your app a durable /data folder
 #   ~/ai4se/ai4se-kit/tutor stack         list the course stacks; « tutor stack ts » installs one in the current folder
+#   ~/ai4se/ai4se-kit/tutor gse           in your project folder: install GSE-One at the course version (opencode), commit it
 #
 # Files (outside the kit, never committed):
 #   ~/.config/ai4se/tutor-paths        one folder per line, '#' = comment (default: the course folder)
@@ -20,8 +21,6 @@
 # POSIX sh; needs only git and opencode (no jq, python or node); « tutor data » and « tutor stack » run tools/*.py (python3).
 
 set -eu
-
-GSE_TAG="v0.93.7"
 
 die()  { printf 'tutor: %s\n' "$*" >&2; exit 1; }
 warn() { printf 'tutor: warning: %s\n' "$*" >&2; }
@@ -34,6 +33,9 @@ while [ -h "$self" ]; do
 done
 KIT=$(cd "$(dirname "$self")" && pwd)
 [ -f "$KIT/opencode.base.json" ] || die "opencode.base.json not found next to this script ($KIT)"
+# the GSE-One version of the course: one place, setup-learner.sh
+GSE_TAG=$(sed -n 's/^GSE_TAG="\(.*\)"$/\1/p' "$KIT/setup-learner.sh" | head -n 1)
+[ -n "$GSE_TAG" ] || die "GSE_TAG not found in $KIT/setup-learner.sh"
 
 # course folder = the folder holding the kit (kit cloned straight into the home
 # folder or at / -> ~/ai4se, as before)
@@ -293,6 +295,51 @@ cmd_update() {
   printf 'Close and reopen the tutor window to use the new version.\n'
 }
 
+# install (or bring) GSE-One at the course version into the current project, for opencode
+cmd_gse() {
+  [ $# -eq 0 ] || die "usage: run « tutor gse » inside your project folder (no argument)"
+  proj=$(pwd)
+  git -C "$proj" rev-parse --show-toplevel >/dev/null 2>&1 || die "not a git repository: run it in your project folder (cd to it first)"
+  [ "$(git -C "$proj" rev-parse --show-toplevel)" = "$proj" ] || die "run it at the root of your project: $(git -C "$proj" rev-parse --show-toplevel)"
+  case "$proj" in "$KIT"|"$KIT"/*|"$GSE_DIR"|"$GSE_DIR"/*) die "run it in your project folder, not in the kit or the GSE-One clone" ;; esac
+  want=${GSE_TAG#v}
+  have=""
+  [ -f "$proj/.opencode/VERSION" ] && have=$(head -n 1 "$proj/.opencode/VERSION" | tr -d ' v\r')
+  if [ "$have" = "$want" ]; then
+    printf 'GSE-One already at %s in %s — nothing to do.\n' "$GSE_TAG" "$proj"
+    return 0
+  fi
+  command -v python3 >/dev/null 2>&1 || die "python3 not found"
+  # the reading copy of GSE-One (also the install source): bring it to the course tag
+  if [ ! -d "$GSE_DIR/.git" ]; then die "GSE-One clone missing ($GSE_DIR) — run: sh \"$KIT/setup-learner.sh\""; fi
+  t=$(git -C "$GSE_DIR" describe --tags --exact-match 2>/dev/null || true)
+  if [ "$t" != "$GSE_TAG" ]; then
+    printf 'Bringing the GSE-One clone to %s…\n' "$GSE_TAG"
+    git -C "$GSE_DIR" fetch --quiet --depth 1 origin "refs/tags/$GSE_TAG:refs/tags/$GSE_TAG" \
+      && git -C "$GSE_DIR" -c advice.detachedHead=false checkout --quiet "$GSE_TAG" \
+      || die "could not bring $GSE_DIR to $GSE_TAG — raise your hand"
+  fi
+  printf 'Installing GSE-One %s for opencode in %s (was: %s)…\n' "$GSE_TAG" "$proj" "${have:-none}"
+  python3 "$GSE_DIR/install.py" --platform opencode --mode project --project-dir "$proj" >/dev/null \
+    || die "the GSE-One installer failed — run it again to see why: python3 \"$GSE_DIR/install.py\" --platform opencode --mode project --project-dir ."
+  now=$(head -n 1 "$proj/.opencode/VERSION" 2>/dev/null | tr -d ' v\r')
+  [ "$now" = "$want" ] || die "after the install, .opencode/VERSION says ${now:-nothing}, not $want — raise your hand"
+  # what the installer writes, and nothing else (your own staged or unstaged work is left alone)
+  set --
+  for f in .opencode AGENTS.md opencode.json .gse/registry; do
+    [ -e "$proj/$f" ] && set -- "$@" "$f"
+  done
+  git -C "$proj" add -- "$@"
+  if git -C "$proj" diff --cached --quiet -- "$@"; then
+    printf 'GSE-One %s installed; nothing new to commit.\n' "$GSE_TAG"
+  else
+    git -C "$proj" commit --quiet -m "chore: GSE-One $GSE_TAG" -- "$@" \
+      || die "commit failed (git identity?) — the files are installed and staged; commit them yourself"
+    printf 'GSE-One %s installed and committed (« chore: GSE-One %s »).\n' "$GSE_TAG" "$GSE_TAG"
+  fi
+  printf 'If opencode is open in this project: type /exit and start opencode again.\n'
+}
+
 cmd_version() {
   printf 'Kit: %s (%s)\n' "$(kit_version)" "$KIT"
   d=$(git -C "$KIT" log -1 --format=%cd --date=short 2>/dev/null || true)
@@ -337,9 +384,10 @@ case "${1:-}" in
   update)  cmd_update ;;
   version|--version) cmd_version ;;
   history) shift; cmd_history "$@" ;;
+  gse)     shift; cmd_gse "$@" ;;
   stack)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/stack.py" "$@" ;;
   data)    shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/data_mount.py" "$@" ;;
   config)  generate; printf '%s\n' "$GEN_JSON" ;;
-  help|-h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' ;;
+  help|-h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)       cmd_open "$@" ;;
 esac
