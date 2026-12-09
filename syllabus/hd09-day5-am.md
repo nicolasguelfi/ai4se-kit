@@ -150,6 +150,10 @@ opencode
 
 **Goal:** Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.
 
+**For:** Everyone, on your own project: a new project or a project you already had.
+
+**0. Before you start:** Your first sprint: the slides from « Your Path to the First Sprint » to « Your Rhythm: 3 Points per Sprint » are done: `/gse-assess` is done and you are in opencode, in your project. A later sprint: the previous sprint is delivered with `/gse-deliver` and pushed. Day 6: the slide « Back to Your Project: Next Sprint » first.
+
 **Steps:**
 
 1. Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in ".gse/config.yaml". » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).

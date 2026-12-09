@@ -85,6 +85,10 @@ Saying your limits yourself is part of the delivery.
 
 **Goal:** A version you can present, honest about its limits.
 
+**For:** Everyone.
+
+**0. Before you start:** Your last sprint is open in opencode (slide « Back to Your Project: Next Sprint »), and its other tasks are finished or moved to the backlog (slide « Before the Closure: Finish, Do Not Start »).
+
 **Steps:**
 
 1. First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address if deployed (appendix), "Known limits", an "Ethics and compliance" section: AI in the app? Personal data, licences, secrets — one line each).

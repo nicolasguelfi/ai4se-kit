@@ -86,6 +86,10 @@ Thank you — build with discipline.
 
 **Goal:** Keep the better version of your requirements, by giving the same instruction to two models.
 
+**For:** Optional: those who want to compare two models, during their first sprint.
+
+**0. Before you start:** You are in opencode, in your project; `/gse-plan --strategic` of your first sprint is done and `/gse-reqs` is not (sheet « Your Mini-Project in Short Sprints », step 2).
+
 **Steps:**
 
 1. After `/gse-plan`, copy your project next to it, for the second model: `cp -R . "../$(basename "$PWD")-model-b"`.
@@ -150,6 +154,10 @@ Never paste this file into opencode or any chat, never commit it: it can change 
 *Deployment*
 
 **Goal:** Your project online at its own address — optional, once you have delivered an increment.
+
+**For:** Optional: those who want their project online. A project you already had first adapts to a stack (slide « Existing Project: Adapt to a Stack »).
+
+**0. Before you start:** An increment is delivered with `/gse-deliver` and pushed (slide « Your Rhythm: Deliver, Then Push »); a new project uses one of the two course stacks (slide « Start From Your Stack »); the course file is in `~/ai4se/calcapp/.env` (slide « Receive the Course File »).
 
 **Steps:**
 
