@@ -9,7 +9,7 @@
 | 09:05 | 20 | Deployment (theory) |
 | 09:25 | 10 | Deployment — how GSE-One solves it |
 | 09:35 | 10 | The sprint session opens: back to your project (`/gse-resume`) |
-| 09:45 | 15 | Your stack: choose it, start from it (an existing project keeps its technology) |
+| 09:45 | 15 | Your card in your project, is it ready? (finish it if not); your stack: choose it, start from it (an existing project keeps its technology); collect and assess |
 | 10:00 | 45 | PRACTICE-23 Your first sprint: your trainer's advice, the plan, then the requirements (on two models: optional appendix « Compare Two Models », hd12) |
 | 10:45 | 15 | Break |
 | 11:00 | 75 | Your sprints go on, at your own pace: 3 points, deliver, push |
@@ -28,7 +28,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:00 update the kit and GSE-One · 09:05 deployment (the last new cycle of the course) · 09:45 your stack · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
+**Today.** 09:00 update the kit and GSE-One · 09:05 deployment (the last new cycle of the course) · 09:45 your card ready, your stack, then collect and assess · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
 
 **Update the kit and GSE-One** (09:00, about 3 minutes). You are in a terminal; opencode is not open yet.
 
@@ -53,7 +53,9 @@ opencode
 /gse-resume                        # in opencode
 ```
 
-Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add "$PROJECT"`, right after the `PROJECT=` line — so your tutor window can read it. `/gse-resume` should say: Full mode, card validated, next step the plan.
+Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add "$PROJECT"`, right after the `PROJECT=` line — so your tutor window can read it. `/gse-resume` should say: Full mode, stopped before `/gse-collect`.
+
+**Your path to the first sprint** — everyone, in this order: « Back to your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
 
 ## Deployment
 
@@ -106,10 +108,17 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 **Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint 3 complexity points (one to two hours; set once in `.gse/config.yaml`, the default is 10), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push (in opencode: « Push every branch of this project to "origin" and show me the result. »; manual variant, in a second terminal: `cd ~/ai4se/miniproject && git push --all origin`), then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. No common milestone: each learner goes at their own pace. Day 5: your current sprint delivered and pushed before the day review (16:00) · day 6: your last sprint delivered at the closure (15:00), then the freeze.
 
-**Choose your stack** (09:45). Your card was written before the two course stacks existed. In opencode:
+**Your card in your project** (09:45) — everyone, first. In opencode: « Check that "docs/project.md" exists in this project. If it is missing, copy it from "~/ai4se/miniproject/docs/project.md". Commit it with the message "docs: add my project card" if it is new, then show me its headings. » (an existing project worked in its own folder on day 4: its card stayed in `~/ai4se/miniproject`). Manual variant, in a second terminal, in your project folder: `mkdir -p docs && cp -n ~/ai4se/miniproject/docs/project.md docs/project.md && git add docs/project.md && git commit -m "docs: add my project card"`.
 
-1. Your card in this project — everyone, first: « Check that "docs/project.md" exists in this project. If it is missing, copy it from "~/ai4se/miniproject/docs/project.md". Commit it with the message "docs: add my project card" if it is new, then show me its headings. » (an existing project worked in its own folder on day 4: its card stayed in `~/ai4se/miniproject`). Manual variant, in a second terminal, in your project folder: `mkdir -p docs && cp -n ~/ai4se/miniproject/docs/project.md docs/project.md && git add docs/project.md && git commit -m "docs: add my project card"`.
-2. Then: « Read "docs/project.md" and the guides of the course stacks: "~/ai4se/ai4se-kit/starters/webapp-ts/STACK.md" and "~/ai4se/ai4se-kit/starters/webapp-py/STACK.md". Which stack fits my project best, and why? Give me the main reason against the other one too. » Read the answer, decide yourself, and write your choice and your reason in the tracking sheet.
+**Is your card ready?** — everyone. In opencode: « Check my project card "docs/project.md" against this list, and change nothing: (1) the first line names the project, and every heading is filled: "User", "Problem", "Requirements", "Out of scope", "Open questions", "Technology", "Demo"; (2) 2 to 4 requirements, each with one concrete example with numbers that a test can check; (3) no open question changes the choice of the technology (the data to keep, the kind of screen, a special computation); (4) "Technology" names a technology. Answer "READY", or "NOT READY:" followed by the list of what is missing. » « READY »: « Choose your stack » (a new project) or « Existing project: keep your technology » (a project you already had). « NOT READY »: « Finish your card ».
+
+**Finish your card** — only if the check said « NOT READY ». In opencode:
+
+1. « Help me finish my project card "docs/project.md". Take the missing points of your last check one by one: ask me questions, challenge the scope, propose smaller options. Write my answers in "docs/project.md" after each point. Write no code. »
+2. When every missing point is written: « Update "docs/intent.md" from "docs/project.md" so that GSE-One works on my finished card. Show me what changed, then commit both files with the message "docs: finish my project card". » Manual variant of the commit, in a second terminal, in your project's folder: `git add docs/project.md docs/intent.md && git commit -m "docs: finish my project card"`.
+3. Check your card again (« Is your card ready? ») until it says « READY ».
+
+**Choose your stack** — a new project, once your card is « READY ». Your card was written before the two course stacks existed. In opencode: « Read "docs/project.md" and the guides of the course stacks: "~/ai4se/ai4se-kit/starters/webapp-ts/STACK.md" and "~/ai4se/ai4se-kit/starters/webapp-py/STACK.md". Which stack fits my project best, and why? Give me the main reason against the other one too. » Read the answer, decide yourself, and write your choice and your reason in the tracking sheet.
 
 **Start from your stack** (before your first sprint, before any code). Your project uses one of the two course stacks, ready for the course server ([deploying your mini-project](deploy-target.md)). You are in opencode, in your project.
 
@@ -137,6 +146,8 @@ opencode
 `tutor stack` never overwrites your files and never touches `docs/`, `.gse/`, `.opencode/` or `AGENTS.md`.
 
 **Existing project: keep your technology.** A project you already had does not install a starter (`tutor stack` refuses a folder that already holds application code). At your first `/gse-reqs`, add this requirement: « The app meets the deployment contract of the TypeScript course stack (or: the Python course stack): "~/ai4se/ai4se-kit/tutor stack ts --check" (or "~/ai4se/ai4se-kit/tutor stack py --check") says it is met. » Later, to deploy it: « Existing project: adapt to a stack », in the appendix at the end of hd12. Another language: you show your project on your laptop.
+
+**Collect and assess** — everyone, once, before your first sprint. In opencode, type `/gse-collect`: GSE-One lists what your project holds (the card, the intent of day 4, the code of your stack or of your project). Then type `/gse-assess`: GSE-One compares it with your goals and first asks the open questions of your card that it must settle now — answer them. Read its summary — covered, partial, missing: your first sprint starts from it. These are GSE-One commands: type them in opencode only.
 
 **Your commands, in one file.** Every prompt and command of days 5 and 6, in order, the deployment appendix included: download it from the slide « Your Commands, in One File ».
 
