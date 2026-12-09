@@ -45,7 +45,7 @@ cd ~/ai4se/calcapp && ~/ai4se/ai4se-kit/tutor gse
 cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor gse
 ```
 
-**Back to your project** (09:35, first step of the sprint session). Yesterday you framed it and started it in Full mode. Pick it up where you stopped:
+**Back to your project** (09:35, first step of the sprint session).
 
 ```bash
 PROJECT=~/ai4se/miniproject        # your project's folder (created yesterday; an existing project: its own folder)
