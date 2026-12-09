@@ -11,7 +11,6 @@
       "Then open a new terminal and check: uv --version"
     ]
   },
-  "port_default": 8000,
   "data_dir_env": "DATA_DIR",
   "db_file_env": "DB_FILE",
   "commands": {
@@ -45,5 +44,58 @@
   "merged": [
     ".gitignore",
     ".dockerignore"
+  ],
+  "contract": {
+    "PORT": "8000",
+    "TEST_CMD": "uv run --frozen pytest -q",
+    "APP_MODULE": "app",
+    "HEALTH_PATH": "/"
+  },
+  "deploy_layer": [
+    "Dockerfile",
+    ".dockerignore",
+    ".gitignore",
+    "STACK.md"
+  ],
+  "checks": [
+    {
+      "what": "pyproject.toml and uv.lock at the root (uv init, uv add …)",
+      "files": [
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    },
+    {
+      "what": "the package started with « python -m APP_MODULE »",
+      "files": [
+        "{APP_MODULE}/__main__.py"
+      ]
+    },
+    {
+      "what": "pytest in the dev dependencies (uv add --dev pytest)",
+      "contains": {
+        "pyproject.toml": [
+          "pytest"
+        ]
+      }
+    },
+    {
+      "what": "the app reads its port from PORT",
+      "code_mentions": [
+        "PORT"
+      ]
+    },
+    {
+      "what": "the app keeps its data under DATA_DIR",
+      "code_mentions": [
+        "DATA_DIR"
+      ]
+    },
+    {
+      "what": "a Dockerfile at the root",
+      "files": [
+        "Dockerfile"
+      ]
+    }
   ]
 }

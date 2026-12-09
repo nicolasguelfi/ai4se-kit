@@ -1,40 +1,59 @@
-# Multi-stage image
-#   stage 1 (build): installs the locked dependencies, runs the tests, builds the pages and the server
-#   stage 2 (run):   Node runs the built server, with the production dependencies only
+# Multi-stage image — the deployment contract of the TypeScript stack (see STACK.md)
+#   stage 1 (build): installs the locked dependencies, runs the tests, builds the app
+#   stage 2 (run):   Node runs the built app, with the production dependencies only
 #
 #   docker build -t myapp .
 #   docker run --rm -p 3000:3000 -v "$PWD/data:/data" myapp     # then open http://localhost:3000
 #
-# Settings (environment variables, with their defaults):
-#   PORT=3000      the port the server listens on (0.0.0.0); the health check uses it too
-#   DATA_DIR=/data the folder of the database — keep it: the course server keeps only /data
-#   DB_FILE=<app>.db the database file inside DATA_DIR, named after the app: all the apps of one
-#                  learner share the same /data folder on the course server
+# The contract, as build arguments (change one here, or with --build-arg, and the image follows):
+#   PORT         the port the app listens on (0.0.0.0); the health check uses it too
+#   TEST_CMD     the tests, run during the build: a failing test stops the deployment
+#   BUILD_CMD    the build
+#   BUILD_OUT    the folder the build writes (copied into the run stage)
+#   START_CMD    how the app starts
+#   HEALTH_PATH  the page that must answer 200
+#   DB_FILE      the database file inside DATA_DIR, named after the app (all the apps of one learner
+#                share the same /data folder on the course server)
+# DATA_DIR=/data is fixed: the course server keeps only /data across deployments.
+
+ARG PORT=__PORT__
+ARG TEST_CMD="__TEST_CMD__"
+ARG BUILD_CMD="__BUILD_CMD__"
+ARG BUILD_OUT=__BUILD_OUT__
+ARG START_CMD="__START_CMD__"
+ARG HEALTH_PATH=__HEALTH_PATH__
 
 # ---------- stage 1: build ----------
 FROM node:22-alpine AS build
+ARG TEST_CMD
+ARG BUILD_CMD
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm run test:run && npm run build
+RUN ${TEST_CMD} && ${BUILD_CMD}
 
 # ---------- stage 2: run ----------
 FROM node:22-alpine
 ARG SOURCE_COMMIT=unknown
-ARG PORT=3000
+ARG PORT
+ARG BUILD_OUT
+ARG START_CMD
+ARG HEALTH_PATH
 LABEL org.opencontainers.image.revision="${SOURCE_COMMIT}"
 ENV NODE_ENV=production \
     PORT=${PORT} \
     DATA_DIR=/data \
-    DB_FILE=__APP_NAME__.db
+    DB_FILE=__APP_NAME__.db \
+    START_CMD=${START_CMD} \
+    HEALTH_PATH=${HEALTH_PATH}
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
-COPY --from=build /app/dist ./dist
+COPY --from=build /app/${BUILD_OUT} ./${BUILD_OUT}
 RUN mkdir -p "$DATA_DIR"
 EXPOSE ${PORT}
 # busybox wget is part of the alpine base image (no curl needed)
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/" || exit 1
-CMD ["node", "dist/server/index.js"]
+  CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}${HEALTH_PATH}" || exit 1
+CMD ["sh", "-c", "exec $START_CMD"]

@@ -10,7 +10,8 @@
 #   ~/ai4se/ai4se-kit/tutor history       list every opencode session (all projects), newest first
 #   ~/ai4se/ai4se-kit/tutor history ses_… print one session's transcript (JSON)
 #   ~/ai4se/ai4se-kit/tutor data          in your deployed project: give your app a durable /data folder
-#   ~/ai4se/ai4se-kit/tutor stack         list the course stacks; « tutor stack ts » installs one in the current folder
+#   ~/ai4se/ai4se-kit/tutor stack         list the course stacks; « tutor stack ts » starts a new project from one,
+#                                         « … ts --adapt » / « … ts --check »: an existing project, deployment only
 #   ~/ai4se/ai4se-kit/tutor gse           in your project folder: install GSE-One at the course version (opencode), commit it
 #
 # Files (outside the kit, never committed):
@@ -388,6 +389,6 @@ case "${1:-}" in
   stack)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/stack.py" "$@" ;;
   data)    shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/data_mount.py" "$@" ;;
   config)  generate; printf '%s\n' "$GEN_JSON" ;;
-  help|-h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' ;;
+  help|-h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)       cmd_open "$@" ;;
 esac

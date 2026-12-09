@@ -4,7 +4,6 @@
   "requires": {
     "node": ">=22.13.0"
   },
-  "port_default": 3000,
   "data_dir_env": "DATA_DIR",
   "db_file_env": "DB_FILE",
   "commands": {
@@ -47,5 +46,54 @@
   "merged": [
     ".gitignore",
     ".dockerignore"
+  ],
+  "contract": {
+    "PORT": "3000",
+    "TEST_CMD": "npm run test:run",
+    "BUILD_CMD": "npm run build",
+    "BUILD_OUT": "dist",
+    "START_CMD": "npm start",
+    "HEALTH_PATH": "/"
+  },
+  "deploy_layer": [
+    "Dockerfile",
+    ".dockerignore",
+    ".gitignore",
+    "STACK.md"
+  ],
+  "checks": [
+    {
+      "what": "package.json and package-lock.json at the root",
+      "files": [
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "what": "the npm scripts named in the Dockerfile contract (TEST_CMD, BUILD_CMD, START_CMD)",
+      "npm_scripts_of": [
+        "TEST_CMD",
+        "BUILD_CMD",
+        "START_CMD"
+      ]
+    },
+    {
+      "what": "the app reads its port from PORT",
+      "code_mentions": [
+        "PORT"
+      ]
+    },
+    {
+      "what": "the app keeps its data under DATA_DIR",
+      "code_mentions": [
+        "DATA_DIR"
+      ]
+    },
+    {
+      "what": "a Dockerfile at the root",
+      "files": [
+        "Dockerfile"
+      ]
+    }
   ]
 }

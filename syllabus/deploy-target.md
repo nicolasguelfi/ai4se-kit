@@ -11,7 +11,9 @@ Deploying is optional: once you have delivered an increment, follow the appendix
 | TypeScript | `~/ai4se/ai4se-kit/tutor stack ts` | React (Vite) pages, Node server (Express) with its JSON API | SQLite (`node:sqlite`) | 3000 |
 | Python | `~/ai4se/ai4se-kit/tutor stack py` | FastAPI: HTML pages (Jinja2) and JSON API | SQLite (`sqlite3`) | 8000 |
 
-`~/ai4se/ai4se-kit/tutor stack` lists them. The command copies the starter into the current folder, never
+`~/ai4se/ai4se-kit/tutor stack` lists them. A project you already had keeps its code: `tutor stack ts --adapt`
+(or `py --adapt`) adds only the deployment files and lists what to change; `--check` says when it is ready.
+The command copies the starter into the current folder, never
 overwrites a file you already have, and never touches `docs/`, `.gse/`, `.opencode/` or `AGENTS.md`. Each
 stack has a `STACK.md` at the root of your project: give it to your agent (« Read STACK.md and follow it
 for every change. »). Keep the `Dockerfile` as it is: the server builds it, and the tests run during the

@@ -20,7 +20,7 @@ database server.
 
 | Variable | Default on your laptop | In the container |
 |---|---|---|
-| `PORT` | 3000 | 3000 (`ARG PORT` in the Dockerfile) |
+| `PORT` | 3000 | `ARG PORT` in the Dockerfile |
 | `DATA_DIR` | `./data` (ignored by git) | `/data` — the only folder the course server keeps across deployments |
 | `DB_FILE` | `app.db` | `<app name>.db` — all your apps share one `/data` folder on the course server |
 
@@ -35,6 +35,29 @@ database server.
 - **A dependency**: `npm install <name>` (runtime) or `npm install -D <name>` (build or test only);
   commit `package.json` and `package-lock.json` together. Pure JavaScript only: no native module.
 
+## The deployment contract (the ARG lines at the top of the Dockerfile)
+
+| ARG | Here | Meaning |
+|---|---|---|
+| `PORT` | 3000 | the app listens on `0.0.0.0:$PORT` |
+| `TEST_CMD` | `npm run test:run` | the tests, run during the build: a failing test stops the deployment |
+| `BUILD_CMD` | `npm run build` | the build |
+| `BUILD_OUT` | `dist` | the folder the build writes, copied into the running image |
+| `START_CMD` | `npm start` | how the app starts (with `NODE_ENV=production`) |
+| `HEALTH_PATH` | `/` | the page that must answer 200 |
+
+Change a value only there; the rest of the Dockerfile follows. `~/ai4se/ai4se-kit/tutor stack ts --check`
+lists what the project does not meet yet.
+
+## Adapt an existing project (a project you already had)
+
+Keep its code and structure. In its folder: `~/ai4se/ai4se-kit/tutor stack ts --adapt` copies only this
+file, the Dockerfile, `.dockerignore` and the missing `.gitignore` lines, then lists what is missing. Then make
+the project meet the contract: the npm scripts named by `TEST_CMD`, `BUILD_CMD`, `START_CMD` exist in
+`package.json`; a `package-lock.json` is committed; the code reads `PORT` (default 3000) and keeps its data
+under `DATA_DIR` (default `./data`). No build step? Set `BUILD_CMD="true"` and `BUILD_OUT=.` in the ARG lines.
+Run `tutor stack ts --check` until it says « met », then build locally: `docker build -t test .`
+
 ## Commands
 
 `npm install` · `npm test` (watch) · `npm run test:run` (once) · `npm run typecheck` · `npm run dev`
@@ -42,7 +65,6 @@ database server.
 
 ## Deploy
 
-`/gse-deploy` uses this `Dockerfile` as is: keep `ARG PORT`, `DATA_DIR=/data` and the health check
-(`GET /` must answer 200). The tests run during the build: a failing test stops the deployment.
+`/gse-deploy` uses this `Dockerfile` as is: keep its contract ARG lines and `DATA_DIR=/data`. The tests run during the build: a failing test stops the deployment.
 After the first successful deployment, run `~/ai4se/ai4se-kit/tutor data` once so that `/data` survives
 redeployments.
