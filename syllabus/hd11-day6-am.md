@@ -89,7 +89,7 @@ Saying your limits yourself is part of the delivery.
 
 1. First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address if deployed (appendix), "Known limits", an "Ethics and compliance" section: AI in the app? Personal data, licences, secrets — one line each).
 2. When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
-3. Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, `git tag demo main`, `git push origin demo`.
+3. Push the delivery, then mark it as the demo version (a tag, not a commit). In opencode: « Push main with its tags to origin, then create the tag demo on main and push it. Show me the result. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject && git push origin main --tags && git tag demo main && git push origin demo`.
 4. This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).
 5. A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.
 

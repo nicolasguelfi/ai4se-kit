@@ -31,15 +31,19 @@ At the end of this half-day you can:
 
 **Today.** 09:00 update the kit and GSE-One · 09:05 deployment (the last new cycle of the course) · 09:45 your stack · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements on two models · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
 
-**Update the kit and GSE-One** (09:00, in a terminal, about 3 minutes):
+**Update the kit and GSE-One** (09:00, about 3 minutes). You are in a terminal; opencode is not open yet.
+
+1. Start opencode in your project: `cd ~/ai4se/miniproject && opencode`
+2. In opencode: « Run ~/ai4se/ai4se-kit/tutor update. Then run ~/ai4se/ai4se-kit/tutor gse in each of these folders: ~/ai4se/calcapp, ~/ai4se/miniproject. Show me what each command printed. »
+3. Each project says « already at … » or shows a commit « chore: GSE-One … ». Then type `/exit`: opencode reads GSE-One again at its next start, at « Back to your project ».
+
+Manual variant — you are in a terminal, run this block, then go on with the theory:
 
 ```bash
 ~/ai4se/ai4se-kit/tutor update
 cd ~/ai4se/calcapp && ~/ai4se/ai4se-kit/tutor gse
 cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor gse
 ```
-
-Each project says « already at … » or shows a commit « chore: GSE-One … ». Then the theory; you open opencode later, at « Back to your project ».
 
 **Back to your project** (09:35, first step of the sprint session). Yesterday you framed it and started it in Full mode. Pick it up where you stopped:
 
@@ -101,31 +105,34 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 ### Key ideas
 
-**Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint 3 complexity points (one to two hours; set once in `.gse/config.yaml`, the default is 10), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push, then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. No common milestone: each learner goes at their own pace. Day 5: your current sprint delivered and pushed before the day review (16:00) · day 6: your last sprint delivered at the closure (15:00), then the freeze.
+**Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint 3 complexity points (one to two hours; set once in `.gse/config.yaml`, the default is 10), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push (in opencode: « Push every branch of this project to origin and show me the result. »; manual variant, in a second terminal: `cd ~/ai4se/miniproject && git push --all origin`), then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. No common milestone: each learner goes at their own pace. Day 5: your current sprint delivered and pushed before the day review (16:00) · day 6: your last sprint delivered at the closure (15:00), then the freeze.
 
 **Choose your stack** (09:45). Your card was written before the two course stacks existed. In opencode: « Read docs/project.md and the guides of the course stacks: ~/ai4se/ai4se-kit/starters/webapp-ts/STACK.md and ~/ai4se/ai4se-kit/starters/webapp-py/STACK.md. Which stack fits my project best, and why? Give me the main reason against the other one too. » Read the answer, decide yourself, and write your choice and your reason in the tracking sheet.
 
-**Start from your stack** (before your first sprint, before any code). Your project uses one of the two course stacks, ready for the course server ([deploying your mini-project](deploy-target.md)). In your project folder:
+**Start from your stack** (before your first sprint, before any code). Your project uses one of the two course stacks, ready for the course server ([deploying your mini-project](deploy-target.md)). You are in opencode, in your project.
+
+1. Ask opencode to install the stack you chose, test it, then save it — TypeScript: « In ~/ai4se/miniproject, run ~/ai4se/ai4se-kit/tutor stack ts, then npm install && npm run test:run. When every test passes, commit all the files with the message "chore: start from the course stack" and push main. Show me the result. » Python: « In ~/ai4se/miniproject, run ~/ai4se/ai4se-kit/tutor stack py, then uv sync && uv run pytest. When every test passes, commit all the files with the message "chore: start from the course stack" and push main. Show me the result. »
+2. Then: « Read STACK.md and follow it for every change. »
+
+Manual variant — the whole path in the same terminal: in opencode, type `/exit`; run the block of your stack (its last line starts opencode again); then in opencode: « Read STACK.md and follow it for every change. » TypeScript:
 
 ```bash
-cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor update && ~/ai4se/ai4se-kit/tutor stack
+cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor stack ts
+npm install && npm run test:run
+git add . && git commit -m "chore: start from the course stack" && git push origin main
+opencode
 ```
 
-Then one of the two — TypeScript:
+Python:
 
 ```bash
-~/ai4se/ai4se-kit/tutor stack ts && npm install && npm run test:run
+cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor stack py
+uv sync && uv run pytest
+git add . && git commit -m "chore: start from the course stack" && git push origin main
+opencode
 ```
 
-or Python:
-
-```bash
-~/ai4se/ai4se-kit/tutor stack py && uv sync && uv run pytest
-```
-
-Then save it: `git add . && git commit -m "chore: start from the course stack" && git push origin main`.
-
-It never overwrites your files and never touches `docs/`, `.gse/`, `.opencode/` or `AGENTS.md`. Then, in opencode: « Read STACK.md and follow it for every change. »
+`tutor stack` never overwrites your files and never touches `docs/`, `.gse/`, `.opencode/` or `AGENTS.md`.
 
 **Existing project: keep your technology.** A project you already had does not install a starter (`tutor stack` refuses a folder that already holds application code). At your first `/gse-reqs`, add this requirement: « The app meets the deployment contract of the TypeScript course stack (or: the Python course stack): `~/ai4se/ai4se-kit/tutor stack ts --check` (or `py --check`) says it is met. » Later, to deploy it: « Existing project: adapt to a stack », in the appendix at the end of hd12. Another language: you show your project on your laptop.
 
