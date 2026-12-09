@@ -39,6 +39,34 @@ def stacks() -> dict[str, tuple[Path, dict]]:
     return found
 
 
+CODE_SUFFIXES = {".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".java", ".kt",
+                 ".go", ".rs", ".rb", ".php", ".cs", ".swift", ".dart", ".c", ".cpp", ".html"}
+PROJECT_FILES = {"package.json", "pyproject.toml", "requirements.txt", "setup.py", "Pipfile", "pom.xml",
+                 "build.gradle", "go.mod", "Cargo.toml", "Gemfile", "composer.json", "Dockerfile"}
+
+
+def is_stack(target: Path, manifest: dict) -> bool:
+    """The folder already holds this stack: its detection files exist and contain its markers."""
+    det = manifest.get("detect", {})
+    files = det.get("files", [])
+    if not files or not all((target / f).is_file() for f in files):
+        return False
+    return all(m in (target / f).read_text(errors="ignore")
+               for f, marks in det.get("contains", {}).items() for m in marks)
+
+
+def existing_code(target: Path) -> list[str]:
+    """Application code already in the folder (outside the project's state and tool folders)."""
+    found = []
+    for path in target.rglob("*"):
+        rel = path.relative_to(target)
+        if any(p in PROTECTED or p in NEVER_COPIED or p.startswith(".") for p in rel.parts[:-1]):
+            continue
+        if path.is_file() and (path.suffix in CODE_SUFFIXES or path.name in PROJECT_FILES):
+            found.append(rel.as_posix())
+    return sorted(found)
+
+
 def app_name(folder: Path) -> str:
     name = re.sub(r"[^a-z0-9-]+", "-", folder.resolve().name.lower()).strip("-")
     return name or "app"
@@ -152,10 +180,14 @@ def main() -> int:
         print("Run it in your project folder, not in the kit.", file=sys.stderr)
         return 2
     src, manifest = found[a.stack]
-    for other, (_, m) in found.items():  # another stack already here? (its detection files)
-        if other != a.stack and any((target / f).exists() for f in m.get("detect", {}).get("files", [])) and not a.force:
-            print(f"This folder already holds the « {other} » stack. One stack per project: nothing copied "
-                  f"(add --force only if you really want to mix them).", file=sys.stderr)
+    if not is_stack(target, manifest) and not a.force:  # re-running the same stack is fine
+        code = existing_code(target)
+        if code:
+            shown = ", ".join(code[:6]) + (f" … (+{len(code) - 6})" if len(code) > 6 else "")
+            print(f"Nothing copied: this folder already holds application code ({shown}).\n"
+                  f"« tutor stack » starts a NEW project from a course stack; on existing code it would mix two apps.\n"
+                  f"Existing project: ask your trainer how to deploy it, or show it on your laptop.",
+                  file=sys.stderr)
             return 2
     return install(src, manifest, target, a.name or app_name(target))
 
