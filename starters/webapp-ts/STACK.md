@@ -5,6 +5,9 @@ API, and a SQLite database built into Node (`node:sqlite`, Node 22.13 or later).
 course server (ARM64, 512 MB). Follow this structure; do not add a framework, a second service or a
 database server.
 
+The project itself is described in `docs/project.md`: the example app of the starter (its table,
+routes, pages and tests) is only a model — replace it with the features of the project.
+
 ## Structure
 
 | Path | What it holds |
