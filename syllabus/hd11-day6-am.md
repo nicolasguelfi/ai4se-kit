@@ -5,14 +5,14 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Agenda (2), then the session opens: « Your Last Sprints », back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) (13) |
+| 09:00 | 15 | Agenda (2), then the session opens: PRACTICE-24 « Your Last Sprints », back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) (13) |
 | 09:15 | 75 | Your last sprints, at your own pace: 3 points, deliver, push |
 | 10:30 | 15 | Break |
 | 10:45 | 120 | Your last sprints go on |
 | 12:45 | 60 | Lunch |
 | 13:45 | 15 | Your last sprint goes on |
 | 14:00 | 30 | The last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
-| 14:30 | 30 | PRACTICE-26 — Deliver, tag `demo`, push: the closure at 15:00 |
+| 14:30 | 30 | PRACTICE-25 — Deliver, tag `demo`, push: the closure at 15:00 |
 
 ## Learning goals
 

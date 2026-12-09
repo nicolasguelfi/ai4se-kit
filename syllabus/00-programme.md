@@ -419,11 +419,11 @@ checkpoints (see [recovery](recovery.md)).
 | 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys |
 | 09:35 | The sprint session opens: back to your project (`/gse-resume`) |
 | 09:45 | Your stack: choose it with opencode, start from it (`tutor stack`); an existing project keeps its technology |
-| 10:00 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements, compared on two models (**PRACTICE-24 — Compare two models**) |
+| 10:00 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements (on two models: optional appendix **PRACTICE-26 — Compare two models**, hd12) |
 | 11:00 | Your sprints go on, at your own pace |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
-run short sprints on your own project in Full mode, with your trainer's advice; compare two models with a grid rather than by feel.
+run short sprints on your own project in Full mode, with your trainer's advice; optionally, compare two models with a grid rather than by feel.
 
 **Key notions.**
 - Code → build → image → container → address; build once, deploy the same image everywhere.
@@ -433,10 +433,10 @@ run short sprints on your own project in Full mode, with your trainer's advice; 
 - Two course stacks, each a starter with its tests, Dockerfile and `STACK.md`: TypeScript (Vite + React + Node, SQLite) or Python (FastAPI, SQLite); an existing project keeps its technology and adds a deployment-contract requirement.
 - Full-mode sprint, the CalcApp cycle; 3 points per sprint (set once in `.gse/config.yaml`, the default is 10), which may deliver only some artefacts (the first: often the plan and the requirements), opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
 - Advisor tickets (`gse-advisor` issues) decided when each sprint opens: accept, keep for later, or decline with a reason.
-- Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
+- Two models, one grid (optional appendix): number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
 **Activities.** Update the kit and GSE-One; choose your stack and start from it; short sprints on your mini-project (your trainer's advice, plan and requirements first, from 10:00);
-Compare two models (the same `/gse-reqs` on two models, with the plan). Deploying your project is an optional appendix (hd12), once you have delivered an increment
+optional appendix « Compare two models » (the same `/gse-reqs` on two models, during the first sprint, hd12). Deploying your project is an optional appendix (hd12), once you have delivered an increment
 (see [deploying your mini-project](deploy-target.md)).
 
 **Artefacts produced.** Mini-project `.gse/plan.yaml` and `docs/sprints/sprint-01/reqs.md`;
@@ -493,12 +493,12 @@ at 15:50; your day review from 16:00.
 
 | Time | Session |
 |---|---|
-| 09:00 | Agenda, then the session opens: back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) |
+| 09:00 | Agenda, then the session opens: **PRACTICE-24 — Your last sprints**, back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) |
 | 09:15 | Your last sprints, at your own pace: 3 points, deliver, push |
 | 10:45 | Your last sprints go on |
 | 13:45 | Your last sprint goes on |
 | 14:00 | The last task: hunt the empty shells, README project card with known limits and « Ethics and compliance » |
-| 14:30 | **PRACTICE-26 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push — **closure** at 15:00, then no more change |
+| 14:30 | **PRACTICE-25 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push — **closure** at 15:00, then no more change |
 
 **Goals.** Open each sprint with your trainer's advice; finish rather than start; deliver something that really
 works and say honestly what is real and what is a placeholder.
@@ -533,7 +533,7 @@ limits and « Ethics and compliance ».
 |---|---|
 | 15:00 | **Your demo and final review**, in plenary: each participant, about 11 minutes |
 | 16:30 | Open discussion: the training |
-| 16:45 | Evaluation questionnaire (link given in class), then certificates and resources |
+| 16:45 | Evaluation questionnaire (<https://www.dlh.lu/survey/start/cd539ce4-dceb-4c86-bc09-2518e38ac650>), then certificates and resources |
 
 **Goals.** Show what you built and how; look back on your week and leave with one concrete step for Monday.
 
@@ -542,7 +542,7 @@ limits and « Ethics and compliance ».
 - Review (about 4 minutes): 4 or 5 points, including ethics and rules, keep / change / drop, and your Monday-morning action.
 
 **Activities.** Your demo and final review; open discussion; evaluation questionnaire (the course's main feedback
-channel, together with the `ai4se-ed2` issues). **Appendix — Deploy your project** (optional, any time after you delivered an increment; CalcApp as fallback).
+channel, together with the `ai4se-ed2` issues). Two optional appendices: **PRACTICE-26 — Compare two models** (during the first sprint) and **PRACTICE-27 — Deploy your project** (any time after you delivered an increment; CalcApp as fallback).
 
 **Artefacts produced.** Your demo; certificate of attendance.
 

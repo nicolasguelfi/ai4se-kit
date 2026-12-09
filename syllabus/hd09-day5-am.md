@@ -10,7 +10,7 @@
 | 09:25 | 10 | Deployment — how GSE-One solves it |
 | 09:35 | 10 | The sprint session opens: back to your project (`/gse-resume`) |
 | 09:45 | 15 | Your stack: choose it, start from it (an existing project keeps its technology) |
-| 10:00 | 45 | PRACTICE-23 Your first sprint: your trainer's advice, the plan, then the requirements on two models (PRACTICE-24) |
+| 10:00 | 45 | PRACTICE-23 Your first sprint: your trainer's advice, the plan, then the requirements (on two models: optional appendix « Compare Two Models », hd12) |
 | 10:45 | 15 | Break |
 | 11:00 | 75 | Your sprints go on, at your own pace: 3 points, deliver, push |
 | 12:15 | 60 | Lunch |
@@ -23,13 +23,12 @@ At the end of this half-day you can:
 2. Say where configuration and secrets live, and what to do when a secret has leaked.
 3. Tell a build log from a runtime log, and explain why you roll back before you debug.
 4. Run short sprints on your own project in Full mode, the cycle you ran on CalcApp: decide on your trainer's advice, then plan, requirements, tests, production, review, delivery.
-5. Compare two models on the same instruction with a grid — the structure, not the words.
 
 ## Welcome: back to your project
 
 ### Key ideas
 
-**Today.** 09:00 update the kit and GSE-One · 09:05 deployment (the last new cycle of the course) · 09:45 your stack · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements on two models · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
+**Today.** 09:00 update the kit and GSE-One · 09:05 deployment (the last new cycle of the course) · 09:45 your stack · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
 
 **Update the kit and GSE-One** (09:00, about 3 minutes). You are in a terminal; opencode is not open yet.
 
@@ -145,18 +144,6 @@ opencode
 
 **Your trainer as advisor, at every sprint.** The trainer reads what you pushed, during the sprints and in the evening, and may leave advice (GitHub issues labelled `gse-advisor`). `/gse-plan` shows it when the next sprint opens: decide each one with the 3-question grid — accept, keep for later, or decline with a reason.
 
-**Two models, one grid.** The same `/gse-reqs` on the course model (A: `openrouter/deepseek/deepseek-v4.1-flash`) and on the backup model (B: `openrouter/minimax/minimax-m3.1-flash`, chosen in opencode with `/models`), with the same answers, then:
-
-| Criterion | Model A (course) | Model B (backup) |
-|---|---|---|
-| Number of requirements | … | … |
-| Testable ones (Given / When / Then) | … | … |
-| Non-functional requirement forgotten | … | … |
-| Questions it asked you | … | … |
-| Cost (tokens, $ spent) | … | … |
-
-**Compare the structure, not the words.** A longer, more fluent list is not a better one: count what can be tested, what is missing, and what the model asked before writing.
-
 ### Exercise — Your Mini-Project in Short Sprints (a day and a half, in short sprints)
 
 *All topics, on your mini-project (Full mode)*
@@ -166,7 +153,7 @@ opencode
 **Steps:**
 
 1. Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in ".gse/config.yaml". » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).
-2. First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.
+2. First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (optional: appendix « Compare Two Models », the same instruction on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.
 3. Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.
 4. At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.
 5. `/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`): your trainer reads your project and can leave advice, which you see when you open a later sprint. Then open the next sprint, at your own pace.
@@ -181,31 +168,9 @@ opencode
 
 **Debrief:** Your day review (day 5) and your final review (day 6): how many sprints did you deliver? Which advice did you accept, keep or decline, and why?
 
-### Exercise — Compare Two Models (about an hour, with the plan)
-
-*Driving an agent and requirements elicitation*
-
-**Goal:** Keep the better version of your requirements, by giving the same instruction to two models.
-
-**Steps:**
-
-1. After `/gse-plan`, copy your project next to it, for the second model: `cp -R . "../$(basename "$PWD")-model-b"`.
-2. Model A, in your project — the course model `openrouter/deepseek/deepseek-v4.1-flash`: run `/gse-reqs` and write down your answers to its questions.
-3. Model B, in the copy: start `opencode`, type `/models`, pick `openrouter/minimax/minimax-m3.1-flash`, then `/gse-reqs` with the same answers.
-4. Fill the grid for each model: number of requirements, testable ones (Given / When / Then), the non-functional requirement it forgot, the questions it asked, the cost (sidebar: tokens, $ spent).
-5. Compare the structure, not the words. Keep the better version: if it is B, copy its `docs/sprints/sprint-01/reqs.md` over yours and ask the agent to check it against your plan.
-
-**Done when:** The grid is filled for both models and the version you keep is noted in the tracking sheet.
-
-**If stuck:** `/models` does not show the model? Type part of its name to filter the list. A "Select variant" screen appears? Keep Default (Esc). Then your tutor window → raise your hand.
-
-**Debrief:** Which model asked the better questions? Did the cheaper run lose anything that matters? Compare the structure, not the words.
-
 ### Frequent errors
 
 - A plan over 10 points "because each task is small" → move tasks to the backlog now, not tomorrow at 11:00.
-- Running model B in your own project instead of the copy → it overwrites model A's requirements; keep the copy for B.
-- Judging the models on style or length → count testable requirements and forgotten qualities instead.
 - A new requirement that repeats an existing one → when the agent proposes « modify » or « replace », check the existing requirement before choosing « add ».
 - Forgetting the budget → GSE-One plans sprints of 10 points; set it to 3 once, before your first sprint.
 

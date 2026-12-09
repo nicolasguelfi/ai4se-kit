@@ -109,7 +109,7 @@ will not fit before the next milestone to the backlog (`/gse-backlog`) — day 5
 current sprint delivered and pushed before the day review (16:00); day 6: your last sprint delivered at the closure (15:00). A small product that works is the goal.
 Then your tutor window, then raise your hand.
 
-## 18. Two models give different requirements (exercise « Compare Two Models »)
+## 18. Two models give different requirements (optional appendix « Compare Two Models », hd12)
 Expected. Compare the structure, not the words: how many requirements, how many testable,
 which non-functional requirement is missing, which questions were asked, what it cost.
 Keep the better version, and say why in the tracking sheet.

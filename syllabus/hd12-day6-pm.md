@@ -8,6 +8,7 @@
 | 15:00 | 90 | Your demo and final review, in plenary: each participant, about 11 minutes |
 | 16:30 | 15 | Open discussion: the training |
 | 16:45 | 15 | Evaluation questionnaire, then certificates and resources |
+|  |  | Appendix — Compare two models (optional, during your first sprint) |
 |  |  | Appendix — Deploy your project (optional, once you have delivered an increment) |
 
 ## Learning goals
@@ -49,7 +50,7 @@ Laptops closed, 15 minutes. What helped you most this week? What was too fast, o
 
 ## Evaluation questionnaire (16:45)
 
-*Link given in class.* 15 minutes, in the room: it is the main way this course improves. Anything else: a GitHub issue on `nicolasguelfi/gensem`, label `ai4se-ed2` (public: no key, client code or personal data).
+The questionnaire: <https://www.dlh.lu/survey/start/cd539ce4-dceb-4c86-bc09-2518e38ac650> (also as a QR code on the slide). 15 minutes, in the room: it is the main way this course improves. Anything else: a GitHub issue on `nicolasguelfi/gensem`, label `ai4se-ed2` (public: no key, client code or personal data).
 
 ## Certificates and what you keep
 
@@ -60,6 +61,49 @@ Laptops closed, 15 minutes. What helped you most this week? What was too fast, o
 - Your certificate of attendance, handed out at the end.
 
 Thank you — build with discipline.
+
+## Appendix — Compare two models (optional)
+
+### Key ideas
+
+**Optional, during your first sprint**, right after `/gse-plan`: the same `/gse-reqs` on two models.
+
+**Two models, one grid.** The same `/gse-reqs` on the course model (A: `openrouter/deepseek/deepseek-v4.1-flash`) and on the backup model (B: `openrouter/minimax/minimax-m3.1-flash`, chosen in opencode with `/models`), with the same answers, then:
+
+| Criterion | Model A (course) | Model B (backup) |
+|---|---|---|
+| Number of requirements | … | … |
+| Testable ones (Given / When / Then) | … | … |
+| Non-functional requirement forgotten | … | … |
+| Questions it asked you | … | … |
+| Cost (tokens, $ spent) | … | … |
+
+**Compare the structure, not the words.** A longer, more fluent list is not a better one: count what can be tested, what is missing, and what the model asked before writing.
+
+### Exercise — Compare Two Models (about 45 minutes)
+
+*Driving an agent and requirements elicitation*
+
+**Goal:** Keep the better version of your requirements, by giving the same instruction to two models.
+
+**Steps:**
+
+1. After `/gse-plan`, copy your project next to it, for the second model: `cp -R . "../$(basename "$PWD")-model-b"`.
+2. Model A, in your project — the course model `openrouter/deepseek/deepseek-v4.1-flash`: run `/gse-reqs` and write down your answers to its questions.
+3. Model B, in the copy: start `opencode`, type `/models`, pick `openrouter/minimax/minimax-m3.1-flash`, then `/gse-reqs` with the same answers.
+4. Fill the grid for each model: number of requirements, testable ones (Given / When / Then), the non-functional requirement it forgot, the questions it asked, the cost (sidebar: tokens, $ spent).
+5. Compare the structure, not the words. Keep the better version: if it is B, copy its `docs/sprints/sprint-01/reqs.md` over yours and ask the agent to check it against your plan.
+
+**Done when:** The grid is filled for both models and the version you keep is noted in the tracking sheet.
+
+**If stuck:** `/models` does not show the model? Type part of its name to filter the list. A "Select variant" screen appears? Keep Default (Esc). Then your tutor window → raise your hand.
+
+**Debrief:** Which model asked the better questions? Did the cheaper run lose anything that matters? Compare the structure, not the words.
+
+### Frequent errors
+
+- Running model B in your own project instead of the copy → it overwrites model A's requirements; keep the copy for B.
+- Judging the models on style or length → count testable requirements and forgotten qualities instead.
 
 ## Appendix — Deploy your project (optional)
 
