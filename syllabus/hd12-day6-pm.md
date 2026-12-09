@@ -8,6 +8,7 @@
 | 15:00 | 90 | Your demo and final review, in plenary: each participant, about 11 minutes |
 | 16:30 | 15 | Open discussion: the training |
 | 16:45 | 15 | Evaluation questionnaire, then certificates and resources |
+|  |  | Appendix — Deploy your project (optional, once you have delivered an increment) |
 
 ## Learning goals
 
@@ -59,6 +60,59 @@ Laptops closed, 15 minutes. What helped you most this week? What was too fast, o
 - Your certificate of attendance, handed out at the end.
 
 Thank you — build with discipline.
+
+## Appendix — Deploy your project (optional)
+
+### Key ideas
+
+**Optional, once you have delivered an increment** of your project; the others keep sprinting. No fixed time. A project started from one of the two course stacks deploys with the stack's Dockerfile as it is ([deploying your mini-project](deploy-target.md)); CalcApp, whose Dockerfile is ready and tested, is the fallback to learn the path. A project that kept its own technology first adapts to a stack contract (hd09, « Existing project »). The theory was on day 5 in the morning (hd09, « Deployment »).
+
+### How we deploy in this course
+
+- **Your repository.** Your own CalcApp repository becomes `origin` (`mine` until now; the starter becomes `starter`). Push `main`: the server builds what is on GitHub, not what is on your laptop.
+- **Your identifier.** `v` + your number in the tracking sheet, e.g. `v07`. Your app lives at `https://calcapp-v07.<course domain>` — never your name: the address is public.
+- **The course file.** The trainer sends it to you when you reach this appendix, as a private Teams message (`env-training.txt`); you paste it into CalcApp's `.env` (next section) and copy it into your project. Git ignores it: never commit it.
+- **The command.** `/gse-deploy`, role Learner: it checks the file and your remote, builds the image, starts the container, gets the HTTPS certificate and calls the app until it answers (1-3 min). Run it again after a fix: it reuses your app.
+- **Your logs.** `/gse-deploy --logs` shows the last 100 lines of your running app (`--lines 300` for more). A build that fails leaves no running app: run `npm run test:run && npm run build` on your laptop, the server runs the same steps.
+- **The token.** The course file holds a token that gives power over the whole server: deploy only your own app. After the course the token is revoked and every app removed.
+
+### Receive the course file
+
+**The trainer:** sends `env-training.txt` (a copy of `.env.training`: some mail and chat apps hide files whose name starts with a dot) as a private Teams message to each learner who reaches this appendix, then checks their `.env`.
+
+**You, one command at a time:**
+
+1. In Teams, open the trainer's private message and the file `env-training.txt`; select all its text and copy it.
+2. In your terminal (never in opencode): `nano ~/ai4se/calcapp/.env`
+3. Paste. On the line `DEPLOY_USER=`, write `v` + your number in the tracking sheet (e.g. `DEPLOY_USER=v07`). Save: Ctrl+O, Enter, then Ctrl+X.
+4. Check: `cd ~/ai4se/calcapp && git status` does not list `.env`; `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`.
+
+Never paste this file into opencode or any chat, never commit it: it can change every app on the server. It is revoked after the course.
+
+### Exercise — Deploy Your Project (about 30 minutes)
+
+*Deployment*
+
+**Goal:** Your project online at its own address — optional, once you have delivered an increment.
+
+**Steps:**
+
+1. In your project: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.
+2. Copy the course file into your project and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.
+3. In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, as it is. After the first successful deployment, run `~/ai4se/ai4se-kit/tutor data` once: your app's database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the page: right after a deployment, the old version still answers.
+4. It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. It works? Write its address as « Live » in the tracking sheet and in your README.
+5. Your project does not build yet? Learn the path on CalcApp: in `~/ai4se/calcapp` on `main`, make your own repository the one that gets deployed (`git remote rename origin starter`, then `git remote rename mine origin`), then `git push origin main`. The server builds what is on GitHub, not what is on your laptop.
+6. Check the course file in CalcApp (slide « Receive the Course File »): `git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.
+7. In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.
+8. Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.
+9. `/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?
+10. Write your address in the tracking sheet.
+
+**Done when:** Your project (or CalcApp) answers at its HTTPS address, you found your own visit in its logs, and the address is in the tracking sheet.
+
+**If stuck:** The build failed? Run your stack's tests and build on your laptop (STACK.md lists them): the server runs the same steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page (« Service Unavailable »): the container is starting, wait one minute. Then raise your hand.
+
+**Debrief:** In your final review: what got stuck, where you read your logs, and what the robots in your log were looking for.
 
 ## References
 

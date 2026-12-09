@@ -415,11 +415,12 @@ checkpoints (see [recovery](recovery.md)).
 
 | Time | Session |
 |---|---|
-| 09:00 | Agenda |
-| 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys; how we deploy in this course |
-| 09:35 | The sprint session opens: back to your project (`tutor update`, `/gse-resume`) |
-| 09:45 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements, compared on two models (**PRACTICE-24 — Compare two models**) |
-| 11:00 | The sprint goes on; **PRACTICE-25 — Deploy CalcApp**, waves 1 (11:00) and 2 (11:40), with the trainer |
+| 09:00 | Agenda; update the kit and GSE-One in each project (`tutor update`, `tutor gse`) |
+| 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys |
+| 09:35 | The sprint session opens: back to your project (`/gse-resume`) |
+| 09:45 | Your stack: choose it with opencode, start from it (`tutor stack`); an existing project keeps its technology |
+| 10:00 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements, compared on two models (**PRACTICE-24 — Compare two models**) |
+| 11:00 | Your sprints go on, at your own pace |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
 run short sprints on your own project in Full mode, with your trainer's advice; compare two models with a grid rather than by feel.
@@ -429,19 +430,20 @@ run short sprints on your own project in Full mode, with your trainer's advice; 
 - Dockerfile = the recipe of the image (the CalcApp starter ships a tested one; GSE-One writes one only if it is missing).
 - Configuration in environment variables; secrets never in git (`.env` ignored, `.env.example` committed); a leaked key is revoked.
 - Build log vs runtime log; health check; healthy is not the right version; roll back first, debug after.
+- Two course stacks, each a starter with its tests, Dockerfile and `STACK.md`: TypeScript (Vite + React + Node, SQLite) or Python (FastAPI, SQLite); an existing project keeps its technology and adds a deployment-contract requirement.
 - Full-mode sprint, the CalcApp cycle; 3 points per sprint (set once in `.gse/config.yaml`, the default is 10), which may deliver only some artefacts (the first: often the plan and the requirements), opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
 - Advisor tickets (`gse-advisor` issues) decided when each sprint opens: accept, keep for later, or decline with a reason.
 - Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
-**Activities.** Short sprints on your mini-project (your trainer's advice, plan and requirements first, from 09:45); Compare two models (the same `/gse-reqs` on
-two models, 60 min with the plan); Deploy CalcApp when your wave is called; then deploy your own project the same way, on your own
-([deploying your mini-project](deploy-target.md): public repository, one container, data under `/data` with `tutor data`).
+**Activities.** Update the kit and GSE-One; choose your stack and start from it; short sprints on your mini-project (your trainer's advice, plan and requirements first, from 10:00);
+Compare two models (the same `/gse-reqs` on two models, with the plan). Deploying your project is an optional appendix (hd12), once you have delivered an increment
+(see [deploying your mini-project](deploy-target.md)).
 
 **Artefacts produced.** Mini-project `.gse/plan.yaml` and `docs/sprints/sprint-01/reqs.md`;
-your comparison grid; CalcApp online (wave of the morning or of the afternoon).
+your comparison grid; your project started from its stack, tests green.
 
 **Commands met.** `/gse-resume` · `/gse-plan` · `/gse-reqs` · `/gse-backlog` · `/models` (opencode) ·
-`/gse-deploy` (Deploy CalcApp) · `git push --all origin`.
+`tutor update` · `tutor gse` · `tutor stack` · `git push --all origin`.
 
 **Recovery tag(s).** None for the mini-project: it is your own. Stuck → tutor window
 (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`), your orientation page (« When the agent drifts »), the trainer.
@@ -456,7 +458,7 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 
 | Time | Session |
 |---|---|
-| 13:15 | Your sprints go on, at your own pace (3 points, deliver, push); deployment waves 3 (13:15) and 4 (14:00) |
+| 13:15 | Your sprints go on, at your own pace (3 points, deliver, push) |
 | 15:15 | Your sprints go on |
 | 15:50 | Deliver your current sprint (`/gse-deliver`; « Deliver partial » for an unfinished task), then save the day: `/gse-pause`, `git push --all origin` |
 | 16:00 | **Your day review**: each participant, about 7 minutes, 4 or 5 questions of your choice |
@@ -540,11 +542,11 @@ limits and « Ethics and compliance ».
 - Review (about 4 minutes): 4 or 5 points, including ethics and rules, keep / change / drop, and your Monday-morning action.
 
 **Activities.** Your demo and final review; open discussion; evaluation questionnaire (the course's main feedback
-channel, together with the `ai4se-ed2` issues).
+channel, together with the `ai4se-ed2` issues). **Appendix — Deploy your project** (optional, any time after you delivered an increment; CalcApp as fallback).
 
 **Artefacts produced.** Your demo; certificate of attendance.
 
-**Commands met.** `git switch --detach demo` (demo from the frozen version).
+**Commands met.** `git switch --detach demo` (demo from the frozen version). Appendix: `/gse-deploy`, `/gse-deploy --logs`, `tutor data`.
 
 **Recovery tag(s).** Demo from your `demo` tag if the latest version misbehaves.
 

@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:15 | 105 | Your sprints go on, at your own pace (3 points, deliver, push); deployment waves 3 (13:15) and 4 (14:00) (PRACTICE-25, sheet « Deploy CalcApp », hd09) |
+| 13:15 | 105 | Your sprints go on, at your own pace (3 points, deliver, push) |
 | 15:00 | 15 | Break |
 | 15:15 | 35 | Your sprints go on |
 | 15:50 | 10 | Deliver your current sprint (`/gse-deliver`; « Deliver partial » for an unfinished task), then save the day: `/gse-pause`, `git push --all origin` |
@@ -24,7 +24,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**This afternoon.** 13:15 your sprints go on, at your own pace; deployment waves 3 (13:15) and 4 (14:00) · 15:00 break · 15:15 your sprints go on · 15:50 deliver your current sprint, then save the day · 16:00 your day review.
+**This afternoon.** 13:15 your sprints go on, at your own pace · 15:00 break · 15:15 your sprints go on · 15:50 deliver your current sprint, then save the day · 16:00 your day review.
 
 **Your rhythm: 3 points, deliver, push.** The steps are those of sheet « Your Mini-Project in Short Sprints » (hd09): `/gse-plan --strategic` opens each sprint, `/gse-produce` task by task, each task on its branch, its tests run; the 3-question grid at every Gate; `/gse-deliver` and a push close it; extra ideas go to `/gse-backlog`. There is no common step to reach: each learner goes at their own pace.
 

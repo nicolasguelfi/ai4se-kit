@@ -117,7 +117,7 @@ clean up branches; it closes the sprint. *HD08, HD11.*
 (day 6, closure at 15:00; a tag, not a commit). *HD12.*
 
 **Deployment** — Making the app run on a server with a public address. In the course:
-a Dockerfile in the starter, guided waves of 5 learners. *HD09.*
+the Dockerfile of your stack, an optional appendix once you delivered an increment. *HD09, HD12.*
 
 **DES-NNN (design decision)** — A decision that structures the sprint (components, data, interfaces,
 technologies), traced to requirements, in `docs/sprints/sprint-NN/design.md`. The Gate where you

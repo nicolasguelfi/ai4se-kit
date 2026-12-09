@@ -1,7 +1,7 @@
 # Deploying your mini-project on the course server
 
-You deploy CalcApp first, at your wave (day 5, sheet « Deploy CalcApp »). Then you deploy your own
-project the same way, on your own, with GSE-One and opencode.
+Deploying is optional: once you have delivered an increment, follow the appendix « Deploy your project »
+(end of hd12), on your own, with GSE-One and opencode. CalcApp is the fallback to learn the path.
 
 **Your project starts from one of the two course stacks.** Both are ready for this server: a tested
 `Dockerfile`, the right port, the database in `/data`. You need no deployment skill.

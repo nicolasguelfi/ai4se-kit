@@ -57,8 +57,8 @@ tested beats a big one that does not run at the demo. Cut scope early: extra ide
 to the backlog (`/gse-backlog`).
 
 ## 10. Deployment
-Wait for **your wave** — deployment is done in groups of 5 to avoid overloading the
-server, guided by the trainer. Use the application id given on the deployment sheet.
+Optional, once you have delivered an increment: follow the appendix « Deploy your project »
+at the end of hd12, and [deploying your mini-project](deploy-target.md). Ask the trainer for the course file.
 Any server error or credential question → raise your hand (never paste credentials
 anywhere, not even in the tutor window).
 
