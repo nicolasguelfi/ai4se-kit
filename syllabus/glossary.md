@@ -113,8 +113,8 @@ consequences, kept in `.gse/decisions.md`. *HD06.*
 **Deliver** — `/gse-deliver`: merge the reviewed work, tag a release, write release notes,
 clean up branches; it closes the sprint. *HD08, HD11.*
 
-**Demo tag** — `demo`: the git tag on the delivered commit you present in the gallery
-(day 6, 11:30; a tag, not a commit). *HD11, HD12.*
+**Demo tag** — `demo`: the git tag on the delivered commit you present in your demo
+(day 6, closure at 15:00; a tag, not a commit). *HD12.*
 
 **Deployment** — Making the app run on a server with a public address. In the course:
 a Dockerfile in the starter, guided waves of 5 learners. *HD09.*
@@ -161,9 +161,6 @@ Not to be confused with GSE-One's *sprint freeze*. *HD11.*
 **Full / Lightweight / Micro (modes)** — GSE-One's three ceremony levels. Full: the whole
 lifecycle (CalcApp and your mini-project). Lightweight: PLAN → REQS → PRODUCE → DELIVER (proposed for a small project; not used in the course). Micro:
 throw-away scripts (not used). Chosen at a Gate after `/gse-go`. *HD05, HD08.*
-
-**Gallery** — The day-6 demos: half of the room presents at their laptop (5-7 minutes,
-imposed structure), the other half visits with a 3-question grid; then swap. *HD12.*
 
 **Gate** — A decision the agent may not take for you: it shows options and consequences
 and waits. Before approving, ask: Do I understand it? What do I lose if it is wrong?
@@ -242,8 +239,8 @@ Both retouched the same spot — one gave the person two legs, the other three: 
 *conflict*, git cannot choose, you do. Often both versions are fine (a red shirt or a blue
 one): you pick one, or combine them. In GSE-One, a merge into `main` is a Gate. *HD04, HD08.*
 
-**Milestone** — A fixed time with a result you can check: the project card (day 4), plan
-and requirements validated, the day's sprints delivered (day 5, 15:15-16:15), your last sprint delivered (day 6, 11:30). *HD08, HD10.*
+**Milestone** — A fixed time with a result you can check: the project card (day 4), your
+current sprint delivered before the day review (day 5, 16:00), your last sprint delivered at the closure (day 6, 15:00). *HD08, HD10, HD12.*
 
 **Mini-project** — Your own small professional project (one user, one problem, 2-4
 requirements), framed on one page, run in Full mode in short sprints, delivered and demonstrated
@@ -253,7 +250,7 @@ on day 6. *HD08-HD12.*
 secret: stored by `opencode auth login`, never in a file, prompt or issue. *HD02.*
 
 **Monday-morning plan** — The first concrete thing you will do differently at work, when,
-and how you will know it worked. *HD12.*
+and how you will know it worked; one point of your final review. *HD12.*
 
 **Mutant test** — Deliberately break the code: if no test fails, your tests do not protect
 that behaviour. *HD03.*

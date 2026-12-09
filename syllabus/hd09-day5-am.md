@@ -28,7 +28,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:05 deployment (the last new cycle of the course) · 09:45 short sprints: your trainer's advice, the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4 · 15:15 the trainer validates your plan and requirements, one by one; 16:15 deliver your current sprint · 16:30 save the day (`/gse-pause`, push), then the debrief of your sprints and of the deployment.
+**Today.** 09:05 deployment (the last new cycle of the course) · 09:45 your sprints of 3 points: your trainer's advice, the plan, then the requirements on two models · 11:00 the sprint goes on; deployment waves 1 and 2 · 13:15 waves 3 and 4; your sprints go on, at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each.
 
 **Back to your project** (09:35, first step of the sprint session). Yesterday you framed it and started it in Full mode. Pick it up where you stopped:
 
@@ -113,7 +113,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 ### Key ideas
 
-**Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint about 3 complexity points (one to two hours), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push, then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. Milestones: day 5, 15:15-16:15 plan and requirements validated, your current sprint delivered at 16:15 · day 6 11:30 your last sprint delivered · 12:00 freeze.
+**Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint 3 complexity points (one to two hours; set once in `.gse/config.yaml`, the default is 10), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push, then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. No common milestone: each learner goes at their own pace. Day 5: your current sprint delivered and pushed before the day review (16:00) · day 6: your last sprint delivered at the closure (15:00), then the freeze.
 
 **From one sprint to the next: one list of requirements.** Your requirements are carried over from sprint to sprint: the latest `docs/sprints/sprint-NN/reqs.md` always holds all of them, so you never rewrite the earlier ones. At the end of a sprint, the capitalisation prepares the next sprint's folder (requirements, design overview, test strategy) and writes an alignment report, `alignment.md`: does every requirement still have its test? When you open the next sprint, the plan shows that report in a few lines and proposes again every task the last sprint did not deliver. In a later sprint, say what you need, e.g. "Users must also be able to sort the list by date." (You can also type /gse-reqs directly.) Before writing a requirement, the agent looks for one of the same feature and proposes, in the approval Gate, to add a new one, modify the existing one, or replace it — a replaced requirement is retired, kept but no longer active. Asking for a new requirement right after a delivery first offers « Start next sprint now »: the delivered sprint is closed.
 
@@ -139,21 +139,21 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 
 **Steps:**
 
-1. Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).
+1. Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in .gse/config.yaml. » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).
 2. First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.
 3. Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.
 4. At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.
-5. `/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`), then open the next sprint.
-6. Day 5, late afternoon: show your plan, requirements and deliveries to the trainer, one by one. When the trainer calls it, deliver your current sprint; then `/gse-pause` and push.
-7. Day 6 morning: the next sprints; the last one holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).
+5. `/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`): your trainer reads your project and can leave advice, which you see when you open a later sprint. Then open the next sprint, at your own pace.
+6. Day 5, before the day review: deliver your current sprint (an unfinished task: « Deliver partial »), then `/gse-pause` and push. Then your day review: about 7 minutes, 4 or 5 questions of the slide « Your Day Review ».
+7. Day 6: the same rhythm until the closure; the last sprint holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).
 
-**Done when:** End of day 5: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. Day 6, late morning: your last sprint delivered on `main`.
+**Done when:** Every sprint delivered on `main` and pushed. End of day 5: your day review given. Day 6, at the closure: your last sprint delivered on `main`.
 
-**Mid-point:** Day 5, end of the morning — the plan is validated and the requirements are written.
+**Mid-point:** Day 5, the day review — what works, what is still open, your first sprint of day 6.
 
 **If stuck:** Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add "$PWD"`) → your orientation page, "When the agent drifts" → raise your hand. No recovery tag: the project is yours.
 
-**Debrief:** End of day 5: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?
+**Debrief:** Your day review (day 5) and your final review (day 6): how many sprints did you deliver? Which advice did you accept, keep or decline, and why?
 
 ### Exercise — Compare Two Models (about an hour, with the plan)
 
@@ -181,7 +181,7 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 - Running model B in your own project instead of the copy → it overwrites model A's requirements; keep the copy for B.
 - Judging the models on style or length → count testable requirements and forgotten qualities instead.
 - A new requirement that repeats an existing one → when the agent proposes « modify » or « replace », check the existing requirement before choosing « add ».
-- Waiting for the trainer's validation without working → keep producing; the validation comes to you between 15:15 and 16:30.
+- Forgetting the budget → GSE-One plans sprints of 10 points; set it to 3 once, before your first sprint.
 
 ### Links
 

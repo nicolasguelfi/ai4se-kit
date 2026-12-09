@@ -1,102 +1,123 @@
-# HD12 — Day 6 afternoon: gallery demos, lessons learned, closing
+# HD12 — Day 6 afternoon: closure, demo and final review, closing
 
 *AI for Software Engineering (AI4SE), edition 2 — Friday 11 December 2026, 13:45-17:00.*
 *Content licensed CC BY 4.0. Slide deck: "GSE-One — Generative SE Methods", day 6 afternoon.*
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 13:45 | 15 | Prepare your demo; the trainer checks the final repositories |
-| 14:00 | 45 | PRACTICE-28 Gallery, rotation 1 |
-| 14:45 | 45 | Gallery, rotation 2 |
-| 15:30 | 15 | Break |
-| 15:45 | 30 | PRACTICE-29 — Lessons learned, in groups (keep, change, drop) |
-| 16:15 | 20 | Your Monday-morning plan |
-| 16:35 | 15 | Final questionnaire |
-| 16:50 | 10 | Certificates, resources |
+| 13:45 | 15 | Your last sprint goes on |
+| 14:00 | 30 | The last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
+| 14:30 | 30 | PRACTICE-26 — Deliver, tag `demo`, push: the closure at 15:00 |
+| 15:00 | 90 | Your demo and final review, in plenary: each participant, about 11 minutes |
+| 16:30 | 15 | Open discussion: the training |
+| 16:45 | 15 | Evaluation questionnaire, then certificates and resources |
 
 ## Learning goals
 
 At the end of this half-day you can:
 
-1. Show your approach in 5 to 7 minutes: the problem, the product, one GSE-One moment, one lesson.
-2. Test someone else's project with a short grid, kindly and precisely.
-3. Say what you keep, change and drop from this week.
-4. Name the first concrete thing you will do differently at work, and how you will know it worked.
+1. Find the empty shells of your own app and state its known limits in the README.
+2. Say in one line each where your project stands on AI, personal data, licences and secrets.
+3. Show your app in about 6 minutes: the problem, the app live, one GSE-One moment.
+4. Review your own week: what you keep, change and drop, and the first thing you will do differently on Monday.
 
-## The gallery
+## Deliver, then freeze
 
 ### Key ideas
 
-**Two rotations.** 13:45 everyone prepares. 14:00, rotation 1: half A presents at their laptop, half B visits. 14:45, rotation 2: the roles swap. You give your demo again to each new group of visitors.
+**The last task of your last sprint** (from about 14:00), done through GSE-One like any task, on its task branch. An *empty shell* looks finished but does nothing — a button with no action, a function that raises `NotImplemented`, a `TODO`, fake data. Find them before your audience does: remove them, or list them as known limits. Then `/gse-deliver` delivers everything, README included.
 
-**Your 5-7 minutes, at your laptop:** the problem · the product, live · one GSE moment · one lesson · questions. The process is what is judged, not the size.
+**The closure (15:00)**: deliver, tag `demo`, push; then the **freeze** — no more change to the app's code. Once delivered, the sprint is closed: a limit found now is said in the demo and becomes the first task of the next sprint (`/gse-task` opens it — this is also how you keep developing after the course).
 
-**Visitors: 3 questions.**
+**README: your project card.** The last task of your sprint. What a reader sees first on GitHub:
 
-1. Does it solve the problem announced? Try it yourself.
-2. Can they show one requirement and the test that checks it?
-3. Which limit or risk would you point out?
+```markdown
+# <Project name>
+<One sentence: who it is for, which problem it solves.>
 
-One line of notes per project you visit. Kind and precise: the same grid will be used on your project.
+## Run it
+<the commands to install and start it>
 
-### Exercise — Gallery Demo (about 2 hours)
+## Live
+<the address — CalcApp's if this project is not deployed>
 
-*All topics*
+## Known limits
+- <what does not work yet; each empty shell you kept>
 
-**Goal:** Show your approach in 5 to 7 minutes, and test the projects of the others.
+## Ethics and compliance
+- AI: <does the app use AI? risk level under the AI Act; how users are told>
+- Personal data: <which, where, why, how long — or "none">
+- Licences: <this repository's licence; dependencies checked; any doubt>
+- Secrets: <.env never committed; history checked>
+```
+
+**Ethics and compliance, one line each** (recall: [hd01 § EU AI Act and rules for this week](hd01-day1-am.md#eu-ai-act-and-rules-for-this-week)). *AI Act* (Regulation (EU) 2024/1689): the risk level of what you build, and transparency — people must know they deal with an AI. *Personal data* (GDPR): keep the fewest; demo with made-up data. *Licences*: may you use your dependencies this way (`npm view react license`, `pip show requests`)? *Secrets*: never in git — `git log --all --oneline -- .env` prints nothing; a leaked key is revoked, not just deleted. « Not sure, because… » is a valid answer. These lines are one point of your final review.
+
+Saying your limits yourself is part of the delivery.
+
+### Exercise — Deliver, Then Freeze (about 30 minutes)
+
+*Code review, living documentation, delivery*
+
+**Goal:** A version you can present, honest about its limits.
 
 **Steps:**
 
-1. Before the first rotation, prepare: launch your app from the `demo` tag (`git switch --detach demo`); open the files you will show.
-2. Your 5-7 minutes, in this order: the problem (who, what) · the product, live · one GSE moment (a Gate you changed, a finding, a refusal) · one lesson · questions.
-3. Two rotations: half of the room presents at their laptop, the other half visits; then swap.
-4. As a visitor: try the product yourself, ask the 3 questions of the visitor grid, write one line per project.
+1. First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address — CalcApp's if not deployed, "Known limits", an "Ethics and compliance" section: AI in the app? Personal data, licences, secrets — one line each).
+2. When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
+3. Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, `git tag demo main`, `git push origin demo`.
+4. This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).
+5. A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.
 
-**Done when:** You presented during one rotation and visited during the other, with one line of notes per project visited.
+**Done when:** The tag `demo` is on GitHub, on the delivered commit, and its README shows the project card and the known limits.
 
-**Mid-point:** Swap roles.
+**Mid-point:** The delivery is on `main`, tagged `demo` and pushed; the freeze starts.
 
-**If stuck:** The app breaks during the demo? Show the requirements, the tests and the release notes instead: the process is what is judged.
+**If stuck:** A HIGH finding blocks the merge? Small: fix it now. Otherwise accept the risk at the Gate and list it in the known limits. Then your tutor window → raise your hand.
 
-**Debrief:** Which GSE moment did you see most often? Which project would you use tomorrow? (Taken up in the lessons learned.)
+**Debrief:** How many empty shells did you find? Which limit would you rather say yourself than have a visitor find? After the course: the delivered sprint is closed; `/gse-task` (or `/gse-plan`) opens the next one — new task branches, a new `/gse-deliver`.
 
 ### Frequent errors
 
-- A tour of every screen → show one path that solves the problem, then the GSE moment.
-- Demoing from an unfinished branch → `git switch --detach demo`, the version you froze.
-- Visitors who only watch → take the keyboard and try it; that is question 1.
+- Adding "one last feature" after 15:00 → it is the one that breaks the demo; write it in the backlog.
+- Writing the README after `/gse-deliver` → the sprint is closed; it would need a new sprint. Write it before the delivery, as the last task.
+- Forgetting to push the tag → `git push origin demo`; check the tag on GitHub.
+- `.env` found in the history → do not just delete the file: tell the trainer and revoke the key.
 
-## Lessons learned and Monday morning
+### Links
+
+GSE-One: `§ 3.7 — Quality` (`/gse-review` before delivery); `§ 10.4 — Merge Strategy (Gate Decision)`; `§ 10.6 — Safety and Recovery` (backup tags); `§ 9 — Guardrails`. Glossary: deliver, freeze, empty stub, known limits, tag, project card, AI Act, licence, secret, personal data.
+
+## Your demo and final review (15:00)
 
 ### Key ideas
 
-**Keep, change, drop.** A retrospective (Derby & Larsen, 2006) of the whole week: what helped (keep it), what hurt (change it), what was useless (drop it) — about the agent, the method and your own habits.
+**Each participant, about 11 minutes, in plenary:** a demo of about 6 minutes, a review of about 4 minutes, 1 minute to change screens. Run your app from the `demo` tag (`git switch --detach demo`), live address or laptop.
 
-**Your Monday-morning plan:** *On <day>, I will <one concrete action> on <project or team>. First step: <…>. I will know it worked when <something I can see>.* For example: a written plan before asking an agent for code; one branch per task, tests first; the 3-question grid before merging an AI suggestion; a README that states its limits. One action, small enough to start on Monday.
+**Your demo, in this order:**
 
-### Exercise — Lessons Learned and Monday Morning (about 50 minutes)
+1. The problem: who is the user, what is the problem?
+2. Your app, live, from the demo version.
+3. One GSE-One moment: a Gate you changed, a finding, a refusal.
 
-*All topics*
+**Your review: choose 4 or 5 points** (the ethics point and the Monday point are expected):
 
-**Goal:** What you keep, change or drop, and one first concrete step at work.
+- Your card and your result: what you delivered, what went to the backlog.
+- Your sprints: points planned and points delivered.
+- Your best moment and your worst moment with the AI.
+- Quality: your tests, what the review found, the empty parts you found.
+- Ethics and rules: AI in your app? Personal data, licences, secrets?
+- Your way of working: what you keep, change and drop (a plan before code, tests first, a branch per task, the Gate grid, a README with its limits…).
+- Monday morning: the first thing you will do differently at work — one concrete action, and how you will know it worked.
+- If the project went on: your next 3 tasks.
 
-**Steps:**
+Your app breaks during the demo? Show your requirements and your tests instead: the process is what is judged, not the size.
 
-1. Alone, 5 min: three notes — one thing to keep, one to change, one to drop (the agent, the method, your habits).
-2. At your table, 15 min: group the notes; choose the table's top keep, change and drop.
-3. One voice per table: 2 minutes for the room.
-4. Then, alone: your Monday-morning plan — the first thing you will do differently at work, when, and how you will know it worked.
-5. Tell it to your neighbour in one minute.
+## Open discussion: the training (16:30)
 
-**Done when:** Your table's keep / change / drop is reported, and your Monday-morning plan is in the tracking sheet.
+Laptops closed, 15 minutes. What helped you most this week? What was too fast, or too slow? What would you remove, and what would you add? GSE-One: what would you change in it? Who in your company should follow this training?
 
-**Mid-point:** The table lists are reported.
-
-**If stuck:** No idea for Monday? Pick one habit of this week: a plan before code, tests first, a branch per task, the Gate grid, a README that states its limits.
-
-**Debrief:** The trainer collects the table lists: they feed the next edition, like your issues labelled `ai4se-ed2`.
-
-## Final questionnaire
+## Evaluation questionnaire (16:45)
 
 *Link given in class.* 15 minutes, in the room: it is the main way this course improves. Anything else: a GitHub issue on `nicolasguelfi/gensem`, label `ai4se-ed2` (public: no key, client code or personal data).
 
@@ -112,4 +133,4 @@ Thank you — build with discipline.
 
 ## References
 
-Derby, Larsen (2006), *Agile Retrospectives: Making Good Teams Great*.
+Derby, Larsen (2006), *Agile Retrospectives: Making Good Teams Great*. · European Union (2016), *Regulation (EU) 2016/679 (General Data Protection Regulation)*. · European Union (2024), *Regulation (EU) 2024/1689 (Artificial Intelligence Act)*, amended by Regulation (EU) 2026/1744. · Meli, McNiece, Reaves (2019), *How Bad Can It Git?*, NDSS.

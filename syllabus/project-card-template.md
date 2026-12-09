@@ -44,4 +44,4 @@ Example: add two expenses, show the total 50.00, reload the page, show one GSE-O
 
 ## Milestones
 
-Card validated on day 4 · plan at 16:30 on day 5 · delivery at 11:30 on day 6.
+Card validated on day 4 · on days 5 and 6, sprints of 3 points, each delivered and pushed · day review at 16:00 on day 5 · last delivery at the closure, 15:00 on day 6.

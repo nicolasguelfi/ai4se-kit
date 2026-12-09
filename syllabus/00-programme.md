@@ -32,7 +32,7 @@ of your own, deployed and demonstrated.
 | Day 2 → | **Use git as your safety net** | commit, branch, compare, go back to a known-good tag |
 | Days 3-4 | **Run a structured AI-assisted lifecycle with GSE-One** | requirements → plan → build → review → deliver, on CalcApp |
 | Day 4 | **Measure quality instead of trusting the agent's word** | lint, tests and CI give a green/red signal you can check |
-| Days 5-6 | **Ship and present a mini-project** | scope, milestones, deployment, gallery demo |
+| Days 5-6 | **Ship and present a mini-project** | scope, short sprints, deployment, demo and final review |
 
 These are abilities, not topics. The concepts (agent loop, plan, permissions, context
 files) are the same in every coding agent: what you learn with opencode transfers.
@@ -429,7 +429,7 @@ run short sprints on your own project in Full mode, with your trainer's advice; 
 - Dockerfile = the recipe of the image (the CalcApp starter ships a tested one; GSE-One writes one only if it is missing).
 - Configuration in environment variables; secrets never in git (`.env` ignored, `.env.example` committed); a leaked key is revoked.
 - Build log vs runtime log; health check; healthy is not the right version; roll back first, debug after.
-- Full-mode sprint, the CalcApp cycle; about 3 points per sprint, which may deliver only some artefacts (the first: often the plan and the requirements), opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
+- Full-mode sprint, the CalcApp cycle; 3 points per sprint (set once in `.gse/config.yaml`, the default is 10), which may deliver only some artefacts (the first: often the plan and the requirements), opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push; extra ideas in the backlog.
 - Advisor tickets (`gse-advisor` issues) decided when each sprint opens: accept, keep for later, or decline with a reason.
 - Two models, one grid: number of requirements, testability, forgotten non-functional requirement, questions asked, cost — the structure, not the words.
 
@@ -450,31 +450,31 @@ your comparison grid; CalcApp online (wave of the morning or of the afternoon).
 
 ---
 
-## HD10 — Day 5 afternoon (Thu 10/12): your sprints go on; milestone, delivery at 16:15
+## HD10 — Day 5 afternoon (Thu 10/12): your sprints go on; your day review
 
 **Timing.** 13:15-17:00 (break 15:00-15:15).
 
 | Time | Session |
 |---|---|
-| 13:15 | The sprint goes on; deployment waves 3 (13:15) and 4 (14:00) |
-| 15:15 | Sprints; **milestone**: the trainer validates plans and requirements, one by one |
-| 16:15 | Deliver your current sprint (`/gse-deliver`; « Deliver partial » for an unfinished task) |
-| 16:30 | Save the day: `/gse-pause`, then `git push --all origin` |
-| 16:40 | Debrief, laptops closed: your sprints and the milestone; the deployment (what got stuck, which log you read) |
+| 13:15 | Your sprints go on, at your own pace (3 points, deliver, push); deployment waves 3 (13:15) and 4 (14:00) |
+| 15:15 | Your sprints go on |
+| 15:50 | Deliver your current sprint (`/gse-deliver`; « Deliver partial » for an unfinished task), then save the day: `/gse-pause`, `git push --all origin` |
+| 16:00 | **Your day review**: each participant, about 7 minutes, 4 or 5 questions of your choice |
 
-**Goals.** A validated plan and validated requirements, every sprint of the day delivered on `main` by 16:15, and
-everything that did not fit moved to the backlog.
+**Goals.** Keep a steady rhythm on your own project — 3 points, deliver, push — with everything that does not fit
+in the backlog; deliver and save your day; tell what works, what is open and what the AI got wrong.
 
 **Key notions.**
-- Milestone check: about 3 points per sprint; each task traced to a requirement; 2-5 requirements with Given / When / Then acceptance criteria; one measurable non-functional requirement; out of scope in the backlog.
+- Your rhythm, not a common milestone: each sprint 3 points, then `/gse-deliver` and a push; the next one at your own pace.
 - Each task on its own branch; `/gse-tests` writes the test strategy, PRODUCE runs the tests, `/gse-review` reads the result.
-- Cut scope early: "delivered at 16:15? If not, cut now." An unfinished task: « Deliver partial », the next `/gse-plan` offers it again.
-- The trainer reads the pushed projects and may leave advice for your next sprint.
+- An unfinished task: « Deliver partial », the next `/gse-plan` offers it again.
+- The trainer reads the pushed projects and may leave advice (`gse-advisor` issues) for a later sprint.
+- Day review: your project (what works, sprints and points, a test, what is open, tomorrow) and you and the AI (a proposal accepted or changed, an advice, a mistake of the AI, what took time, the cost).
 
-**Activities.** `/gse-produce` task by task; milestone validation with the trainer between
-15:15 and 16:15; `/gse-deliver` of your current sprint at 16:15; save the day at 16:30; debrief at 16:40.
+**Activities.** `/gse-produce` task by task, sprint after sprint; `/gse-deliver` of your current sprint and save the day
+at 15:50; your day review from 16:00.
 
-**Artefacts produced.** Validated `reqs.md` and plan; the day's sprints on `main`, each with its version tag; pushed repository.
+**Artefacts produced.** The day's sprints on `main`, each with its version tag; pushed repository.
 
 **Commands met.** `/gse-tests` · `/gse-produce` · `/gse-review` · `/gse-fix` · `/gse-status` · `/gse-backlog` · `/gse-deliver` · `/gse-compound` · `/gse-pause` · `git push --all origin`.
 
@@ -485,73 +485,67 @@ everything that did not fit moved to the backlog.
 
 ---
 
-## HD11 — Day 6 morning (Fri 11/12): finish, deliver, freeze; audit your project
+## HD11 — Day 6 morning (Fri 11/12): your last sprints
 
 **Timing.** 09:00-12:45 (break 10:30-10:45). Lunch 12:45-13:45.
 
 | Time | Session |
 |---|---|
 | 09:00 | Agenda, then the session opens: back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) |
-| 09:15 | Your last sprints: `/gse-plan --strategic` with your trainer's advice; from 11:00, the last task: hunt the empty shells, README project card and known limits |
-| 11:30 | **PRACTICE-26 — Deliver, then freeze** (`/gse-deliver`), tag `demo`; **freeze** at 12:00: rehearse your demo |
-| 12:15 | **PRACTICE-27 — Audit your project** (the AI Act and practical rules, applied): AI Act, licences, secrets, personal data |
+| 09:15 | Your last sprints, at your own pace: 3 points, deliver, push |
+| 10:45 | Your last sprints go on |
 
-**Goals.** Deliver something that really works; say honestly what is real and what is a
-placeholder; look at your own project through law, licences, security and data.
+**Goals.** Open each sprint with your trainer's advice; finish rather than start, so that your last sprint is
+delivered at the closure (15:00).
 
 **Key notions.**
+- Each sprint opens with `/gse-plan --strategic`: your trainer's advice, the tasks not delivered, then 3 points.
 - Delivery after `/gse-review`: a HIGH finding stops the merge until you decide.
-- Each sprint opens with `/gse-plan --strategic`: your trainer's advice, the tasks not delivered, then about 3 points.
-- README = last task of your last sprint (from 11:00), through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
-- Freeze: after 12:00 no more change to the app's code (only the README and the audit of your project); rehearse the demo. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
-- README project card: pitch, how to run it, live address, known limits.
-- AI Act risk level and transparency; licences of your code and dependencies; no secret in the git history; personal data kept to the minimum.
+- Finish, do not start: what will not make it before the closure goes to the backlog.
 
-**Activities.** Your last sprints (each opened with your trainer's advice), the last task the stub hunt and the README; deliver; tag `demo`;
-freeze and rehearse; the four-point audit written as a README section "Ethics and compliance"
-(first task of a new sprint).
+**Activities.** Your last sprints, each opened with your trainer's advice and closed with a delivery and a push.
 
-**Artefacts produced.** Delivered mini-project on `main`; tag `demo` on GitHub; README with
-project card, known limits, and "Ethics and compliance".
+**Artefacts produced.** The morning's sprints on `main`, pushed.
 
-**Commands met.** `/gse-plan` · `/gse-status` · `/gse-deliver` · `/gse-task` · `git grep` · `git tag demo main` ·
-`git push origin demo` · `git log --all --oneline -- .env` · `npm view react license` / `pip show requests`.
+**Commands met.** `/gse-resume` · `/gse-plan` · `/gse-status` · `/gse-backlog` · `/gse-produce` · `/gse-review` · `/gse-deliver`.
 
-**Recovery tag(s).** The delivery of 11:30 and the tag `demo` are your demo fallback.
+**Recovery tag(s).** None for the mini-project; GSE-One backup tags `gse-backup/…` (see [recovery](recovery.md)).
 
 **Sheet.** [`hd11-day6-am.md`](hd11-day6-am.md).
 
 ---
 
-## HD12 — Day 6 afternoon (Fri 11/12): gallery demos, lessons learned, closing
+## HD12 — Day 6 afternoon (Fri 11/12): closure, demo and final review, closing
 
-**Timing.** 13:45-17:00 (break 15:30-15:45).
+**Timing.** 13:45-17:00.
 
 | Time | Session |
 |---|---|
-| 13:45 | Prepare your demo (PRACTICE-28 « Gallery Demo »); the trainer checks the final repositories |
-| 14:00 | **Gallery, rotation 1** — half of the group presents at their laptop, the other half visits |
-| 14:45 | **Gallery, rotation 2** — roles swap |
-| 15:45 | **PRACTICE-29 — Lessons learned** in groups: keep, change, drop |
-| 16:15 | Your "Monday morning" plan |
-| 16:35 | Final questionnaire (link given in class) |
-| 16:50 | Certificates, resources |
+| 13:45 | Your last sprint goes on |
+| 14:00 | The last task: hunt the empty shells, README project card with known limits and « Ethics and compliance » |
+| 14:30 | **PRACTICE-26 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push — **closure** at 15:00, then no more change |
+| 15:00 | **Your demo and final review**, in plenary: each participant, about 11 minutes |
+| 16:30 | Open discussion: the training |
+| 16:45 | Evaluation questionnaire (link given in class), then certificates and resources |
 
-**Goals.** Show what you built and how; test the projects of others; leave with a concrete
-plan for using AI agents with discipline at work.
+**Goals.** Deliver something that really works and say honestly what is real and what is a placeholder; show it;
+look back on your week and leave with one concrete step for Monday.
 
 **Key notions.**
-- Demo in 5-7 minutes with an imposed structure: the problem, the product live, one GSE-One moment, one lesson, questions.
-- Visitor grid: does it solve the problem (try it)? one requirement and its test? one limit or risk?
-- Lessons learned: what you keep, change, drop. "Monday morning": one action, when, first step, how you will know it worked.
+- README = last task of your last sprint, through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
+- README project card: pitch, how to run it, live address, known limits, and « Ethics and compliance » — one line each on AI (AI Act risk level and transparency), personal data, licences, secrets.
+- Closure: deliver, tag `demo`, push; then the freeze, no more change to the app's code. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
+- Demo (about 6 minutes): the problem, the app live, one GSE-One moment. Review (about 4 minutes): 4 or 5 points, including ethics and rules, keep / change / drop, and your Monday-morning action.
 
-**Activities.** Two gallery rotations; group lessons learned; individual plan; final
-questionnaire (the course's main feedback channel, together with the `ai4se-ed2` issues).
+**Activities.** The stub hunt and the README; deliver; tag `demo`; your demo and final review; open discussion;
+evaluation questionnaire (the course's main feedback channel, together with the `ai4se-ed2` issues).
 
-**Artefacts produced.** Your demo; your visitor notes; your "Monday morning" plan; certificate of attendance.
+**Artefacts produced.** Delivered mini-project on `main`; tag `demo` on GitHub; README with project card, known
+limits and « Ethics and compliance »; certificate of attendance.
 
-**Commands met.** `git switch --detach demo` (demo from the frozen version).
+**Commands met.** `/gse-deliver` · `/gse-task` · `git grep` · `git tag demo main` · `git push origin demo` ·
+`git log --all --oneline -- .env` · `git switch --detach demo` (demo from the frozen version).
 
-**Recovery tag(s).** Demo from your `demo` tag if the latest version misbehaves.
+**Recovery tag(s).** The tag `demo` is your demo fallback.
 
 **Sheet.** [`hd12-day6-pm.md`](hd12-day6-pm.md).
