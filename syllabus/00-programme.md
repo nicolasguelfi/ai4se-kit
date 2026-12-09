@@ -485,67 +485,67 @@ at 15:50; your day review from 16:00.
 
 ---
 
-## HD11 — Day 6 morning (Fri 11/12): your last sprints
+## HD11 — Day 6 until the closure (Fri 11/12): your last sprints, deliver, freeze
 
-**Timing.** 09:00-12:45 (break 10:30-10:45). Lunch 12:45-13:45.
+**Timing.** 09:00-15:00 (break 10:30-10:45). Lunch 12:45-13:45.
 
 | Time | Session |
 |---|---|
 | 09:00 | Agenda, then the session opens: back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) |
 | 09:15 | Your last sprints, at your own pace: 3 points, deliver, push |
 | 10:45 | Your last sprints go on |
+| 13:45 | Your last sprint goes on |
+| 14:00 | The last task: hunt the empty shells, README project card with known limits and « Ethics and compliance » |
+| 14:30 | **PRACTICE-26 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push — **closure** at 15:00, then no more change |
 
-**Goals.** Open each sprint with your trainer's advice; finish rather than start, so that your last sprint is
-delivered at the closure (15:00).
+**Goals.** Open each sprint with your trainer's advice; finish rather than start; deliver something that really
+works and say honestly what is real and what is a placeholder.
 
 **Key notions.**
 - Each sprint opens with `/gse-plan --strategic`: your trainer's advice, the tasks not delivered, then 3 points.
 - Delivery after `/gse-review`: a HIGH finding stops the merge until you decide.
-- Finish, do not start: what will not make it before the closure goes to the backlog.
+- README = last task of your last sprint, through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
+- README project card: pitch, how to run it, live address, known limits, and « Ethics and compliance » — one line each on AI (AI Act risk level and transparency), personal data, licences, secrets.
+- Closure: deliver, tag `demo`, push; then the freeze, no more change to the app's code. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
 
-**Activities.** Your last sprints, each opened with your trainer's advice and closed with a delivery and a push.
+**Activities.** Your last sprints, each opened with your trainer's advice and closed with a delivery and a push;
+the stub hunt and the README; deliver; tag `demo`.
 
-**Artefacts produced.** The morning's sprints on `main`, pushed.
+**Artefacts produced.** Delivered mini-project on `main`; tag `demo` on GitHub; README with project card, known
+limits and « Ethics and compliance ».
 
-**Commands met.** `/gse-resume` · `/gse-plan` · `/gse-status` · `/gse-backlog` · `/gse-produce` · `/gse-review` · `/gse-deliver`.
+**Commands met.** `/gse-resume` · `/gse-plan` · `/gse-status` · `/gse-backlog` · `/gse-produce` · `/gse-review` · `/gse-deliver` · `/gse-task` ·
+`git grep` · `git tag demo main` · `git push origin demo` · `git log --all --oneline -- .env`.
 
-**Recovery tag(s).** None for the mini-project; GSE-One backup tags `gse-backup/…` (see [recovery](recovery.md)).
+**Recovery tag(s).** None for the mini-project; GSE-One backup tags `gse-backup/…` (see [recovery](recovery.md)). After the closure, the tag `demo` is your demo fallback.
 
 **Sheet.** [`hd11-day6-am.md`](hd11-day6-am.md).
 
 ---
 
-## HD12 — Day 6 afternoon (Fri 11/12): closure, demo and final review, closing
+## HD12 — Day 6 afternoon (Fri 11/12): demo and final review, closing
 
-**Timing.** 13:45-17:00.
+**Timing.** 15:00-17:00.
 
 | Time | Session |
 |---|---|
-| 13:45 | Your last sprint goes on |
-| 14:00 | The last task: hunt the empty shells, README project card with known limits and « Ethics and compliance » |
-| 14:30 | **PRACTICE-26 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push — **closure** at 15:00, then no more change |
 | 15:00 | **Your demo and final review**, in plenary: each participant, about 11 minutes |
 | 16:30 | Open discussion: the training |
 | 16:45 | Evaluation questionnaire (link given in class), then certificates and resources |
 
-**Goals.** Deliver something that really works and say honestly what is real and what is a placeholder; show it;
-look back on your week and leave with one concrete step for Monday.
+**Goals.** Show what you built and how; look back on your week and leave with one concrete step for Monday.
 
 **Key notions.**
-- README = last task of your last sprint, through GSE-One. Empty shells: `NotImplemented`, `TODO`, buttons that do nothing.
-- README project card: pitch, how to run it, live address, known limits, and « Ethics and compliance » — one line each on AI (AI Act risk level and transparency), personal data, licences, secrets.
-- Closure: deliver, tag `demo`, push; then the freeze, no more change to the app's code. The delivered sprint is closed: `/gse-task` opens the next one (also after the course).
-- Demo (about 6 minutes): the problem, the app live, one GSE-One moment. Review (about 4 minutes): 4 or 5 points, including ethics and rules, keep / change / drop, and your Monday-morning action.
+- Demo (about 6 minutes): the problem, the app live from the `demo` tag, one GSE-One moment.
+- Review (about 4 minutes): 4 or 5 points, including ethics and rules, keep / change / drop, and your Monday-morning action.
 
-**Activities.** The stub hunt and the README; deliver; tag `demo`; your demo and final review; open discussion;
-evaluation questionnaire (the course's main feedback channel, together with the `ai4se-ed2` issues).
+**Activities.** Your demo and final review; open discussion; evaluation questionnaire (the course's main feedback
+channel, together with the `ai4se-ed2` issues).
 
-**Artefacts produced.** Delivered mini-project on `main`; tag `demo` on GitHub; README with project card, known
-limits and « Ethics and compliance »; certificate of attendance.
+**Artefacts produced.** Your demo; certificate of attendance.
 
-**Commands met.** `/gse-deliver` · `/gse-task` · `git grep` · `git tag demo main` · `git push origin demo` ·
-`git log --all --oneline -- .env` · `git switch --detach demo` (demo from the frozen version).
+**Commands met.** `git switch --detach demo` (demo from the frozen version).
 
-**Recovery tag(s).** The tag `demo` is your demo fallback.
+**Recovery tag(s).** Demo from your `demo` tag if the latest version misbehaves.
 
 **Sheet.** [`hd12-day6-pm.md`](hd12-day6-pm.md).
