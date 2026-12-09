@@ -44,7 +44,7 @@ GSE-One: `§ 14 — Standard Activity Groups (Lifecycle Phases)`; `§ 8 — Comp
 
 ### Key ideas
 
-**Everyone runs `/gse-deliver`**: the finished tasks go to `main` with a version tag. A task not finished: choose « Deliver partial » at the Gate — the next `/gse-plan` offers it again, tomorrow morning. Then save the day: `/gse-pause` (GSE-One commits its state and saves a checkpoint that `/gse-resume` reloads tomorrow), then in opencode: « Push every branch of this project to origin and show me the result. » (manual variant, in a second terminal: `cd ~/ai4se/miniproject && git push --all origin`). Your day review shows what is on GitHub. Tonight the trainer reads what you pushed and may leave advice for your first sprint of tomorrow.
+**Everyone runs `/gse-deliver`**: the finished tasks go to `main` with a version tag. A task not finished: choose « Deliver partial » at the Gate — the next `/gse-plan` offers it again, tomorrow morning. Then save the day: `/gse-pause` (GSE-One commits its state and saves a checkpoint that `/gse-resume` reloads tomorrow), then in opencode: « Push every branch of this project to "origin" and show me the result. » (manual variant, in a second terminal: `cd ~/ai4se/miniproject && git push --all origin`). Your day review shows what is on GitHub. Tonight the trainer reads what you pushed and may leave advice for your first sprint of tomorrow.
 
 ## Your day review (16:00)
 

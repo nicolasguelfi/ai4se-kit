@@ -228,8 +228,9 @@ def print_unmet(manifest: dict, target: Path, values: dict) -> int:
     print(f"Deployment contract of « {manifest.get('name')} » ({shown}) — not met yet:")
     for it in items:
         print(f"  - {it}")
-    print(f"Ask your agent: « Read STACK.md and the Dockerfile. Adapt my project so that this Dockerfile builds and "
-          f"runs it; change a contract value only in the Dockerfile ARG lines. Explain each change. » "
+    print(f"Ask your agent: « Read \"STACK.md\" and the \"Dockerfile\". Adapt my project so that this "
+          f"\"Dockerfile\" builds and runs it; change a contract value only in the \"ARG\" lines of the "
+          f"\"Dockerfile\". Explain each change. » "
           f"Then run « tutor stack {manifest.get('name')} --check » again.")
     return 1
 
