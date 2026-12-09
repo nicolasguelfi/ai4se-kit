@@ -67,6 +67,16 @@ Thank you — build with discipline.
 
 **Optional, once you have delivered an increment** of your project; the others keep sprinting. No fixed time. A project started from one of the two course stacks deploys with the stack's Dockerfile as it is ([deploying your mini-project](deploy-target.md)); CalcApp, whose Dockerfile is ready and tested, is the fallback to learn the path. A project that kept its own technology first adapts to a stack contract (hd09, « Existing project »). The theory was on day 5 in the morning (hd09, « Deployment »).
 
+### Existing project: adapt to a stack
+
+For a project you already had (Node/TypeScript: `ts`; Python: `py`), in its folder:
+
+1. `~/ai4se/ai4se-kit/tutor stack ts --adapt` (or `py --adapt`; Python code not in `app/`: add `--set APP_MODULE=<your package>`). It copies only the deployment files (Dockerfile, `.dockerignore`, `STACK.md`, missing `.gitignore` lines), never your code, and lists what is not met yet.
+2. In opencode: « Read STACK.md and the Dockerfile. Adapt my project so that this Dockerfile builds and runs it; change a contract value only in the Dockerfile ARG lines. Explain each change. »
+3. `~/ai4se/ai4se-kit/tutor stack ts --check` (or `py --check`) until it says « met ».
+
+« met »: your project deploys like the others, with the steps below.
+
 ### How we deploy in this course
 
 - **Your repository.** Your own CalcApp repository becomes `origin` (`mine` until now; the starter becomes `starter`). Push `main`: the server builds what is on GitHub, not what is on your laptop.
