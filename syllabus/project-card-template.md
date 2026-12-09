@@ -33,9 +33,10 @@ Example: is the total for this month or for all time?
 
 ## Technology
 
-A technology that you can run and deploy by day 6: one container, ARM64, 512 MB
-(rules: ~/ai4se/ai4se-kit/syllabus/deploy-target.md), or your own Dockerfile.
-Example: React + Vite + TypeScript.
+One of the two course stacks — TypeScript: Vite + React + Node/Express + SQLite; Python: FastAPI + SQLite
+(guides: ~/ai4se/ai4se-kit/starters/webapp-ts/STACK.md and ~/ai4se/ai4se-kit/starters/webapp-py/STACK.md) —
+or, for a project you already had, its own technology.
+Example: TypeScript course stack.
 
 ## Demo
 
@@ -44,4 +45,4 @@ Example: add two expenses, show the total 50.00, reload the page, show one GSE-O
 
 ## Milestones
 
-Card validated on day 4 · on days 5 and 6, sprints of 3 points, each delivered and pushed · day review at 16:00 on day 5 · last delivery at the closure, 15:00 on day 6.
+Card ready on day 5 before your stack · on days 5 and 6, sprints of 3 points, each delivered and pushed · day review at the end of day 5 · last delivery at the closure of day 6.
