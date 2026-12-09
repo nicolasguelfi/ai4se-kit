@@ -69,7 +69,7 @@ The course promises six **abilities** you can check at the end of day 6 — not 
 | 2 → | Use git as your safety net | commit, branch, compare, go back to a known-good tag |
 | 3-4 | Run a structured AI-assisted lifecycle with GSE-One | requirements → plan → build → review → deliver, on CalcApp |
 | 4 | Measure quality instead of trusting the agent's word | lint, tests and CI give a green/red signal you can check |
-| 5-6 | Ship and present a mini-project | scope, milestones, deployment, gallery demo |
+| 5-6 | Ship and present a mini-project | scope, short sprints, deployment, demo and final review |
 
 **Cursor vs opencode.** The published programme mentions Cursor. This edition uses **opencode**: open source, provider-agnostic, in the terminal. The concepts (agent loop, plan, permissions, context files) are the same in every coding agent, so the skills transfer.
 

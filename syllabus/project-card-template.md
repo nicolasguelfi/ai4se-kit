@@ -39,7 +39,7 @@ Example: React + Vite + TypeScript.
 
 ## Demo
 
-What you show in 5 to 7 minutes.
+What you show in about 6 minutes.
 Example: add two expenses, show the total 50.00, reload the page, show one GSE-One Gate, tell one lesson.
 
 ## Milestones
