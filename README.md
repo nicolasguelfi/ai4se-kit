@@ -26,6 +26,7 @@ It contains:
 | Update the kit (start of each half-day) | `~/ai4se/ai4se-kit/tutor update` |
 | Show versions (kit, GSE-One clone, opencode) | `~/ai4se/ai4se-kit/tutor version` |
 | List your opencode sessions (all projects), or print one | `~/ai4se/ai4se-kit/tutor history`, then `~/ai4se/ai4se-kit/tutor history ses_…` |
+| Start your mini-project from a course stack (in your project folder; `tutor stack` lists them) | `~/ai4se/ai4se-kit/tutor stack ts` or `~/ai4se/ai4se-kit/tutor stack py` |
 | Give your deployed app a durable `/data` folder (in your project, after `/gse-deploy`) | `~/ai4se/ai4se-kit/tutor data` |
 | Check the machine | `sh ~/ai4se/ai4se-kit/check-learner.sh` (from your project folder) |
 

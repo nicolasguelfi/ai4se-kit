@@ -10,13 +10,14 @@
 #   ~/ai4se/ai4se-kit/tutor history       list every opencode session (all projects), newest first
 #   ~/ai4se/ai4se-kit/tutor history ses_… print one session's transcript (JSON)
 #   ~/ai4se/ai4se-kit/tutor data          in your deployed project: give your app a durable /data folder
+#   ~/ai4se/ai4se-kit/tutor stack         list the course stacks; « tutor stack ts » installs one in the current folder
 #
 # Files (outside the kit, never committed):
 #   ~/.config/ai4se/tutor-paths        one folder per line, '#' = comment (default: the course folder)
 #   ~/.config/ai4se/tutor-model        optional: provider/model for the tutor (else kit default)
 #   ~/.config/ai4se/tutor-opencode.json  generated at each launch (do not edit)
 #   ~/.config/ai4se/tutor-context.md     generated at each launch (do not edit)
-# POSIX sh; needs only git and opencode (no jq, python or node); « tutor data » runs tools/data_mount.py (python3).
+# POSIX sh; needs only git and opencode (no jq, python or node); « tutor data » and « tutor stack » run tools/*.py (python3).
 
 set -eu
 
@@ -336,8 +337,9 @@ case "${1:-}" in
   update)  cmd_update ;;
   version|--version) cmd_version ;;
   history) shift; cmd_history "$@" ;;
+  stack)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/stack.py" "$@" ;;
   data)    shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/data_mount.py" "$@" ;;
   config)  generate; printf '%s\n' "$GEN_JSON" ;;
-  help|-h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;
+  help|-h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)       cmd_open "$@" ;;
 esac

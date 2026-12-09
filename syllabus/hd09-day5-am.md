@@ -60,6 +60,7 @@ COPY . .
 RUN npm run test:run && npm run build
 # stage 2: run
 FROM nginx:1.28-alpine
+COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 3000
 HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/
@@ -114,6 +115,28 @@ GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~
 ### Key ideas
 
 **Each sprint, in Full mode — the cycle you ran on CalcApp:** plan (`/gse-plan`) → requirements (`/gse-reqs`) → design if needed (`/gse-design`) → tests (`/gse-tests`) → production (`/gse-produce`) → review (`/gse-review`) → fix if needed (`/gse-fix`) → delivery (`/gse-deliver`) → capitalisation (`/gse-compound`). A short sprint may deliver only some artefacts: the first one often delivers only the plan and the requirements. Each sprint 3 complexity points (one to two hours; set once in `.gse/config.yaml`, the default is 10), opened by `/gse-plan --strategic` and closed by `/gse-deliver` and a push, then the next one — often 4 to 8 sprints in all; every extra idea goes to `/gse-backlog`. The 3-question grid at every Gate; push before each break and every evening. No common milestone: each learner goes at their own pace. Day 5: your current sprint delivered and pushed before the day review (16:00) · day 6: your last sprint delivered at the closure (15:00), then the freeze.
+
+**Start from your stack** (first sprint, before any code). Your project uses one of the two course stacks, ready for the course server ([deploying your mini-project](deploy-target.md)). In your project folder:
+
+```bash
+cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor update && ~/ai4se/ai4se-kit/tutor stack
+```
+
+Then one of the two — TypeScript:
+
+```bash
+~/ai4se/ai4se-kit/tutor stack ts && npm install && npm run test:run
+```
+
+or Python:
+
+```bash
+~/ai4se/ai4se-kit/tutor stack py && uv sync && uv run pytest
+```
+
+Then save it: `git add . && git commit -m "chore: start from the course stack" && git push origin main`.
+
+It never overwrites your files and never touches `docs/`, `.gse/`, `.opencode/` or `AGENTS.md`. Then, in opencode: « Read STACK.md and follow it for every change. »
 
 **From one sprint to the next: one list of requirements.** Your requirements are carried over from sprint to sprint: the latest `docs/sprints/sprint-NN/reqs.md` always holds all of them, so you never rewrite the earlier ones. At the end of a sprint, the capitalisation prepares the next sprint's folder (requirements, design overview, test strategy) and writes an alignment report, `alignment.md`: does every requirement still have its test? When you open the next sprint, the plan shows that report in a few lines and proposes again every task the last sprint did not deliver. In a later sprint, say what you need, e.g. "Users must also be able to sort the list by date." (You can also type /gse-reqs directly.) Before writing a requirement, the agent looks for one of the same feature and proposes, in the approval Gate, to add a new one, modify the existing one, or replace it — a replaced requirement is retired, kept but no longer active. Asking for a new requirement right after a delivery first offers « Start next sprint now »: the delivered sprint is closed.
 
@@ -207,9 +230,9 @@ Waves of 5 learners deploy CalcApp with the trainer, at the deployment table, wh
 4. Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.
 5. `/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?
 6. Write your address in the tracking sheet.
-7. Your own project, on your own, when it builds on your laptop: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in `docs/deploy-target.md`: one container, ARM64, 512 MB.
+7. Your own project, on your own, when it builds on your laptop: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.
 8. Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.
-9. In opencode: `/gse-deploy` (« Training mode detected », no role question). No Dockerfile? GSE-One proposes one and shows it: read it before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first successful deployment.
+9. In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, as it is. After the first successful deployment, run `~/ai4se/ai4se-kit/tutor data` once: your app's database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the page: right after a deployment, the old version still answers.
 10. It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. It works? Write its address as « Live » in the tracking sheet and in your README.
 
 **The trainer:**

@@ -1,0 +1,49 @@
+{
+  "name": "py",
+  "label": "Python — FastAPI pages (Jinja2) and JSON API, SQLite (sqlite3)",
+  "requires": {
+    "uv": ">=0.4.0"
+  },
+  "upgrade": {
+    "uv": [
+      "Linux and macOS: curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "Windows: powershell -c \"irm https://astral.sh/uv/install.ps1 | iex\"",
+      "Then open a new terminal and check: uv --version"
+    ]
+  },
+  "port_default": 8000,
+  "data_dir_env": "DATA_DIR",
+  "db_file_env": "DB_FILE",
+  "commands": {
+    "install": "uv sync",
+    "test": "uv run pytest",
+    "dev": "uv run python -m app --reload",
+    "start": "uv run python -m app"
+  },
+  "detect": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "contains": {
+      "pyproject.toml": [
+        "fastapi"
+      ]
+    }
+  },
+  "placeholder": "webapp-placeholder",
+  "templated": [
+    "Dockerfile",
+    "README.md",
+    "app/templates/base.html",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "guide": "STACK.md",
+  "skip": [
+    "stack.json"
+  ],
+  "merged": [
+    ".gitignore",
+    ".dockerignore"
+  ]
+}

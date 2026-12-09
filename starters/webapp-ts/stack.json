@@ -1,0 +1,51 @@
+{
+  "name": "ts",
+  "label": "TypeScript — Vite + React pages, Node (Express) server, SQLite (node:sqlite)",
+  "requires": {
+    "node": ">=22.13.0"
+  },
+  "port_default": 3000,
+  "data_dir_env": "DATA_DIR",
+  "db_file_env": "DB_FILE",
+  "commands": {
+    "install": "npm install",
+    "dev": "npm run dev",
+    "test": "npm run test:run",
+    "build": "npm run build",
+    "start": "npm start"
+  },
+  "detect": {
+    "files": [
+      "package.json"
+    ],
+    "contains": {
+      "package.json": [
+        "\"vite\"",
+        "\"express\""
+      ]
+    }
+  },
+  "templated": [
+    "Dockerfile",
+    "README.md",
+    "index.html",
+    "package-lock.json",
+    "package.json"
+  ],
+  "skip": [
+    "stack.json"
+  ],
+  "guide": "STACK.md",
+  "upgrade": {
+    "node": [
+      "Linux (Ubuntu, course VM): curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs",
+      "macOS (Homebrew): brew install node@22 && brew link --overwrite --force node@22",
+      "Windows: winget upgrade OpenJS.NodeJS.LTS",
+      "Then open a new terminal and check: node --version"
+    ]
+  },
+  "merged": [
+    ".gitignore",
+    ".dockerignore"
+  ]
+}
