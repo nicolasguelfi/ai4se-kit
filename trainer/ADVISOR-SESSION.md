@@ -21,6 +21,52 @@ open their next sprint (`/gse-plan`): accept into the sprint, keep in the pool, 
 4. **Measure before asserting**: every finding cites what you read (file and line, commit, `.gse/` field).
 5. **Keep names private**: the roster and the board hold names; never copy them into a ticket or a repository.
 
+## GSE-One reference
+
+Judge the method against GSE-One itself, not against general knowledge. The course version is the tag the kit
+pins (`GSE_TAG` in `setup-learner.sh`). Read it at that tag, after step 0:
+
+```bash
+TAG=$(sed -n 's/^GSE_TAG="\(.*\)"$/\1/p' "$KIT/setup-learner.sh")
+GSE="$(dirname "$KIT")/gensem"
+git -C "$GSE" fetch --quiet --depth 1 origin "refs/tags/$TAG:refs/tags/$TAG"
+git -C "$GSE" show "$TAG:gse-one-spec.md" | head -n 5
+```
+
+`$GSE` is the GSE-One clone that `tutor` keeps next to the kit. Without it, read the same files on GitHub:
+`https://raw.githubusercontent.com/nicolasguelfi/gensem/$TAG/gse-one-spec.md` and
+`https://raw.githubusercontent.com/nicolasguelfi/gensem/$TAG/gse-one/src/activities/plan.md` (same path for the
+other activities). The registry `~/.gse-one` points to an install, which holds no spec: do not use it here.
+
+What to use for method findings:
+
+- **Lifecycle, Full mode** — spec `§ 14 — Standard Activity Groups (Lifecycle Phases)`: COLLECT > ASSESS >
+  PLAN, then per sprint REQS > DESIGN (if needed) > TESTS > PRODUCE > REVIEW > FIX (only after HIGH or MEDIUM
+  findings) > DELIVER, then COMPOUND. Activities: `gse-one/src/activities/` `collect.md`, `assess.md`,
+  `plan.md`, `reqs.md`, `design.md`, `tests.md`, `produce.md`, `review.md`, `fix.md`, `deliver.md`, `compound.md`.
+- **Review findings** — `RVW-NNN`, severity HIGH / MEDIUM / LOW (spec `§ 6.5 — Test Review Layering`);
+  a HIGH finding needs a fix or a recorded decision before delivery.
+- **Test evidence** — spec `§ 6.3 — Test Execution and Evidence` and `§ 6.4 — Coverage Model`: a requirement
+  is covered when a test traces to it and that test ran; « tests declared but absent » is a method finding.
+- **Gates and decisions** — spec `§ P7 — Risk-Based Decision Classification` and `§ 11 — Decision Journal`:
+  a Gate choice, an override or an accepted risk is a `DEC-NNN` in `.gse/decisions.md`.
+- **Budget** — spec `§ 8 — Complexity Budget`.
+
+## Course rules the advice must respect
+
+Advice that breaks one of these rules is wrong for this course, even if it is good engineering:
+
+- Full mode (`.gse/config.yaml`).
+- Sprints of 3 complexity points, opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push.
+- The project uses one of the two course stacks (TypeScript or Python, `$KIT/starters/`), or a project the
+  learner already had, which keeps its technology.
+- Deployment follows `$KIT/syllabus/deploy-target.md`; deploying is optional.
+- The final demo lasts about 6 minutes: prefer advice that makes the demo work over new features.
+- The learner reads the advice when their next sprint opens: one ticket = one task of that sprint.
+
+Details: `$KIT/syllabus/hd09-day5-am.md` (day 5: sprints, card, stacks), `$KIT/syllabus/hd11-day6-am.md`
+(day 6: last sprints, delivery, freeze).
+
 ## Steps
 
 0. **Set the two paths in the terminal, once per terminal** — every command below uses them. The session file
@@ -37,10 +83,13 @@ open their next sprint (`/gse-plan`): accept into the sprint, keep in the pool, 
 1. **Refresh the board** — `python3 "$KIT/trainer/advisor.py" --roster "$ROSTER"` (fetches what was pushed,
    writes `advisor.html` next to the roster). Read its alerts. Ask the trainer which learner and project
    to inspect (QCM), or propose the rows that need attention first.
-2. **Inspect, read-only** — in the cache clone: `.gse/config.yaml` (mode), `.gse/plan.yaml` (sprint, steps
-   done and left), `.gse/backlog.yaml` (tasks, test evidence), `.gse/decisions.md`,
-   `docs/sprints/sprint-NN/` (reqs, design, review, release), the code and its tests on the sprint and
-   feature branches, the commit history (test commit before code? reviews before delivery?).
+2. **Inspect, read-only** — in the cache clone: `.gse/config.yaml` (mode), `.gse/status.yaml` (state,
+   health, budget), `.gse/profile.yaml` (the learner's level: adapt the wording), `.gse/plan.yaml` (sprint,
+   steps done and left), `.gse/backlog.yaml` (tasks, test evidence), `.gse/decisions.md`,
+   `.gse/sources.yaml`, `.gse/checkpoints/`, `.gse/deploy.json` (if deployed), `docs/intent.md`,
+   `docs/sprints/sprint-NN/` (reqs, design, test-strategy, review, release, alignment), the code and its
+   tests on the sprint and feature branches, the commit history (test commit before code? reviews before
+   delivery?). File names as in `gse-one/src/templates/MANIFEST.yaml` at `$TAG`.
 3. **Propose tickets** — at most three per project and per round, the most useful first. Two kinds:
    *product* (a bug, a missing test, a requirement not met) and *method* (a skipped review, tests
    declared but absent, decisions not recorded, a sprint too big). One ticket = one problem, small enough

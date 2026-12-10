@@ -82,7 +82,7 @@ python3 ~/ai4se/ai4se-kit/trainer/advisor_tickets.py session --roster ~/ai4se-ad
 ```
 
 This writes `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` in `~/ai4se-advisor/`: your agent reads there the
-procedure `trainer/ADVISOR-SESSION.md` (read-only, at most 3 tickets per project, your yes before each ticket).
+procedure `trainer/ADVISOR-SESSION.md` (read-only, at most 3 tickets per project, your yes before each ticket). The procedure also makes the agent read GSE-One at the course tag (spec and activities) and the course rules, so method advice follows GSE-One and the course.
 
 ## 3. During the course — at each break or half-day
 
