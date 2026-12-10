@@ -104,8 +104,7 @@ The **tutor window** is a second opencode session, opened in the kit folder, sep
    brew install gh
    ```
    ```bash
-   # then, every system
-   # GitHub.com, HTTPS, browser
+   # then, every system: GitHub.com, HTTPS, browser
    gh auth login
    git config --global user.name  "Your Name"
    git config --global user.email "you@example.com"

@@ -46,7 +46,7 @@ cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 # « have diverged »: expected
 cd calcapp && git switch -C main p3-start && git tag v0.1
-# README.md conflicts: keep the tag's (next line)
+# README.md conflicts: the line after it keeps the tag's
 git merge --no-edit origin/main
 git checkout --ours README.md && git add README.md && git commit --no-edit
 # every test green
@@ -64,7 +64,7 @@ Done when the last line shows every test passed. Your old CalcApp stays in ~/ai4
 ~/ai4se/ai4se-kit/tutor
 cd ~/ai4se/calcapp && git switch main
 git fetch origin
-# conflict on README.md? the next line keeps yours
+# conflict on README.md? the line after it keeps yours
 git merge --no-edit origin/main ||
   { git checkout --ours README.md && git add README.md && git commit --no-edit; }
 npm ci && npm run test:run

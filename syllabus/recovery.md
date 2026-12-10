@@ -64,7 +64,7 @@ cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p3
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 # « have diverged »: expected
 cd calcapp && git switch -C main p3-start && git tag v0.1
-# README.md conflicts: keep the tag's (next line)
+# README.md conflicts: the line after it keeps the tag's
 git merge --no-edit origin/main
 git checkout --ours README.md && git add README.md && git commit --no-edit
 npm ci && npm run test:run
