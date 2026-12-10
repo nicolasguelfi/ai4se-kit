@@ -66,6 +66,19 @@ python3 advisor_tickets.py list --roster ~/somewhere-private/roster.csv
 The clones of the board have their push URL disabled, so a session cannot push to a learner's repository
 even where you are an invited collaborator.
 
+## advisor_watch.sh — between two rounds
+
+Read-only: every minute it reads each roster repository with `git ls-remote` and prints one line per push or
+deleted branch, per repository newly shared with you by a roster learner, and per pending invitation (it never
+accepts one). Its state lives next to the roster (`watch/state/`), so a restart does not repeat old pushes.
+
+```bash
+bash ~/ai4se/ai4se-kit/trainer/advisor_watch.sh --roster ~/somewhere-private/roster.csv
+```
+
+Options: `--project LABEL` (only the rows with this project label), `--since YYYY-MM-DD` (only repositories
+created since that date), `--interval SECONDS`, `--state DIR`. Bash 3.2 or later (the macOS one works).
+
 ## Course VM template (Ubuntu)
 
 Scripts and guide (in French) to finalise the Ubuntu VM template before creating one

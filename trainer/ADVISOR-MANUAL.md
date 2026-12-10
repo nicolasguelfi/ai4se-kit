@@ -82,7 +82,9 @@ python3 ~/ai4se/ai4se-kit/trainer/advisor_tickets.py session --roster ~/ai4se-ad
 ```
 
 This writes `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` in `~/ai4se-advisor/`: your agent reads there the
-procedure `trainer/ADVISOR-SESSION.md` (read-only, at most 3 tickets per project, your yes before each ticket). The procedure also makes the agent read GSE-One at the course tag (spec and activities) and the course rules, so method advice follows GSE-One and the course.
+procedure `trainer/ADVISOR-SESSION.md` (read-only, at most 3 tickets per project, your yes before each ticket). The procedure also makes the agent read GSE-One at the course tag (spec and activities) and the course rules, so method advice follows GSE-One and the course. A learner who deliberately tries another lifecycle (Lightweight, Micro) is left free: the agent advises inside that mode.
+
+The agent keeps a private log, `advisor-log.md` next to the roster: each round's proposals, your answer word for word and your comments, each ticket created, the tickets kept for later, then the learners' decisions. When it shows several tickets at once, it uses a local board (an HTML file next to the roster, never published: it holds names), with a comment field per option and per question.
 
 ## 3. During the course — at each break or half-day
 
@@ -121,6 +123,20 @@ cd ~/ai4se-advisor && opencode
 Then simply tell it, for example: « Inspect v03's project (calcapp) and propose advisor tickets. »
 The agent reads the project without writing anything in it, shows you its proposals (problem, evidence, why
 it matters, suggestion) and waits for your choice. It creates only those you keep.
+
+It advises only when a project justifies it — a sprint just delivered or about to be planned, or a risk for the
+demo; otherwise it says it waits. It also clones each project into `~/ai4se-advisor/work/` (push disabled),
+runs its tests and starts the application, and compares what it measured with what `.gse/` declares (for
+example, tests declared but not on any pushed branch). Each board recalls the project's subject, where it
+stands, and screenshots once the application has screens.
+
+Between two rounds, a read-only watcher tells you about each push, each repository newly shared by a roster
+learner (to add to `roster.csv`) and each invitation waiting for you (it never accepts one). Run it in a second
+terminal and stop it with Ctrl-C:
+
+```bash
+bash ~/ai4se/ai4se-kit/trainer/advisor_watch.sh --roster ~/ai4se-advisor/roster.csv
+```
 
 **Good advice** (what the agent aims for): at most 3 per project and per round; one problem per ticket;
 precise evidence (file and line, commit, `.gse/` field); in English, the course language. Two kinds:
@@ -183,11 +199,12 @@ the next sprint).
 
 ## 7. Privacy and end of the course
 
-- `roster.csv` and `advisor.html` hold names: they stay in your private folder, never in a repository.
+- `roster.csv`, `advisor.html`, the boards and `advisor-log.md` hold names: they stay in your private folder,
+  never in a repository, never published.
 - Tickets are visible to anyone who can see the repository (public for CalcApp): no name, no grade, no personal
   judgement in them — only the technical or method problem.
-- The repository copies (`~/ai4se-advisor/.advisor-cache/`) have push disabled; delete that folder after the
-  course.
+- The repository copies (`~/ai4se-advisor/.advisor-cache/`, `~/ai4se-advisor/work/`) have push disabled;
+  delete them after the course, with the watcher's state (`~/ai4se-advisor/watch/`).
 
 Technical documentation: [`README.md`](README.md). Procedure followed by the agent:
 [`ADVISOR-SESSION.md`](ADVISOR-SESSION.md).
