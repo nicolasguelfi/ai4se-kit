@@ -144,7 +144,7 @@ Manual variant, in a second terminal (opencode stays open in the first one), in 
 
 1. In Teams, open the trainer's private message and the file (`.env.training` or `env-training.txt`); select all its text and copy it. Never save `.env.training` or `env-training.txt` in your project's folder.
 2. Go to your project folder: `cd ~/ai4se/miniproject` (or your project's folder).
-3. Check that git ignores `.env`: `git check-ignore .env` prints `.env` (otherwise `~/ai4se/ai4se-kit/tutor check` gives the fix).
+3. Make git ignore `.env` and both names of the course file: `for f in .env .env.training env-training.txt; do grep -qxF "$f" .gitignore 2>/dev/null || printf '\n%s\n' "$f" >> .gitignore; done`. Check: `git check-ignore .env .env.training env-training.txt` prints the three names. Then `git add .gitignore && git commit -m "chore: ignore .env and the course file"` (it says « nothing to commit » when they were already there).
 4. `nano .env`
 5. Paste. On the line `DEPLOY_USER=`, the value is `v` + your two-digit number in the tracking sheet, and nothing else (e.g. `DEPLOY_USER=v07`). Save: Ctrl+O, Enter, then Ctrl+X.
 6. Check: `git status` does not list `.env`; `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`.

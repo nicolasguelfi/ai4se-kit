@@ -29,9 +29,10 @@ server. Check my plan against it and tell me what to change. »
 1. **Your repository is public on GitHub.** The server downloads your code from GitHub and cannot read
    a private repository. Client code or anything confidential: do not deploy it, show it on your laptop.
    Change a private repository to public: `gh repo edit --visibility public --accept-visibility-change-consequences`
-2. **`.env` is ignored by git, before you copy it.** In your project folder:
-   `grep -qxF .env .gitignore 2>/dev/null || echo .env >> .gitignore`, then `git add .gitignore && git commit -m "chore: ignore .env"`.
-   Check: `git check-ignore .env` prints `.env`.
+2. **`.env` and the course file are ignored by git, before you paste it.** In your project folder:
+   `for f in .env .env.training env-training.txt; do grep -qxF "$f" .gitignore 2>/dev/null || printf '\n%s\n' "$f" >> .gitignore; done`,
+   then `git add .gitignore && git commit -m "chore: ignore .env and the course file"`.
+   Check: `git check-ignore .env .env.training env-training.txt` prints the three names.
 3. **Paste the course file into your project's `.env`** (hd12, « Receive the course file »): `nano .env`, paste,
    `DEPLOY_USER=v07` with your own number. `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`;
    `git status` must not list `.env`.
