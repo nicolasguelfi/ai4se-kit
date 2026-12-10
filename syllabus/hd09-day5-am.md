@@ -65,7 +65,9 @@ gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 
 Why: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue.
 
-**Your path to the first sprint** — everyone, in this order: « Back to your project » · « Invite your trainer » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
+**Check your project** — everyone, right after « Invite your trainer ». In opencode: « Run "~/ai4se/ai4se-kit/tutor check" in this project and show me what it printed. » Manual variant, in a second terminal, in your project folder: `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks git, the GitHub repository (public), `.env` kept out of git, your card, GSE-One, the label and the trainer's invitation, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again. A `LATER` line is checked once the lines above it are `OK`.
+
+**Your path to the first sprint** — everyone, in this order: « Back to your project » · « Invite your trainer » · « Check your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
 
 ## Deployment
 

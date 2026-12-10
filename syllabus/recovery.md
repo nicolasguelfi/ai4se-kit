@@ -188,6 +188,10 @@ This is the section « When the agent drifts » of your orientation page. Stop a
 You can ask your tutor window at any step: it reads your `git status`, `git log` and
 `.gse/` state and tells you which step fits.
 
+## Your project: something is missing (git, GitHub, .env, card, GSE-One, trainer)
+
+In your project folder: `~/ai4se/ai4se-kit/tutor check`. It changes nothing and prints one line per check: `OK`, or `TO DO` with the exact command that fixes it. Run each fix, then the check again, until the last line says `All OK.`
+
 ## Pushing CalcApp to your GitHub fails
 
 - `remote mine already exists` (you ran the commands twice): `git remote remove mine`, then run them again.
