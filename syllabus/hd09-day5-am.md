@@ -55,7 +55,17 @@ opencode
 
 Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add "$PROJECT"`, right after the `PROJECT=` line — so your tutor window can read it. `/gse-resume` should say: Full mode, stopped before `/gse-collect`.
 
-**Your path to the first sprint** — everyone, in this order: « Back to your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
+**Invite your trainer** — everyone, once per project. In opencode: « Let my trainer advise me on GitHub. In the GitHub repository of this project, run "gh label create gse-advisor --color 5319E7 --force", then invite "nicolasguelfi" as a collaborator with "gh api -X PUT repos/OWNER/NAME/collaborators/nicolasguelfi" (OWNER/NAME = this repository). Show me what each command printed. » Manual variant, in a second terminal, in your project folder:
+
+```bash
+r=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+gh label create gse-advisor --color 5319E7 --force
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
+```
+
+Why: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue.
+
+**Your path to the first sprint** — everyone, in this order: « Back to your project » · « Invite your trainer » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
 
 ## Deployment
 

@@ -67,9 +67,9 @@ address), `project` (optional), `url` (live application address, optional).
 
 **Access to the repositories.** Only a collaborator can put the `gse-advisor` label on an issue. CalcApp invites you
 from Phase 4 of hd06 (`gh api -X PUT repos/<login>/calcapp/collaborators/nicolasguelfi`, label created by the same block;
-a restart from a `pN-start` tag invites you again). A **private** mini-project must invite you too:
-GitHub → Settings → Collaborators → `nicolasguelfi` (sheet hd08 asks the learners to). Accept the invitations
-by e-mail, on github.com/notifications, or all at once:
+a restart from a `pN-start` tag invites you again). The mini-project (public) invites you on day 5, with the
+same label (hd09, « Invite your trainer »). Accept each invitation before leaving advice: by e-mail, on
+github.com/notifications, or all at once:
 
 ```sh
 for id in $(gh api user/repository_invitations -q '.[].id'); do gh api -X PATCH user/repository_invitations/$id; done
