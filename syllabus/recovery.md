@@ -15,7 +15,8 @@ cd ~/ai4se
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp-restart
 cd calcapp-restart
 git checkout -b mywork j2-part1
-git merge --no-edit origin/main   # j2-start and j2-part1 only: see below
+# j2-start and j2-part1 only: see below
+git merge --no-edit origin/main
 npm ci
 npm run test:run
 # first: /exit in opencode, Ctrl+C in the npm run dev terminal, then:
@@ -58,15 +59,19 @@ First close every terminal window (this also stops opencode and npm run dev), th
 
 ```sh
 # in a new terminal, every old one closed
-cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p3      # your stuck CalcApp, kept aside
+# your stuck CalcApp, kept aside
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p3
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
-cd calcapp && git switch -C main p3-start && git tag v0.1      # « have diverged »: expected
-git merge --no-edit origin/main      # README.md conflicts: keep the tag's (next line)
+# « have diverged »: expected
+cd calcapp && git switch -C main p3-start && git tag v0.1
+# README.md conflicts: keep the tag's (next line)
+git merge --no-edit origin/main
 git checkout --ours README.md && git add README.md && git commit --no-edit
 npm ci && npm run test:run
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p3 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+# your-login/calcapp
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
 # invites the trainer
 gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
@@ -76,13 +81,16 @@ gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 
 ```sh
 # in a new terminal, every old one closed
-cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p5      # your stuck CalcApp, kept aside
+# your stuck CalcApp, kept aside
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p5
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git switch -C main p5-start && npm ci && npm run test:run
-cp ../calcapp-before-p5/.gse/profile.yaml .gse/                     # your GSE-One profile
+# your GSE-One profile
+cp ../calcapp-before-p5/.gse/profile.yaml .gse/
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p5 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+# your-login/calcapp
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
 # invites the trainer
 gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
@@ -92,13 +100,16 @@ gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 
 ```sh
 # in a new terminal, every old one closed
-cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p6      # your stuck CalcApp, kept aside
+# your stuck CalcApp, kept aside
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p6
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git switch -C main p6-start && npm ci && npm run test:run
-cp ../calcapp-before-p6/.gse/profile.yaml .gse/                     # your GSE-One profile
+# your GSE-One profile
+cp ../calcapp-before-p6/.gse/profile.yaml .gse/
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p6 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+# your-login/calcapp
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
 # invites the trainer
 gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
@@ -108,14 +119,18 @@ gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 
 ```sh
 # in a new terminal, every old one closed
-cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p7      # your stuck CalcApp, kept aside
+# your stuck CalcApp, kept aside
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-before-p7
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
-cd calcapp && git switch -C main p7-start && git tag v0.1 && npm ci && npm run test:run   # v0.1: so delivery makes v0.2
-cp ../calcapp-before-p7/.gse/profile.yaml .gse/                     # your GSE-One profile
+# v0.1: so delivery makes v0.2
+cd calcapp && git switch -C main p7-start && git tag v0.1 && npm ci && npm run test:run
+# your GSE-One profile
+cp ../calcapp-before-p7/.gse/profile.yaml .gse/
 for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && gh repo rename calcapp-before-p7 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
-r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+# your-login/calcapp
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
 # invites the trainer
 gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
@@ -135,7 +150,8 @@ then recreate the sprint branches (`/gse-deliver` then merges the sprint into `m
 
 ```sh
 for t in $(git tag -l 'p7-branch/*'); do git branch -f "${t#p7-branch/}" "$t"; done
-git branch --list 'gse/*'          # the sprint branches are back
+# the sprint branches are back
+git branch --list 'gse/*'
 ```
 
 Then copy your profile (below) and run `/gse-go`: the tag carries no checkpoint, so `/gse-resume`

@@ -286,10 +286,13 @@ Run every command in it: do they all work? Add a **Why** section: 3 sentences on
 
 ```bash
 git switch mywork
-git merge fix/review          # + any finished feat/ branch not merged yet
-npm run test:run                # all green? if not, fix before tagging
+# + any finished feat/ branch not merged yet
+git merge fix/review
+# all green? if not, fix before tagging
+npm run test:run
 git tag v0.1
-git switch -C main mywork     # main = your v0.1 (it held only the starter)
+# main = your v0.1 (it held only the starter)
+git switch -C main mywork
 git log --oneline --graph --decorate -10
 ```
 

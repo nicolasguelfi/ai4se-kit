@@ -57,7 +57,8 @@ Yesterday: GenAI basics (what an LLM can and cannot do), VibeCoding vs VibeEngin
 ```bash
 cd ~/ai4se
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp-restart
-TAG=j2-start                  # the tag your half-day sheet names
+# the tag your half-day sheet names
+TAG=j2-start
 cd calcapp-restart && git checkout -b mywork "$TAG" && npm ci
 # first: /exit in opencode, Ctrl+C in the npm run dev terminal, then:
 cd ~/ai4se && test ! -e calcapp-old && mv calcapp calcapp-old && mv calcapp-restart calcapp
@@ -88,13 +89,20 @@ Coding without version control is a long game with no save button — and git ma
 **Seven commands for today:**
 
 ```bash
-git status                  # what changed? run it all the time
-git diff --stat             # how many lines, in which files? as expected?
-git diff                    # the exact lines: your review tool
-git add src/App.tsx         # stage what you have reviewed (one file, e.g.)
-git commit -m "feat: ..."   # snapshot with a message
-git log --oneline           # the timeline
-git restore src/App.tsx     # throw an unwanted change away (one file, e.g.)
+# what changed? run it all the time
+git status
+# how many lines, in which files? as expected?
+git diff --stat
+# the exact lines: your review tool
+git diff
+# stage what you have reviewed (one file, e.g.)
+git add src/App.tsx
+# snapshot with a message
+git commit -m "feat: ..."
+# the timeline
+git log --oneline
+# throw an unwanted change away (one file, e.g.)
+git restore src/App.tsx
 ```
 
 After the agent worked: never `git add .` without checking the diff.
@@ -117,8 +125,10 @@ After the agent worked: never `git add .` without checking the diff.
 ```bash
 git add -A && git commit -m "chore: checkpoint before refactor"
 # ... let the agent work ...
-git diff          # happy? test and commit.   not happy?
-git restore --staged --worktree .   # back to the checkpoint:
+# happy? test and commit.   not happy?
+git diff
+# back to the checkpoint:
+git restore --staged --worktree .
 #   every change since is lost (never-added files stay)
 ```
 
@@ -141,11 +151,13 @@ git restore --staged --worktree .   # back to the checkpoint:
 **Steps:**
 
 ```bash
-~/ai4se/ai4se-kit/tutor update   # first: today's notes; then reopen the tutor window
+# first: today's notes; then reopen the tutor window
+~/ai4se/ai4se-kit/tutor update
 cd ~/ai4se
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git checkout -b mywork j2-start && git merge origin/main && npm ci
-npm run test:run              # all green?
+# all green?
+npm run test:run
 git switch -c feat/hello
 # change one line of README.md, then:
 git status && git diff

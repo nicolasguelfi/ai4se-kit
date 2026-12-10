@@ -11,7 +11,8 @@ project, the rows that need attention first. It reads what is **pushed** to each
 and the state GSE-One keeps in `.gse/` — and nothing else. Nothing runs on the learners' machines.
 
 ```bash
-cp ~/ai4se/ai4se-kit/trainer/roster.example.csv ~/somewhere-private/roster.csv   # then fill it
+# then fill it
+cp ~/ai4se/ai4se-kit/trainer/roster.example.csv ~/somewhere-private/roster.csv
 python3 ~/ai4se/ai4se-kit/trainer/advisor.py --roster ~/somewhere-private/roster.csv
 open ~/somewhere-private/advisor.html
 ```
@@ -48,7 +49,8 @@ back on the issue (declined: closed; accepted: closed when the task is delivered
 
 ```bash
 python3 ~/ai4se/ai4se-kit/trainer/advisor_tickets.py session --roster ~/somewhere-private/roster.csv
-cd ~/somewhere-private && claude          # or opencode, codex, gemini: the session files work for any agent
+# or opencode, codex, gemini: the session files work for any agent
+cd ~/somewhere-private && claude
 ```
 
 The session files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, written next to the roster) point your coding agent
@@ -57,7 +59,8 @@ three tickets per project, ask you, and create only the ones you accept. By hand
 
 ```bash
 python3 advisor_tickets.py create --repo owner/calcapp --title "Reject titles made only of spaces" --body-file advice.md --dry-run
-python3 advisor_tickets.py list --roster ~/somewhere-private/roster.csv     # every ticket and the learner's decision
+# every ticket and the learner's decision
+python3 advisor_tickets.py list --roster ~/somewhere-private/roster.csv
 ```
 
 The clones of the board have their push URL disabled, so a session cannot push to a learner's repository

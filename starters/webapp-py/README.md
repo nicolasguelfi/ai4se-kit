@@ -5,9 +5,12 @@
 ## Run it
 
 ```bash
-uv sync                          # installs Python and the dependencies
-uv run pytest                    # the tests
-uv run python -m app --reload    # http://localhost:8000 — reloaded on each change
+# installs Python and the dependencies
+uv sync
+# the tests
+uv run pytest
+# http://localhost:8000 — reloaded on each change
+uv run python -m app --reload
 ```
 
 ## Live

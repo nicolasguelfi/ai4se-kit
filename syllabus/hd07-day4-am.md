@@ -30,8 +30,10 @@ You merged the quality kit of the starter on day 2 (`git merge origin/main`): ev
 
 ```bash
 cd ~/ai4se/calcapp
-ls .github/workflows        # ci.yml: the CI, merged from the starter on day 2
-npm run test:coverage       # the tests, then the coverage table
+# ci.yml: the CI, merged from the starter on day 2
+ls .github/workflows
+# the tests, then the coverage table
+npm run test:coverage
 ```
 
 *Or ask opencode:* "In my project ~/ai4se/calcapp, check that it has a continuous-integration workflow for GitHub and a script that measures test coverage; then run the tests with coverage and show me the coverage table."

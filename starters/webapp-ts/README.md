@@ -6,8 +6,10 @@
 
 ```bash
 npm install
-npm test          # the tests, in watch mode (npm run test:run: once)
-npm run dev       # http://localhost:3000 — the pages and the API, reloaded on each change
+# the tests, in watch mode (npm run test:run: once)
+npm test
+# http://localhost:3000 — the pages and the API, reloaded on each change
+npm run dev
 ```
 
 ## Live

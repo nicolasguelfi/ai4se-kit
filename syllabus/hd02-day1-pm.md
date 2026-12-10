@@ -68,9 +68,11 @@ The **tutor window** is a second opencode session, opened in the kit folder, sep
 2. **Node.js LTS** (~5 min) — needed tomorrow to run CalcApp (npm). Already ≥ 20? Skip.
    ```bash
    # Windows (WSL) | Ubuntu — nvm
-   sudo apt-get install -y libatomic1   # nvm's Node needs it on a minimal Ubuntu
+   # nvm's Node needs it on a minimal Ubuntu
+   sudo apt-get install -y libatomic1
    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
-   . "$HOME/.nvm/nvm.sh"                # load nvm in this terminal (no new terminal needed)
+   # load nvm in this terminal (no new terminal needed)
+   . "$HOME/.nvm/nvm.sh"
    nvm install --lts
    # macOS
    brew install node
@@ -103,7 +105,8 @@ The **tutor window** is a second opencode session, opened in the kit folder, sep
    ```
    ```bash
    # then, every system
-   gh auth login           # GitHub.com, HTTPS, browser
+   # GitHub.com, HTTPS, browser
+   gh auth login
    git config --global user.name  "Your Name"
    git config --global user.email "you@example.com"
    git config --global init.defaultBranch main

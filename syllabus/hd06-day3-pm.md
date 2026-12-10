@@ -41,12 +41,16 @@ cd ~/ai4se/gse-check && sh ~/ai4se/ai4se-kit/check-learner.sh
 3. Copy these lines into it, one after the other:
 
 ```bash
-cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2      # your old CalcApp, kept aside
+# your old CalcApp, kept aside
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
-cd calcapp && git switch -C main p3-start && git tag v0.1      # « have diverged »: expected
-git merge --no-edit origin/main      # README.md conflicts: keep the tag's (next line)
+# « have diverged »: expected
+cd calcapp && git switch -C main p3-start && git tag v0.1
+# README.md conflicts: keep the tag's (next line)
+git merge --no-edit origin/main
 git checkout --ours README.md && git add README.md && git commit --no-edit
-npm ci && npm run test:run           # every test green
+# every test green
+npm ci && npm run test:run
 ```
 
 Done when the last line shows every test passed. Your old CalcApp stays in ~/ai4se/calcapp-day2: nothing is deleted.
@@ -54,11 +58,14 @@ Done when the last line shows every test passed. Your old CalcApp stays in ~/ai4
 **Phase 3 — Update Tutor and Starter.** For everyone. After Phase 2 the merge prints « Already up to date »: normal.
 
 ```bash
-~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line
-~/ai4se/ai4se-kit/tutor          # in a second terminal: your tutor window
+# it prints a fix: line for GSE-One? run that line
+~/ai4se/ai4se-kit/tutor update
+# in a second terminal: your tutor window
+~/ai4se/ai4se-kit/tutor
 cd ~/ai4se/calcapp && git switch main
 git fetch origin
-git merge --no-edit origin/main ||       # conflict on README.md? the next line keeps yours
+# conflict on README.md? the next line keeps yours
+git merge --no-edit origin/main ||
   { git checkout --ours README.md && git add README.md && git commit --no-edit; }
 npm ci && npm run test:run
 ```
@@ -69,15 +76,18 @@ The merge brings the starter's last fix: the tests pass on Node 26, and the copi
 
 ```bash
 cd ~/ai4se/calcapp && git switch main
+# old calcapp kept as calcapp-day2
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \
-  && gh repo rename calcapp-day2 -R "$r" --yes   # old calcapp kept as calcapp-day2
+  && gh repo rename calcapp-day2 -R "$r" --yes
 gh repo create calcapp --public --source=. --remote=mine
-r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
+# your-login/calcapp
+r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
 # invites the trainer
 gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 git push mine --all && git push mine --tags
-gh repo view calcapp --json url -q .url      # your repository address
+# your repository address
+gh repo view calcapp --json url -q .url
 ```
 
 Done when the last line prints your address, https://github.com/your-login/calcapp. Push again before each break and every evening. The invitation gives the trainer your repository: as advisor, the trainer can then label the tickets that `/gse-plan` reads (`gse-advisor`). If a line fails, send the address to the trainer by a Teams direct message or an e-mail to nicolas.guelfi@ros.lu (with your GitHub account name). The repository is public: no key, no password. The `gh repo rename` line does nothing if you have no `calcapp` repository yet; otherwise your old one is kept, renamed `calcapp-day2`, and nothing is deleted. No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). Other push problems: [recovery](recovery.md) « Pushing CalcApp to your GitHub fails ».
@@ -88,8 +98,10 @@ Done when the last line prints your address, https://github.com/your-login/calca
 git switch -c chore/gse-one main
 curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh \
   | GSE_PLATFORM=opencode sh
-cat .gse/registry      # prints .opencode
-cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md   # your tracking sheet, days 3-4
+# prints .opencode
+cat .gse/registry
+# your tracking sheet, days 3-4
+cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md
 git add . && git commit -m "chore: install GSE-One"
 git switch main && git merge --no-ff --no-edit chore/gse-one
 ```
