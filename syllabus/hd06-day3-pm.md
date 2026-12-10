@@ -74,7 +74,8 @@ r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \
 gh repo create calcapp --public --source=. --remote=mine
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+# invites the trainer
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 git push mine --all && git push mine --tags
 gh repo view calcapp --json url -q .url      # your repository address
 ```

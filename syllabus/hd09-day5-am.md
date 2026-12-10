@@ -43,19 +43,23 @@ Manual variant — you are in a terminal:
 cd ~/ai4se/calcapp && ~/ai4se/ai4se-kit/tutor gse
 ```
 
-**Check your project** — everyone, every morning, in a terminal, opencode closed. Your mini-project: `cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor check`. A project you already had: go to its folder, then `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks, in order: git, that your tutor window can read the folder, the GitHub repository (public), `.env` kept out of git, your card, GSE-One (started, at the course version, committed), the label `gse-advisor` and your trainer on the repository, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again, until the last line says `All OK.` A `LATER` line is checked once the lines above it are `OK`. Why the label and the trainer: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue — without them, your trainer's advice never reaches you. Once per project, in its folder (the same block as « Push your CalcApp », day 3; your trainer receives an e-mail):
+**Check your project** — everyone, every morning, in a terminal, opencode closed. Your mini-project: `cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor check`. A project you already had: go to its folder, then `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks, in order: git, that your tutor window can read the folder, the GitHub repository (public), `.env` kept out of git, your card, GSE-One (started, at the course version, committed), the label `gse-advisor` and your trainer on the repository, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again, until the last line says `All OK.` A `LATER` line is checked once the lines above it are `OK`. Go on when the last line says « All OK. » — on day 5, when only « label gse-advisor » and « trainer » still say « TO DO »: « Invite your trainer » (next).
+
+**Invite your trainer** — everyone, once, on day 5. Before you start, check: you are in the terminal, in your project's folder, and `tutor check` says `OK` on every line except « label gse-advisor » and « trainer ». Not yet? « Check your project ». Then invite your trainer to your repository — your trainer receives an e-mail:
 
 ```bash
+# in your project's folder (step 2 of « Check Your Project »)
 r=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 gh label create gse-advisor --color 5319E7 --force
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+# invites the trainer
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 ```
 
-Then run `tutor check` again until « All OK. ».
+Check again — the last line must say « All OK. »: `~/ai4se/ai4se-kit/tutor check`. « trainer invited » is OK: your trainer accepts it. Why: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue — without them, your trainer's advice never reaches you. (One command does both: `~/ai4se/ai4se-kit/tutor invite`.)
 
 **Back to your project** (09:35, first step of the sprint session). In the folder you checked: `opencode`, then `/gse-resume` in opencode. It should say: Full mode, stopped before `/gse-collect`.
 
-**Your path to the first sprint** — everyone, in this order: « Check your project » · « Back to your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
+**Your path to the first sprint** — everyone, in this order: « Check your project » · « Invite your trainer » (day 5) · « Back to your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
 
 ## Deployment
 

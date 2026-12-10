@@ -68,7 +68,8 @@ r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && 
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+# invites the trainer
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 ```
 
 **`p5-start`**:
@@ -83,7 +84,8 @@ r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && 
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+# invites the trainer
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 ```
 
 **`p6-start`**:
@@ -98,7 +100,8 @@ r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && 
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+# invites the trainer
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 ```
 
 **`p7-start`** (the sprint branches are recreated from their `p7-branch/*` tags):
@@ -114,7 +117,8 @@ r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) && 
 gh repo create calcapp --public --source=. --remote=mine && git push mine --all && git push mine --tags
 r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp
 gh repo set-default "$r" && gh label create gse-advisor --color 5319E7
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+# invites the trainer
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
 ```
 
 Then `cd ~/ai4se/calcapp && opencode`, and `/gse-go` (not `/gse-resume`, see below). Edge cases:
