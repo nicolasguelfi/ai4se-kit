@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from project_check import GITHUB_URL, LABEL, LABEL_COLOR, TRAINER, run  # noqa: E402
+from project_check import GH_MIN, GH_OLD_FIX_LINUX, GH_OLD_FIX_MAC, GITHUB_URL, LABEL, LABEL_COLOR, TRAINER, gh_version, run  # noqa: E402
 
 NO_REPO = 'No GitHub repository yet: run "tutor check" and its fixes first.'
 
@@ -42,6 +42,10 @@ def main() -> int:
     if owner.lower() == TRAINER.lower():
         print("You own it: nothing to do.")
         return 0
+    v = gh_version(root)
+    if v is None or v < GH_MIN:
+        fix = GH_OLD_FIX_MAC if sys.platform == "darwin" else GH_OLD_FIX_LINUX
+        return die(f"gh {GH_MIN[0]}.{GH_MIN[1]} or more is needed ({'not found' if v is None else f'this one is {v[0]}.{v[1]}'}): {fix}.")
     if run(["gh", "auth", "status"], root)[0] != 0:
         return die('gh is not signed in, or there is no network: run "gh auth status".')
     if run(["gh", "repo", "view", repo, "--json", "name"], root)[0] != 0:

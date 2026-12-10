@@ -31,6 +31,9 @@ GSE_CONFIG = ".gse/config.yaml"
 TIMEOUT = 30
 HOME = Path.home()
 GH_AUTH_FIX = "gh auth status"
+GH_MIN = (2, 21)          # gh label create and gh repo set-default
+GH_OLD_FIX_LINUX = "the block of ~/ai4se/ai4se-kit/syllabus/recovery.md, section « gh is too old »"
+GH_OLD_FIX_MAC = "brew upgrade gh"
 GITHUB_URL = re.compile(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$")
 
 todo = 0
@@ -58,6 +61,28 @@ def run(args, cwd: Path, timeout: int = TIMEOUT):
 
 def git(root: Path, *args):
     return run(["git", *args], root)
+
+
+def gh_version(cwd: Path):
+    """(major, minor) of the installed gh, or None when gh is missing."""
+    code, out = run(["gh", "--version"], cwd)
+    m = re.search(r"gh version (\d+)\.(\d+)", out) if code == 0 else None
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def gh_check(cwd: Path) -> bool:
+    """Prints the gh line; True when gh is recent enough."""
+    v = gh_version(cwd)
+    fix = GH_OLD_FIX_MAC if sys.platform == "darwin" else GH_OLD_FIX_LINUX
+    what = f"gh at {GH_MIN[0]}.{GH_MIN[1]} or more"
+    if v is None:
+        say("TO DO", f"{what} (gh not found)", fix)
+        return False
+    if v < GH_MIN:
+        say("TO DO", f"{what} (this one is {v[0]}.{v[1]})", fix)
+        return False
+    say("OK", f"{what} ({v[0]}.{v[1]})")
+    return True
 
 
 def tracked(root: Path, path: str) -> bool:
@@ -112,6 +137,7 @@ def main() -> int:
     is_repo = code == 0 and top != ""
     root = Path(top).resolve() if is_repo else folder
     print(f"Project: {root}")
+    gh_new = gh_check(root)
     if is_repo:
         say("OK", "git repository")
     else:
@@ -159,9 +185,9 @@ def main() -> int:
     repo = f"{owner}/{name}" if owner else ""
 
     # 4. GitHub repository public (needs gh and the network)
-    gh_ok = bool(repo) and run(["gh", "auth", "status"], root)[0] == 0
+    gh_ok = bool(repo) and gh_new and run(["gh", "auth", "status"], root)[0] == 0
     repo_exists = False
-    if not repo:
+    if not repo or not gh_new:
         later("GitHub repository public")
     elif not gh_ok:
         say("TO DO", "GitHub repository public (gh not signed in, or no network)", GH_AUTH_FIX)
@@ -238,7 +264,7 @@ def main() -> int:
         say("TO DO", ".gse/ committed", 'git add .gse && git commit -m "chore: GSE-One state"')
 
     # 10. label gse-advisor
-    if not repo or (gh_ok and not repo_exists):
+    if not repo or not gh_new or (gh_ok and not repo_exists):
         later(f"label {LABEL} on GitHub")
     elif not gh_ok:
         say("TO DO", f"label {LABEL} on GitHub (gh not signed in, or no network)", GH_AUTH_FIX)
@@ -254,7 +280,7 @@ def main() -> int:
 
     # 11. trainer is a collaborator (or invited)
     what = f"trainer {TRAINER} on the repository"
-    if not repo or (gh_ok and not repo_exists):
+    if not repo or not gh_new or (gh_ok and not repo_exists):
         later(what)
     elif owner.lower() == TRAINER.lower():
         say("OK", f"{what} (the trainer owns it)")

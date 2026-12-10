@@ -219,6 +219,22 @@ In your project folder: `~/ai4se/ai4se-kit/tutor check`. It changes nothing and 
 - git asks for a password: `gh auth login`, then `gh auth setup-git`, then push again.
 - github.com is blocked by your company network: use another network (for example your phone's hotspot) or raise your hand.
 
+## gh is too old (gh label, gh repo set-default: unknown command)
+
+Ubuntu's own `gh` package is too old for the course (Ubuntu 22.04 ships 2.4; the course needs 2.21 or more). Install GitHub's own package — it upgrades the old one, and your login is kept:
+
+```bash
+# Windows (WSL) | Ubuntu: GitHub's own package (Ubuntu's gh is too old)
+sudo mkdir -p -m 755 /etc/apt/keyrings
+wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
+sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+sudo apt update && sudo apt install gh -y
+gh --version
+```
+
+macOS: `brew upgrade gh`. Then run the failed command again.
+
 ## The tutor window itself does not work
 
 1. Close it and reopen it: `~/ai4se/ai4se-kit/tutor`.

@@ -96,8 +96,13 @@ The **tutor window** is a second opencode session, opened in the kit folder, sep
    *Done when* `cat .gse/registry` prints `.opencode`.
 6. **GitHub login and git identity** (~15 min). No account? `github.com/signup` (a personal one is fine).
    ```bash
-   # Windows (WSL) | Ubuntu
-   sudo apt install gh
+   # Windows (WSL) | Ubuntu: GitHub's own package (Ubuntu's gh is too old)
+   sudo mkdir -p -m 755 /etc/apt/keyrings
+   wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
+   sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+   sudo apt update && sudo apt install gh -y
+   gh --version
    ```
    ```bash
    # macOS
@@ -110,7 +115,7 @@ The **tutor window** is a second opencode session, opened in the kit folder, sep
    git config --global user.email "you@example.com"
    git config --global init.defaultBranch main
    ```
-   Use the e-mail of your GitHub account. The one-time code can be typed in **any** browser, even on your own computer: open `github.com/login/device`. On Ubuntu, lines like `update.go:193: cannot change mount namespace …` come from the Firefox snap: harmless — wait, do **not** press Ctrl+C (it stops the login). *Done when* `gh auth status` says "Logged in" and `git config --global --list` shows your name and e-mail.
+   Use the e-mail of your GitHub account. The one-time code can be typed in **any** browser, even on your own computer: open `github.com/login/device`. On Ubuntu, lines like `update.go:193: cannot change mount namespace …` come from the Firefox snap: harmless — wait, do **not** press Ctrl+C (it stops the login). *Done when* `gh auth status` says "Logged in" and `git config --global --list` shows your name and e-mail. `gh --version` says 2.60 or more (the Ubuntu block above also upgrades an old gh; the login is kept).
 7. **Check everything** (~10 min).
    ```bash
    cd ~/ai4se/gse-check && sh ~/ai4se/ai4se-kit/check-learner.sh

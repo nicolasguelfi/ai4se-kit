@@ -11,6 +11,7 @@ GSE_MIN="0.93.7"        # GSE-One installed in the project: this version or newe
 GSE_DOC_TAG="v0.93.7"   # documentation clone read by the tutor: exactly this tag
 OPENCODE_MIN="2.0.0"
 NODE_MIN="20.19.0"   # Vite 7 needs Node 20.19+ (or 22.12+)
+GH_MIN="2.21.0"      # gh label create, gh repo set-default (Ubuntu 22.04's own gh is 2.4)
 
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
   GREEN=$(printf '\033[32m'); RED=$(printf '\033[31m'); DIM=$(printf '\033[2m'); RESET=$(printf '\033[0m')
@@ -151,13 +152,19 @@ fi
 
 # 6. GitHub CLI + login
 if has gh; then
+  ghv=$(gh --version 2>/dev/null | sed -n 's/^gh version \([0-9][0-9.]*\).*/\1/p' | head -n 1)
+  if [ -n "$ghv" ] && ver_ge "$ghv" "$GH_MIN"; then
+    ok "gh $ghv"
+  else
+    ko "gh ${ghv:-?} is too old (need $GH_MIN or newer)" "Ubuntu/WSL: the block of installation step 6 (GitHub's own package; your login is kept), also in recovery.md « gh is too old »; macOS: brew upgrade gh"
+  fi
   if gh auth status >/dev/null 2>&1; then
     ok "GitHub CLI logged in"
   else
     ko "GitHub CLI not logged in" "normal before installation step 6; otherwise run: gh auth login  (GitHub.com, HTTPS, login with a web browser)"
   fi
 else
-  ko "GitHub CLI (gh) is not installed" "normal before installation step 6; see step 6 (sudo apt install gh / brew install gh), then run: gh auth login"
+  ko "GitHub CLI (gh) is not installed" "normal before installation step 6; see step 6 (Ubuntu/WSL: GitHub's own package, the block of step 6; macOS: brew install gh), then run: gh auth login"
 fi
 
 # 7. node + npm (CalcApp)
