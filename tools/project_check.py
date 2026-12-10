@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tutor check — check that your project is ready: git, GitHub, .env, card, GSE-One, trainer.
+"""tutor check — check that your project is ready: git, tutor window, GitHub, .env, card, GSE-One, trainer.
 
 Run it in your project folder (or give the folder):
 
@@ -29,6 +29,7 @@ LABEL_COLOR = "5319E7"
 CARD = "docs/project.md"
 GSE_CONFIG = ".gse/config.yaml"
 TIMEOUT = 30
+HOME = Path.home()
 GH_AUTH_FIX = "gh auth status"
 GITHUB_URL = re.compile(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$")
 
@@ -63,6 +64,26 @@ def tracked(root: Path, path: str) -> bool:
     return git(root, "ls-files", "--error-unmatch", "--", path)[0] == 0
 
 
+def home_form(p: Path) -> str:
+    """A path as the learner types it: ~/… under the home folder."""
+    try:
+        return "~/" + str(p.relative_to(HOME))
+    except ValueError:
+        return str(p)
+
+
+def tutor_paths(course: Path) -> list:
+    """The folders the tutor window may read (same file and rules as « tutor paths »)."""
+    conf = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "ai4se" / "tutor-paths"
+    paths = [course]
+    if conf.is_file():
+        for line in conf.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                paths.append(Path(os.path.expanduser(line)).resolve())
+    return paths
+
+
 def main() -> int:
     if len(sys.argv) > 2 or (len(sys.argv) == 2 and sys.argv[1] in ("-h", "--help")):
         print("usage: tutor check [your-project-folder]   (default: the current folder)")
@@ -72,6 +93,14 @@ def main() -> int:
         print(f"tutor check: not a folder: {folder}", file=sys.stderr)
         return 1
     kit = Path(os.environ.get("AI4SE_KIT") or Path(__file__).resolve().parent.parent).resolve()
+    tutor = f"{home_form(kit)}/tutor"
+    if not re.fullmatch(r"[~\w./+-]+", tutor):
+        tutor = shlex.quote(str(kit / "tutor"))
+    course = Path(os.environ.get("AI4SE_HOME") or (kit.parent if kit.parent not in (HOME, Path("/")) else HOME / "ai4se")).resolve()
+    gse_tag = os.environ.get("AI4SE_GSE_TAG", "")
+    if not gse_tag:
+        m = re.search(r'^GSE_TAG="(.*)"$', (kit / "setup-learner.sh").read_text(encoding="utf-8", errors="ignore"), re.M)
+        gse_tag = m.group(1) if m else ""
     refused = [kit] + ([Path(os.environ["AI4SE_GSE_DIR"]).resolve()] if os.environ.get("AI4SE_GSE_DIR") else [])
     for r in refused:
         if folder == r or r in folder.parents:
@@ -100,6 +129,16 @@ def main() -> int:
         say("TO DO", "at least one commit", "git add -A -- . ':!.env' && git commit -m \"chore: start my project\"")
     else:
         say("TO DO", "at least one commit (the folder is empty: create your project files first)")
+
+    # 2b. the tutor window can read this folder (the course folder always can)
+    what = "tutor window can read this folder"
+    if not is_repo:
+        later(what)
+    elif any(root == p or p in root.parents for p in tutor_paths(course)):
+        say("OK", what)
+    else:
+        r = home_form(root)
+        say("TO DO", what, f"{tutor} add " + (f'"{r}"' if not re.search(r'["$`\\]', r) else shlex.quote(str(root))))
 
     # 3. remote origin on GitHub
     owner = name = ""
@@ -175,7 +214,20 @@ def main() -> int:
     if gse_started:
         say("OK", f"GSE-One started ({GSE_CONFIG})")
     else:
-        say("TO DO", f"GSE-One started ({GSE_CONFIG} missing)", "day 4, Practice 22, steps 2-3 (/gse-go in opencode)")
+        say("TO DO", f"GSE-One started ({GSE_CONFIG} missing)", "day 4, Practice 22, steps 2-3: in opencode, /gse-go (or /gse-go --adopt for a project you already had)")
+
+    # 8b. GSE-One at the course version (as « tutor gse »); its fix commits, so it comes before « pushed »
+    want = gse_tag.lstrip("v")
+    what = f"GSE-One at {gse_tag}"
+    if not is_repo or not has_commit:
+        later(what)
+    else:
+        vf = root / ".opencode" / "VERSION"
+        have = vf.read_text(encoding="utf-8", errors="ignore").splitlines()[0].strip().lstrip("v") if vf.is_file() and vf.stat().st_size else ""
+        if want and have == want:
+            say("OK", what)
+        else:
+            say("TO DO", f"{what} (this project has {have or 'none'})", f"{tutor} gse")
 
     # 9. .gse/ committed
     if not is_repo or not gse_started:

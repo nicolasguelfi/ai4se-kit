@@ -13,7 +13,7 @@
 #   ~/ai4se/ai4se-kit/tutor stack         list the course stacks; « tutor stack ts » starts a new project from one,
 #                                         « … ts --adapt » / « … ts --check »: an existing project, deployment only
 #   ~/ai4se/ai4se-kit/tutor gse           in your project folder: install GSE-One at the course version (opencode), commit it
-#   ~/ai4se/ai4se-kit/tutor check         in your project folder: check git, GitHub, .env, card, GSE-One, trainer (changes nothing)
+#   ~/ai4se/ai4se-kit/tutor check         in your project folder: check git, tutor window, GitHub, .env, card, GSE-One, trainer (changes nothing)
 #
 # Files (outside the kit, never committed):
 #   ~/.config/ai4se/tutor-paths        one folder per line, '#' = comment (default: the course folder)
@@ -388,7 +388,7 @@ case "${1:-}" in
   history) shift; cmd_history "$@" ;;
   gse)     shift; cmd_gse "$@" ;;
   stack)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/stack.py" "$@" ;;
-  check)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec env AI4SE_KIT="$KIT" AI4SE_GSE_DIR="$GSE_DIR" python3 "$KIT/tools/project_check.py" "$@" ;;
+  check)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec env AI4SE_KIT="$KIT" AI4SE_GSE_DIR="$GSE_DIR" AI4SE_HOME="$AI4SE_HOME" AI4SE_GSE_TAG="$GSE_TAG" python3 "$KIT/tools/project_check.py" "$@" ;;
   data)    shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/data_mount.py" "$@" ;;
   config)  generate; printf '%s\n' "$GEN_JSON" ;;
   help|-h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//' ;;

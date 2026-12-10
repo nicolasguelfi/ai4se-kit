@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 15 | Agenda (2), then the session opens: PRACTICE-24 « Your Last Sprints », back to your project (`tutor update`, `/gse-resume`, then `/gse-plan --strategic`) (13) |
+| 09:00 | 15 | Agenda (2), then the session opens: PRACTICE-24 « Your Last Sprints », back to your project (`tutor update`, `tutor check` until « All OK. », `/gse-resume`, then `/gse-plan --strategic`) (13) |
 | 09:15 | 75 | Your last sprints, at your own pace: 3 points, deliver, push |
 | 10:30 | 15 | Break |
 | 10:45 | 120 | Your last sprints go on |
@@ -28,7 +28,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 your last sprints, at your own pace · from about 14:00, the last task: empty shells and README · 14:30 deliver, tag `demo`, push: the **closure** at 15:00, then no more change · 15:00 your demo and final review, about 11 minutes each · 16:30 open discussion on the training · 16:45 the evaluation questionnaire, certificates, resources. First: `~/ai4se/ai4se-kit/tutor update` in the tutor window, then `/gse-resume` and `/gse-plan --strategic` in your project.
+**Today.** 09:15 your last sprints, at your own pace · from about 14:00, the last task: empty shells and README · 14:30 deliver, tag `demo`, push: the **closure** at 15:00, then no more change · 15:00 your demo and final review, about 11 minutes each · 16:30 open discussion on the training · 16:45 the evaluation questionnaire, certificates, resources. First, in a terminal: `~/ai4se/ai4se-kit/tutor update`, then in your project folder `~/ai4se/ai4se-kit/tutor check` until the last line says « All OK. » (run each fix it gives); then `opencode`, `/gse-resume` and `/gse-plan --strategic`.
 
 **Each sprint opens with `/gse-plan --strategic`**: your trainer's advice (accept, keep for later, or decline with a reason), the tasks not delivered, then 3 points. Each sprint ends with `/gse-deliver` and a push.
 

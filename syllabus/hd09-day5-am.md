@@ -5,7 +5,7 @@
 
 | Time | Min | Sequence (section of this sheet) |
 |---|--:|---|
-| 09:00 | 5 | Agenda; update the kit and GSE-One in each project |
+| 09:00 | 5 | Agenda; update the kit and GSE-One (CalcApp); check your project (`tutor check`) |
 | 09:05 | 20 | Deployment (theory) |
 | 09:25 | 10 | Deployment — how GSE-One solves it |
 | 09:35 | 10 | The sprint session opens: back to your project (`/gse-resume`) |
@@ -28,46 +28,26 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:00 update the kit and GSE-One · 09:05 deployment (the last new cycle of the course) · 09:45 your card ready, your stack, then collect and assess · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
+**Today.** 09:00 update the kit and GSE-One, then check your project (`tutor check`, until « All OK. ») · 09:05 deployment (the last new cycle of the course) · 09:45 your card ready, your stack, then collect and assess · 10:00 your sprints of 3 points: your trainer's advice, the plan, then the requirements · then your sprints at your own pace · 15:50 deliver your current sprint, save the day (`/gse-pause`, push) · 16:00 your day review, about 7 minutes each. Deploying your project is an optional appendix (end of hd12), once you have delivered an increment.
 
 **Update the kit and GSE-One** (09:00, about 3 minutes). You are in a terminal; opencode is not open yet.
 
-1. Start opencode in your project: `cd ~/ai4se/miniproject && opencode`
-2. In opencode: « Run "~/ai4se/ai4se-kit/tutor update". Then run "~/ai4se/ai4se-kit/tutor gse" in each of these folders: "~/ai4se/calcapp", "~/ai4se/miniproject". Show me what each command printed. »
-3. Each project says « already at … » or shows a commit « chore: GSE-One … ». Then type `/exit`: opencode reads GSE-One again at its next start, at « Back to your project ».
+1. Start opencode in CalcApp: `cd ~/ai4se/calcapp && opencode`
+2. In opencode: « Run "~/ai4se/ai4se-kit/tutor update", then "~/ai4se/ai4se-kit/tutor gse" in this folder. Show me what each command printed. »
+3. CalcApp says « already at … » or shows a commit « chore: GSE-One … ». Then type `/exit`. Your own project is brought up to date by « Check your project ».
 
-Manual variant — you are in a terminal, run this block, then go on with the theory:
+Manual variant — you are in a terminal:
 
 ```bash
 ~/ai4se/ai4se-kit/tutor update
 cd ~/ai4se/calcapp && ~/ai4se/ai4se-kit/tutor gse
-cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor gse
 ```
 
-**Back to your project** (09:35, first step of the sprint session).
+**Check your project** — everyone, every morning, in a terminal, opencode closed. Your mini-project: `cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor check`. A project you already had: go to its folder, then `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks, in order: git, that your tutor window can read the folder, the GitHub repository (public), `.env` kept out of git, your card, GSE-One (started, at the course version, committed), the label `gse-advisor` and your trainer on the repository, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again, until the last line says `All OK.` A `LATER` line is checked once the lines above it are `OK`. Why the label and the trainer: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue — without them, your trainer's advice never reaches you.
 
-```bash
-PROJECT=~/ai4se/miniproject        # your project's folder (created yesterday; an existing project: its own folder)
-cd "$PROJECT"
-opencode
-/gse-resume                        # in opencode
-```
+**Back to your project** (09:35, first step of the sprint session). In the folder you checked: `opencode`, then `/gse-resume` in opencode. It should say: Full mode, stopped before `/gse-collect`.
 
-Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add "$PROJECT"`, right after the `PROJECT=` line — so your tutor window can read it. `/gse-resume` should say: Full mode, stopped before `/gse-collect`.
-
-**Invite your trainer** — everyone, once per project. In opencode: « Let my trainer advise me on GitHub. In the GitHub repository of this project, run "gh label create gse-advisor --color 5319E7 --force", then invite "nicolasguelfi" as a collaborator with "gh api -X PUT repos/OWNER/NAME/collaborators/nicolasguelfi" (OWNER/NAME = this repository). Show me what each command printed. » Manual variant, in a second terminal, in your project folder:
-
-```bash
-r=$(gh repo view --json nameWithOwner -q .nameWithOwner)
-gh label create gse-advisor --color 5319E7 --force
-gh api -X PUT "repos/$r/collaborators/nicolasguelfi"
-```
-
-Why: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue.
-
-**Check your project** — everyone, right after « Invite your trainer ». In opencode: « Run "~/ai4se/ai4se-kit/tutor check" in this project and show me what it printed. Change nothing. » Manual variant, in a second terminal, in your project folder: `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks git, the GitHub repository (public), `.env` kept out of git, your card, GSE-One, the label and the trainer's invitation, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again. A `LATER` line is checked once the lines above it are `OK`.
-
-**Your path to the first sprint** — everyone, in this order: « Back to your project » · « Invite your trainer » · « Check your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
+**Your path to the first sprint** — everyone, in this order: « Check your project » · « Back to your project » · « Your card in your project » · « Is your card ready? » · « Finish your card » (only after « NOT READY ») · « Choose your stack » and « Start from your stack » (a new project) or « Existing project: keep your technology » (a project you already had) · « Collect and assess » · then your sprints. Missed day 4? First the sheet « Your Project Card », then steps 1 to 3 of the sheet « Start Your Mini-Project in Full Mode » (hd08).
 
 ## Deployment
 
