@@ -63,7 +63,7 @@ Project outside `~/ai4se`? Once: `~/ai4se/ai4se-kit/tutor add "$PROJECT"`, right
 
 **From code to a service.** Code (your repository, at a tag) → build (install, test, compile) → image (all it needs to run, frozen) → container (the image, running on a server) → address (a name and HTTPS). "It works on my machine" is not a service: another machine, other versions, and nobody there to restart it. Build once, deploy the same image everywhere, so that what you tested is what runs; every step is a script, not a memory (Humble & Farley, 2010).
 
-**Image and container** (Merkel, 2014). An *image* is a frozen package: system, runtime, your built app. A *container* is one running copy of an image, isolated; restart it and it starts fresh. The *Dockerfile* is the recipe of the image, versioned with the code. CalcApp's starter ships a tested one, in two stages — build with Node, run with a small web server, so neither the source code nor Node reaches production (simplified here):
+**Image and container** (Merkel, 2014). An *image* is a frozen package: system, runtime, your built app. A *container* is one running copy of an image, isolated; restart it and it starts fresh. The *Dockerfile* is the recipe of the image, versioned with the code. Each course stack ships a tested one, in two stages: stage 1 builds and tests your app with all the tools; stage 2 starts from a fresh image and keeps only what runs it — stage 1 is thrown away, and a failing test means no image. The TypeScript stack (simplified here):
 
 ```dockerfile
 # stage 1: build
@@ -74,14 +74,20 @@ RUN npm ci
 COPY . .
 RUN npm run test:run && npm run build
 # stage 2: run
-FROM nginx:1.28-alpine
-COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=build /app/dist /usr/share/nginx/html
+FROM node:22-alpine
+ENV PORT=3000 DATA_DIR=/data
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY --from=build /app/dist ./dist
 EXPOSE 3000
 HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/
+CMD ["npm", "start"]
 ```
 
-**The server and the address.** A *server* is a machine that runs your containers day and night — not your laptop. The container listens on a *port* (CalcApp: `3000`); the server routes the address to it. A *domain* points to the server, and a certificate gives *HTTPS* so the browser trusts it. A *deployment platform* does the chores: it fetches your repository, builds the image, runs the container, routes the domain and restarts the container when it crashes. Your part: a Dockerfile that builds, an app that listens on the expected port, and a configuration kept out of the code.
+The Python stack has the same two stages: stage 1 (python:3.12-slim + uv) installs the locked libraries, runs `uv run --frozen pytest -q`, then removes the test tools (`uv sync --frozen --no-dev`); stage 2 copies the app and its libraries into a fresh python:3.12-slim and runs `python -m app` on port 8000. In the TypeScript stack Node does two jobs — build tool in stage 1, server in stage 2; a site with no server of its own, like CalcApp, uses Node only to build and a small web server (nginx) to run.
+
+**The server and the address.** A *server* is a machine that runs your containers day and night — not your laptop. Your container listens on a *port* (TypeScript stack: `3000`, Python stack: `8000`); the server routes the address to it. A *domain* points to the server, and a certificate gives *HTTPS* so the browser trusts it. A *deployment platform* does the chores: it fetches your repository, builds the image, runs the container, routes the domain and restarts the container when it crashes. Your part: a Dockerfile that builds, an app that listens on the expected port, and a configuration kept out of the code.
 
 **Configuration and secrets.** Same image, different places: what changes between your laptop and the server is the *configuration*, read from *environment variables* (`PORT`, a database address, an API key) (The Twelve-Factor App, factor III). *Secrets* — keys, passwords, tokens — never go in the code: `.env` is in `.gitignore`, and a committed `.env.example` lists the names only. A pushed secret is public: deleting the commit is not enough, because clones and forks keep it — **revoke the key**. Meli et al. (2019) found secrets leaked in over 100,000 public GitHub repositories, with thousands of new ones every day.
 
