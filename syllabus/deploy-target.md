@@ -82,6 +82,6 @@ Your folder belongs to you alone; the trainer deletes the apps and their data af
 `.env.training` comes from the trainer. It holds the server's address, a key (token) that can change
 **every** app on the server, the course domain and a `DEPLOY_USER=` line for your identifier
 (`v` + your number in the tracking sheet, e.g. `v07` — never `learner07`, never your name: addresses are public).
-Never commit it, never paste it into a chat, never share it, never save `env-training.txt` inside a project
-folder. The key is revoked after the course. Without it, `/gse-deploy` asks for your role and offers a paid
+Never commit it, never paste it into a chat, never share it, never save `.env.training` or `env-training.txt` in a
+project's folder. The key is revoked after the course. Without it, `/gse-deploy` asks for your role and offers a paid
 server (« Solo »): stop and ask your trainer.

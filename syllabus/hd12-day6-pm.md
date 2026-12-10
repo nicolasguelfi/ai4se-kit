@@ -131,18 +131,18 @@ Manual variant, in a second terminal (opencode stays open in the first one), in 
 
 - **Your repository.** Your project's public GitHub repository. Push `main`: the server builds what is on GitHub, not what is on your laptop. (CalcApp, the optional rehearsal of step 5: your own CalcApp repository becomes `origin`.)
 - **Your identifier.** `v` + your number in the tracking sheet, e.g. `v07` — never `learner07`, never your name: the address is public. Your app lives at `https://<project folder>-v07.<course domain>`.
-- **The course file.** Ask your trainer for it as soon as a sprint plans a deployment (day 5 or 6); it comes as a private Teams message (`env-training.txt`). You paste it into your project's `.env` (next section). Git ignores it: never commit it. Without it, `/gse-deploy` asks for your role and offers a paid server (« Solo »): stop and ask your trainer.
+- **The course file.** Ask your trainer for it as soon as a sprint plans a deployment (day 5 or 6); it comes as a private Teams message (`.env.training`, or a copy named `env-training.txt`). You paste it into your project's `.env` (next section). Git ignores it: never commit it. Without it, `/gse-deploy` asks for your role and offers a paid server (« Solo »): stop and ask your trainer.
 - **The command.** `/gse-deploy`, role Learner: it checks the file and your remote, builds the image, starts the container, gets the HTTPS certificate and calls the app until it answers (1-3 min). Run it again after a fix: it reuses your app.
 - **Your logs.** `/gse-deploy --logs` shows the last 100 lines of your running app (`--lines 300` for more). A build that fails leaves no running app: run `npm run test:run && npm run build` on your laptop, the server runs the same steps.
 - **The token.** The course file holds a token that gives power over the whole server: deploy only your own app. After the course the token is revoked and every app removed.
 
 ### Receive the course file
 
-**The trainer:** makes `env-training.txt` from `.env.training` (some mail and chat apps hide files whose name starts with a dot), with the line `DEPLOY_USER=vXX` instead of `DEPLOY_USER=learnerXX`, and sends it as a private Teams message to each learner whose sprint plans a deployment, then checks their `.env`.
+**The trainer:** writes `DEPLOY_USER=vXX` instead of `DEPLOY_USER=learnerXX` in `.env.training`, and sends that file (or a copy named `env-training.txt`: some mail and chat apps hide files whose name starts with a dot) as a private Teams message to each learner whose sprint plans a deployment, then checks their `.env`.
 
 **You, one command at a time, in your terminal (never in opencode):**
 
-1. In Teams, open the trainer's private message and the file `env-training.txt`; select all its text and copy it. Do not save the file in your project folder.
+1. In Teams, open the trainer's private message and the file (`.env.training` or `env-training.txt`); select all its text and copy it. Never save `.env.training` or `env-training.txt` in your project's folder.
 2. Go to your project folder: `cd ~/ai4se/miniproject` (or your project's folder).
 3. Check that git ignores `.env`: `git check-ignore .env` prints `.env` (otherwise `~/ai4se/ai4se-kit/tutor check` gives the fix).
 4. `nano .env`
