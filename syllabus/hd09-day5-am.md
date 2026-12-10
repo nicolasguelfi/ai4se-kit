@@ -108,6 +108,10 @@ The Python stack has the same two stages: stage 1 (python:3.12-slim + uv) instal
 - Its state is a file, `.gse/deploy.json`: the steps already done are skipped on a re-run, so an interrupted deployment resumes.
 - After deploying, it checks that the app answers — and that the live version is the one you pushed.
 
+**Deploying your project.** You deploy when a sprint plans it, once an increment is delivered. Ask your trainer
+for the course file first, then follow [deploying your mini-project](deploy-target.md). Without the file,
+`/gse-deploy` asks for your role and offers a paid server (« Solo »): stop and ask your trainer.
+
 ### Links
 
 GSE-One: `~/ai4se/gensem/gse-one-spec.md § 3.8 — Deployment`; the activity `~/ai4se/gensem/gse-one/src/activities/deploy.md` (Phase 6 — Deploy Application). Glossary: container, image, Dockerfile, environment variable, secret, logs, health check, rollback.

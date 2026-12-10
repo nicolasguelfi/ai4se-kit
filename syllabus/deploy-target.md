@@ -1,7 +1,8 @@
 # Deploying your mini-project on the course server
 
-Deploying is optional: once you have delivered an increment, follow the appendix « Deploy your project »
-(end of hd12), on your own, with GSE-One and opencode. CalcApp is the fallback to learn the path.
+Deploying is optional: when a sprint plans it (day 5 or 6), once you have delivered an increment, follow the
+appendix « Deploy your project » (end of hd12), on your own, with GSE-One and opencode. Ask your trainer for
+the course file first. CalcApp is the fallback to learn the path.
 
 **Your project starts from one of the two course stacks.** Both are ready for this server: a tested
 `Dockerfile`, the right port, the database in `/data`. You need no deployment skill.
@@ -31,8 +32,9 @@ server. Check my plan against it and tell me what to change. »
 2. **`.env` is ignored by git, before you copy it.** In your project folder:
    `grep -qxF .env .gitignore 2>/dev/null || echo .env >> .gitignore`, then `git add .gitignore && git commit -m "chore: ignore .env"`.
    Check: `git check-ignore .env` prints `.env`.
-3. **Copy the course file** (the same one as for CalcApp) and keep your identifier:
-   `cp ~/ai4se/calcapp/.env .env`. `git status` must not list `.env`.
+3. **Paste the course file into your project's `.env`** (hd12, « Receive the course file »): `nano .env`, paste,
+   `DEPLOY_USER=v07` with your own number. `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`;
+   `git status` must not list `.env`.
 4. **Push `main`:** `git push origin main`. The server builds what is on GitHub, not what is on your laptop.
 5. **Deploy:** in opencode, `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set).
    It uses the `Dockerfile` of your stack as it is.
@@ -79,5 +81,7 @@ Your folder belongs to you alone; the trainer deletes the apps and their data af
 
 `.env.training` comes from the trainer. It holds the server's address, a key (token) that can change
 **every** app on the server, the course domain and a `DEPLOY_USER=` line for your identifier
-(`v` + your number in the tracking sheet, e.g. `v07` — never your name: addresses are public).
-Never commit it, never paste it into a chat, never share it. The key is revoked after the course.
+(`v` + your number in the tracking sheet, e.g. `v07` — never `learner07`, never your name: addresses are public).
+Never commit it, never paste it into a chat, never share it, never save `env-training.txt` inside a project
+folder. The key is revoked after the course. Without it, `/gse-deploy` asks for your role and offers a paid
+server (« Solo »): stop and ask your trainer.

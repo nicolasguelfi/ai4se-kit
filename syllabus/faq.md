@@ -58,7 +58,8 @@ to the backlog (`/gse-backlog`).
 
 ## 10. Deployment
 Optional, once you have delivered an increment: follow the appendix « Deploy your project »
-at the end of hd12, and [deploying your mini-project](deploy-target.md). Ask the trainer for the course file.
+at the end of hd12, and [deploying your mini-project](deploy-target.md). Ask the trainer for the course file before
+your first deployment; without it, `/gse-deploy` offers a paid server: stop and ask.
 Any server error or credential question → raise your hand (never paste credentials
 anywhere, not even in the tutor window).
 

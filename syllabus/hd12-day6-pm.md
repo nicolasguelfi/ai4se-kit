@@ -129,23 +129,27 @@ Manual variant, in a second terminal (opencode stays open in the first one), in 
 
 ### How we deploy in this course
 
-- **Your repository.** Your own CalcApp repository becomes `origin` (`mine` until now; the starter becomes `starter`). Push `main`: the server builds what is on GitHub, not what is on your laptop.
-- **Your identifier.** `v` + your number in the tracking sheet, e.g. `v07`. Your app lives at `https://calcapp-v07.<course domain>` — never your name: the address is public.
-- **The course file.** The trainer sends it to you when you reach this appendix, as a private Teams message (`env-training.txt`); you paste it into CalcApp's `.env` (next section) and copy it into your project. Git ignores it: never commit it.
+- **Your repository.** Your project's public GitHub repository. Push `main`: the server builds what is on GitHub, not what is on your laptop. (CalcApp, the optional rehearsal of step 5: your own CalcApp repository becomes `origin`.)
+- **Your identifier.** `v` + your number in the tracking sheet, e.g. `v07` — never `learner07`, never your name: the address is public. Your app lives at `https://<project folder>-v07.<course domain>`.
+- **The course file.** Ask your trainer for it as soon as a sprint plans a deployment (day 5 or 6); it comes as a private Teams message (`env-training.txt`). You paste it into your project's `.env` (next section). Git ignores it: never commit it. Without it, `/gse-deploy` asks for your role and offers a paid server (« Solo »): stop and ask your trainer.
 - **The command.** `/gse-deploy`, role Learner: it checks the file and your remote, builds the image, starts the container, gets the HTTPS certificate and calls the app until it answers (1-3 min). Run it again after a fix: it reuses your app.
 - **Your logs.** `/gse-deploy --logs` shows the last 100 lines of your running app (`--lines 300` for more). A build that fails leaves no running app: run `npm run test:run && npm run build` on your laptop, the server runs the same steps.
 - **The token.** The course file holds a token that gives power over the whole server: deploy only your own app. After the course the token is revoked and every app removed.
 
 ### Receive the course file
 
-**The trainer:** sends `env-training.txt` (a copy of `.env.training`: some mail and chat apps hide files whose name starts with a dot) as a private Teams message to each learner who reaches this appendix, then checks their `.env`.
+**The trainer:** makes `env-training.txt` from `.env.training` (some mail and chat apps hide files whose name starts with a dot), with the line `DEPLOY_USER=vXX` instead of `DEPLOY_USER=learnerXX`, and sends it as a private Teams message to each learner whose sprint plans a deployment, then checks their `.env`.
 
-**You, one command at a time:**
+**You, one command at a time, in your terminal (never in opencode):**
 
-1. In Teams, open the trainer's private message and the file `env-training.txt`; select all its text and copy it.
-2. In your terminal (never in opencode): `nano ~/ai4se/calcapp/.env`
-3. Paste. On the line `DEPLOY_USER=`, write `v` + your number in the tracking sheet (e.g. `DEPLOY_USER=v07`). Save: Ctrl+O, Enter, then Ctrl+X.
-4. Check: `cd ~/ai4se/calcapp && git status` does not list `.env`; `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`.
+1. In Teams, open the trainer's private message and the file `env-training.txt`; select all its text and copy it. Do not save the file in your project folder.
+2. Go to your project folder: `cd ~/ai4se/miniproject` (or your project's folder).
+3. Check that git ignores `.env`: `git check-ignore .env` prints `.env` (otherwise `~/ai4se/ai4se-kit/tutor check` gives the fix).
+4. `nano .env`
+5. Paste. On the line `DEPLOY_USER=`, the value is `v` + your two-digit number in the tracking sheet, and nothing else (e.g. `DEPLOY_USER=v07`). Save: Ctrl+O, Enter, then Ctrl+X.
+6. Check: `git status` does not list `.env`; `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints `1`.
+
+Wrong identifier already deployed (e.g. `myapp-learner07`)? Fix the line, then `/gse-deploy` creates the right app; tell your trainer, who removes the old one.
 
 Never paste this file into opencode or any chat, never commit it: it can change every app on the server. It is revoked after the course.
 
@@ -157,16 +161,16 @@ Never paste this file into opencode or any chat, never commit it: it can change 
 
 **For:** Optional: those who want their project online. A project you already had first adapts to a stack (slide « Existing Project: Adapt to a Stack »).
 
-**0. Before you start:** An increment is delivered with `/gse-deliver` and pushed (slide « Your Rhythm: Deliver, Then Push »); a new project uses one of the two course stacks (slide « Start From Your Stack »); the course file is in `~/ai4se/calcapp/.env` (slide « Receive the Course File »).
+**0. Before you start:** An increment is delivered with `/gse-deliver` and pushed (slide « Your Rhythm: Deliver, Then Push »); a new project uses one of the two course stacks (slide « Start From Your Stack »); the course file is in your project's `.env` (slide « Receive the Course File »).
 
 **Steps:**
 
 1. In opencode, in your project: « Check that this repository is public on GitHub and that ".env" is ignored by git. Show me the proof. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject`, then `gh repo view --json visibility` says `PUBLIC` and `git check-ignore .env` prints `.env`. The server rules are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.
-2. Copy the course file into your project — in a second terminal only, this file never goes through opencode: `cp ~/ai4se/calcapp/.env ~/ai4se/miniproject/.env`. Then in opencode: « Push the branch "main" to "origin" and show me the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && git push origin main`).
+2. In opencode: « Push the branch "main" to "origin" and show me the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && git push origin main`).
 3. In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, as it is. After the first successful deployment, once: « Run "~/ai4se/ai4se-kit/tutor data" in this project and show me the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor data`): your app's database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the page: right after a deployment, the old version still answers.
 4. It failed? In opencode: `/gse-deploy --logs` first (`--lines 300` for more), fix, « Push the branch "main" to "origin" and show me the result. », then `/gse-deploy` again. It works? Write its address as « Live » in the tracking sheet and in your README.
 5. Your project does not build yet? Learn the path on CalcApp. In a terminal: `/exit` opencode if it is open, then `cd ~/ai4se/calcapp && opencode`. In opencode: « On the branch "main", rename the git remote "origin" to "starter" and the remote "mine" to "origin", then push "main" to "origin". Show me the result. » Manual variant, in a second terminal: `cd ~/ai4se/calcapp && git switch main && git remote rename origin starter && git remote rename mine origin && git push origin main`. The server builds what is on GitHub, not what is on your laptop.
-6. Check the course file in CalcApp (slide « Receive the Course File »), in the second terminal only: `cd ~/ai4se/calcapp && git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.
+6. Copy the course file into CalcApp, in the second terminal only (this file never goes through opencode): `cp ~/ai4se/miniproject/.env ~/ai4se/calcapp/.env`; then `cd ~/ai4se/calcapp && git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.
 7. In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.
 8. Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.
 9. `/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?
