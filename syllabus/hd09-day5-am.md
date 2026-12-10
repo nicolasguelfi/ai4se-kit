@@ -43,7 +43,15 @@ Manual variant — you are in a terminal:
 cd ~/ai4se/calcapp && ~/ai4se/ai4se-kit/tutor gse
 ```
 
-**Check your project** — everyone, every morning, in a terminal, opencode closed. Your mini-project: `cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor check`. A project you already had: go to its folder, then `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks, in order: git, that your tutor window can read the folder, the GitHub repository (public), `.env` kept out of git, your card, GSE-One (started, at the course version, committed), the label `gse-advisor` and your trainer on the repository, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again, until the last line says `All OK.` A `LATER` line is checked once the lines above it are `OK`. Why the label and the trainer: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue — without them, your trainer's advice never reaches you.
+**Check your project** — everyone, every morning, in a terminal, opencode closed. Your mini-project: `cd ~/ai4se/miniproject && ~/ai4se/ai4se-kit/tutor check`. A project you already had: go to its folder, then `~/ai4se/ai4se-kit/tutor check`. It changes nothing; it checks, in order: git, that your tutor window can read the folder, the GitHub repository (public), `.env` kept out of git, your card, GSE-One (started, at the course version, committed), the label `gse-advisor` and your trainer on the repository, and that everything is pushed. Every line must say `OK`. A `TO DO` line gives its fix command: run it, then run the check again, until the last line says `All OK.` A `LATER` line is checked once the lines above it are `OK`. Why the label and the trainer: `/gse-plan` shows only the issues labelled `gse-advisor`, and only a collaborator can label an issue — without them, your trainer's advice never reaches you. Once per project, in its folder (the same block as « Push your CalcApp », day 3; your trainer receives an e-mail):
+
+```bash
+r=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+gh label create gse-advisor --color 5319E7 --force
+gh api -X PUT "repos/$r/collaborators/nicolasguelfi"     # invites the trainer
+```
+
+Then run `tutor check` again until « All OK. ».
 
 **Back to your project** (09:35, first step of the sprint session). In the folder you checked: `opencode`, then `/gse-resume` in opencode. It should say: Full mode, stopped before `/gse-collect`.
 

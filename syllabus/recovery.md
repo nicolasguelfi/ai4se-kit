@@ -190,7 +190,7 @@ You can ask your tutor window at any step: it reads your `git status`, `git log`
 
 ## Your project: something is missing (git, GitHub, .env, card, GSE-One, trainer)
 
-In your project folder: `~/ai4se/ai4se-kit/tutor check`. It changes nothing and prints one line per check: `OK`, or `TO DO` with the exact command that fixes it. Run each fix, then the check again, until the last line says `All OK.`
+In your project folder: `~/ai4se/ai4se-kit/tutor check`. It changes nothing and prints one line per check: `OK`, or `TO DO` with the exact command that fixes it. Run each fix, then the check again, until the last line says `All OK.` For the label and the trainer lines, `~/ai4se/ai4se-kit/tutor invite` does both fixes in one command.
 
 ## Pushing CalcApp to your GitHub fails
 

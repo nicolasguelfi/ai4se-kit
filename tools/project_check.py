@@ -250,7 +250,7 @@ def main() -> int:
         elif LABEL in names:
             say("OK", f"label {LABEL} on GitHub")
         else:
-            say("TO DO", f"label {LABEL} on GitHub", f"gh label create {LABEL} --color {LABEL_COLOR} --force -R {repo}")
+            say("TO DO", f"label {LABEL} on GitHub", f"gh label create {LABEL} --color {LABEL_COLOR} --force -R {repo} (or: {tutor} invite)")
 
     # 11. trainer is a collaborator (or invited)
     what = f"trainer {TRAINER} on the repository"
@@ -267,7 +267,7 @@ def main() -> int:
         if code == 0 and TRAINER.lower() in (l.strip().lower() for l in out.splitlines()):
             say("OK", "trainer invited (the trainer accepts it)")
         else:
-            say("TO DO", what, f'gh api -X PUT "repos/{repo}/collaborators/{TRAINER}"')
+            say("TO DO", what, f'gh api -X PUT "repos/{repo}/collaborators/{TRAINER}" (or: {tutor} invite)')
 
     # 12. everything pushed (local view of origin: no network)
     what = "every branch pushed to origin"
