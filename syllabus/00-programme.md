@@ -419,7 +419,7 @@ checkpoints (see [recovery](recovery.md)).
 | 09:05 | **Deployment** (30 min): from code to a service; how GSE-One deploys |
 | 09:35 | The sprint session opens: back to your project (`/gse-resume`) |
 | 09:45 | Your stack: choose it with opencode, start from it (`tutor stack`); an existing project keeps its technology |
-| 10:00 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements (on two models: optional appendix **PRACTICE-26 — Compare two models**, hd12) |
+| 10:00 | **PRACTICE-23 — Your mini-project in short sprints**: your trainer's advice, the plan, then the requirements (on two models: optional appendix **PRACTICE-27 — Compare two models**, hd12) |
 | 11:00 | Your sprints go on, at your own pace |
 
 **Goals.** Understand the path from code to a live service and what can go wrong on it;
@@ -498,7 +498,8 @@ at 15:50; your day review from 16:00.
 | 10:45 | Your last sprints go on |
 | 13:45 | Your last sprint goes on |
 | 14:00 | The last task: hunt the empty shells, README project card with known limits and « Ethics and compliance » |
-| 14:30 | **PRACTICE-25 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push — **closure** at 15:00, then no more change |
+| 14:30 | **PRACTICE-25 — Deliver, then freeze**: `/gse-deliver`, tag `demo`, push |
+| 14:50 | **PRACTICE-26 — Hand in your sessions**: `tutor sessions` in a plain terminal — **closure** at 15:00, then no more change |
 
 **Goals.** Open each sprint with your trainer's advice; finish rather than start; deliver something that really
 works and say honestly what is real and what is a placeholder.
@@ -542,7 +543,7 @@ limits and « Ethics and compliance ».
 - Review (about 4 minutes): 4 or 5 points, including ethics and rules, keep / change / drop, and your Monday-morning action.
 
 **Activities.** Your demo and final review; open discussion; evaluation questionnaire (the course's main feedback
-channel, together with the `ai4se-ed2` issues). Two optional appendices: **PRACTICE-26 — Compare two models** (during the first sprint) and **PRACTICE-27 — Deploy your project** (any time after you delivered an increment; CalcApp as fallback).
+channel, together with the `ai4se-ed2` issues). Two optional appendices: **PRACTICE-27 — Compare two models** (during the first sprint) and **PRACTICE-28 — Deploy your project** (any time after you delivered an increment; CalcApp as fallback).
 
 **Artefacts produced.** Your demo; certificate of attendance.
 

@@ -12,7 +12,8 @@
 | 12:45 | 60 | Lunch |
 | 13:45 | 15 | Your last sprint goes on |
 | 14:00 | 30 | The last task: empty shells and README (sheet « Deliver, Then Freeze », step 1), then your final demo slides (sections « Prepare your final demo » and « Finish your demo slides ») |
-| 14:30 | 30 | PRACTICE-25 — Deliver, tag `demo`, push: the closure at 15:00 |
+| 14:30 | 20 | PRACTICE-25 — Deliver, tag `demo`, push |
+| 14:50 | 10 | PRACTICE-26 — Hand in your sessions (sheet « Hand In Your Sessions »): the closure at 15:00 |
 
 ## Learning goals
 
@@ -28,7 +29,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 your last sprints, at your own pace · from about 14:00, the last task: empty shells and README · 14:30 deliver, tag `demo`, push: the **closure** at 15:00, then no more change · 15:00 your demo and final review, about 11 minutes each · 16:30 open discussion on the training · 16:45 the evaluation questionnaire, certificates, resources. First, in a terminal: `~/ai4se/ai4se-kit/tutor update`, then in your project folder `~/ai4se/ai4se-kit/tutor check` until the last line says « All OK. » (run each fix it gives); then `opencode`, `/gse-resume` and `/gse-plan --strategic`.
+**Today.** 09:15 your last sprints, at your own pace · from about 14:00, the last task: empty shells and README · 14:30 deliver, tag `demo`, push · 14:50 hand in your sessions: the **closure** at 15:00, then no more change · 15:00 your demo and final review, about 11 minutes each · 16:30 open discussion on the training · 16:45 the evaluation questionnaire, certificates, resources. First, in a terminal: `~/ai4se/ai4se-kit/tutor update`, then in your project folder `~/ai4se/ai4se-kit/tutor check` until the last line says « All OK. » (run each fix it gives); then `opencode`, `/gse-resume` and `/gse-plan --strategic`.
 
 **Each sprint opens with `/gse-plan --strategic`**: your trainer's advice (accept, keep for later, or decline with a reason), the tasks not delivered, then 3 points. Each sprint ends with `/gse-deliver` and a push.
 
@@ -51,7 +52,7 @@ GSE-One: `§ 8 — Complexity Budget`; `§ 3.4 — Backlog`; `§ 3.7 — Quality
 
 **The last task of your last sprint** (from about 14:00), done through GSE-One like any task, on its task branch. An *empty shell* looks finished but does nothing — a button with no action, a function that raises `NotImplemented`, a `TODO`, fake data. Find them before your audience does: remove them, or list them as known limits. Then `/gse-deliver` delivers everything, README included.
 
-**The closure (15:00)**: deliver, tag `demo`, push; then the **freeze** — no more change to the app's code. Once delivered, the sprint is closed: a limit found now is said in the demo and becomes the first task of the next sprint (`/gse-task` opens it — this is also how you keep developing after the course).
+**The closure (15:00)**: deliver, tag `demo`, push, hand in your sessions; then the **freeze** — no more change to the app's code. Once delivered, the sprint is closed: a limit found now is said in the demo and becomes the first task of the next sprint (`/gse-task` opens it — this is also how you keep developing after the course).
 
 **README: your project card.** The last task of your sprint. What a reader sees first on GitHub:
 
@@ -135,7 +136,7 @@ rm -f .coverage
 git add docs/demo/slides.md && git commit -m "docs: final demo slides"
 ```
 
-### Exercise — Deliver, Then Freeze (about 30 minutes)
+### Exercise — Deliver, Then Freeze (about 20 minutes)
 
 *Code review, living documentation, delivery*
 
@@ -150,7 +151,7 @@ git add docs/demo/slides.md && git commit -m "docs: final demo slides"
 1. First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the empty shells (`git grep -n -E "NotImplemented|TODO|FIXME"`, click every button, run your demo); write the README project card (pitch, how to run it, live address if deployed (appendix), "Known limits", an "Ethics and compliance" section: AI in the app? Personal data, licences, secrets — one line each).
 2. When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.
 3. Push the delivery, then mark it as the demo version (a tag, not a commit). In opencode: « Push the branch "main" with its tags to "origin", then create the tag "demo" on "main" and push it. Show me the result. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject && git push origin main --tags && git tag demo main && git push origin demo`.
-4. This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).
+4. Then the freeze: no more change to the app's code. Next: hand in your sessions (sheet « Hand In Your Sessions »); that is the closure. Your demo and final review follow (slide « Your Demo and Final Review »).
 5. A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.
 
 **Done when:** The tag `demo` is on GitHub, on the delivered commit, and its README shows the project card and the known limits.
@@ -160,6 +161,32 @@ git add docs/demo/slides.md && git commit -m "docs: final demo slides"
 **If stuck:** A HIGH finding blocks the merge? Small: fix it now. Otherwise accept the risk at the Gate and list it in the known limits. Then your tutor window → raise your hand.
 
 **Debrief:** How many empty shells did you find? Which limit would you rather say yourself than have a visitor find? After the course: the delivered sprint is closed; `/gse-task` (or `/gse-plan`) opens the next one — new task branches, a new `/gse-deliver`.
+
+
+### Exercise — Hand In Your Sessions (about 10 minutes)
+
+*Reproducibility, data protection*
+
+**Goal:** Your trainer receives the opencode sessions of your mini-project, password-protected, to study how GSE-One and the agent worked with you.
+
+**For:** Everyone, once the tag « demo » is pushed.
+
+**0. Before you start:** The tag `demo` is on GitHub (sheet « Deliver, Then Freeze »); the trainer has given the room's zip password; if your project never deployed on the course server, the course file your trainer sent you is at hand (you will paste only its `COOLIFY_API_TOKEN=` line).
+
+**Steps:**
+
+1. Open a plain terminal — not opencode, not the tutor window: the password you type must never land in a session. Run `~/ai4se/ai4se-kit/tutor update`.
+2. `cd ~/ai4se/miniproject` (your mini-project's folder, the one with the `.env`).
+3. `~/ai4se/ai4se-kit/tutor sessions`. It lists the opencode sessions of this project, sub-agent sessions included. Read the list, then type `yes`.
+4. Type the room's password twice (nothing shows while you type).
+5. Only if it asks « Course key: »: paste the `COOLIFY_API_TOKEN=…` line of the course file (nothing shows; it is not saved).
+6. Read the end. It must say « Received: the server stored exactly your file. » It also says how many times the course key appears in your sessions: if it is not 0, tell your trainer.
+
+**Done when:** The command printed « Received: the server stored exactly your file. »
+
+**If stuck:** « zip not found » (Ubuntu/WSL): `sudo apt-get install -y zip`, then step 3 again. The sending failed: your zip is kept in `~/ai4se/sessions-export/`; in the same folder, `~/ai4se/ai4se-kit/tutor sessions --send` sends it again. « no opencode session found »: you are not in your mini-project's folder. Then raise your hand.
+
+**Debrief:** What will your trainer see in your sessions that your code alone does not show?
 
 ### Frequent errors
 
