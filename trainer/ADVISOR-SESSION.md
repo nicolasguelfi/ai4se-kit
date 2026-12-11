@@ -13,7 +13,8 @@ open their next sprint (`/gse-plan`): accept into the sprint, keep in the pool, 
    `git log`, `git diff` on `refs/remotes/origin/*`.
 2. **Your only output to a learner is an advisor ticket**, created with
    `advisor_tickets.py create` (step 5), and **only after the trainer said yes to that
-   ticket**. Show it first with `--dry-run`.
+   ticket**. Show it first with `--dry-run`. Whatever the trainer wants to tell a learner goes through a
+   ticket: no comment on another issue, no message elsewhere.
 3. **Ask the trainer only by a short multiple-choice question** (one question, the problem restated
    simply, the advantages and drawbacks of each option, your recommendation). For several tickets or
    data to show, use a board (Claude: the `review-board` skill and its generator `review_board.py`; otherwise a
@@ -74,7 +75,8 @@ Advice that breaks one of these rules is wrong for this course, even if it is go
 - The project uses one of the two course stacks (TypeScript or Python, `$KIT/starters/`), or a project the
   learner already had, which keeps its technology.
 - Deployment follows `$KIT/syllabus/deploy-target.md`; deploying is optional.
-- The final demo lasts about 6 minutes: prefer advice that makes the demo work over new features.
+- The final demo: about 7 minutes of slides (`docs/demo/slides.md`), then about 3 minutes of the app live
+  from the tag `demo`: prefer advice that makes the demo work over new features.
 - The learner reads the advice when their next sprint opens: one ticket = one task of that sprint.
 
 Details: `$KIT/syllabus/hd09-day5-am.md` (day 5: sprints, card, stacks), `$KIT/syllabus/hd11-day6-am.md`
@@ -95,7 +97,12 @@ Details: `$KIT/syllabus/hd09-day5-am.md` (day 5: sprints, card, stacks), `$KIT/s
 
 1. **Refresh the board** — `python3 "$KIT/trainer/advisor.py" --roster "$ROSTER"` (fetches what was pushed,
    writes `advisor.html` next to the roster). Read its alerts. Ask the trainer which learner and project
-   to inspect (QCM), or propose the rows that need attention first.
+   to inspect (QCM), or propose the rows that need attention first. Four alerts check each delivery:
+   *tag missing* (the release notes name a tag GitHub does not have), *delivered, not pushed* (the release
+   names a commit GitHub does not have), *live behind* (the app was deployed before the last delivery),
+   *course file not ignored* (`.env`, `.env.training` or `env-training.txt` not in `.gitignore`). A note
+   « task branch(es) … not on GitHub yet » is normal in Full mode until `/gse-deliver`: it answers a learner who
+   thinks the agent did nothing (the work sits in local worktrees).
 2. **Inspect, read-only** — in the cache clone: `.gse/config.yaml` (mode), `.gse/status.yaml` (state,
    health, budget), `.gse/profile.yaml` (the learner's level: adapt the wording), `.gse/plan.yaml` (sprint,
    steps done and left), `.gse/backlog.yaml` (tasks, test evidence), `.gse/decisions.md`,
@@ -107,8 +114,12 @@ Details: `$KIT/syllabus/hd09-day5-am.md` (day 5: sprints, card, stacks), `$KIT/s
    `git remote set-url --push origin DISABLED`), install its dependencies in an environment outside any synced
    folder, run its tests and start the application. Cite what you measured (tests passed, coverage, pages
    answering) next to what `.gse/` declares; a difference between the two is a finding. Never commit in the
-   working copy.
-3. **Propose tickets** — at most three per project and per round, the most useful first. Two kinds:
+   working copy. *Live behind* is a proxy (deployment time against delivery time): confirm it before a ticket —
+   static app: build the delivered commit and compare the main bundle name with the one the live page
+   references; server app: call a page or route the last sprint added.
+3. **Propose tickets** — first read `.gse/plan.yaml`: a ticket is read only when the next sprint opens
+   (`/gse-plan`). If a sprint was opened less than an hour ago, or it is the last sprint before the closure, say so
+   to the trainer with the proposal. At most three per project and per round, the most useful first. Two kinds:
    *product* (a bug, a missing test, a requirement not met) and *method* (a skipped review, tests
    declared but absent, decisions not recorded, a sprint too big). One ticket = one problem, small enough
    for one task. Write each in English, the course language:
@@ -146,6 +157,21 @@ Details: `$KIT/syllabus/hd09-day5-am.md` (day 5: sprints, card, stacks), `$KIT/s
    Every minute it reads each roster repository (`git ls-remote`), the trainer's pending invitations and the
    repositories newly shared by a roster learner. Tell the trainer at each push; add a newly shared repository
    of a roster learner to `roster.csv`; never accept an invitation for the trainer.
+
+   And the read-only secret-leak watcher in a third terminal (the state folder holds mirrors: keep it next to the
+   roster, outside any repository; the course file is read only to search for the exact value of its key):
+
+   ```bash
+   python3 -I "$KIT/trainer/advisor_secret_watch.py" --roster "$ROSTER" --state "$(dirname "$ROSTER")/secret-watch" --token-file "$(dirname "$ROSTER")/.env.training"
+   ```
+
+   It prints `OK …` once when armed, then one `LEAK <repo> <commit> <file> <kind>` line per finding, never the
+   secret itself (`--since YYYY-MM-DD` adds the other public repositories of the roster accounts pushed since that
+   date). On a `LEAK` line: tell the trainer at once, with the repository, commit, file and kind only. Revoking
+   the key is the trainer's decision. Never push to, rewrite or open an issue on a learner's repository because
+   of a leak. Running the watchers through an agent tool that expires (Claude Code's Monitor: 30 minutes),
+   re-arm them at each expiry notice, and keep the `OK` line in the output filter: without it, an armed watch
+   and a dead one look the same.
 
 **Commands are always runnable as written**: never a placeholder in angle brackets inside a command; a value
 that changes is a shell variable defined by a command just before (step 0, step 5).

@@ -28,6 +28,7 @@ Run it again whenever you want a fresh view: it fetches the latest pushed state 
 | Tasks | `.gse/backlog.yaml`: tasks of the sprint by status; points consumed on the budget |
 | Tests | `.gse/backlog.yaml`: produced tasks with passing test evidence — **as declared**, tests are not re-run |
 | Alerts | nothing pushed for a while · produced tasks without test evidence · failing tests · open review findings · over budget · `.gse/` ignored by git · repository not readable · live app not answering |
+| Delivery checks (in Alerts) | the last `docs/sprints/sprint-NN/release.md`: *tag missing* (its `tag` is not on GitHub) · *delivered, not pushed* (its `commit` is not on GitHub) · *live behind* (`.gse/deploy.json` `last_deploy_at` older than that delivery — a proxy, confirm it) · *course file not ignored* (`.env`, `.env.training` or `env-training.txt` not matched by `.gitignore`, checked with git itself); note: task branches of `.gse/backlog.yaml` not on GitHub yet (normal in Full mode until `/gse-deliver`) |
 | Live app | the `url` column of the roster, or `.gse/deploy.json`; one HTTP call |
 
 **Privacy.** The roster and the page hold names: keep both outside any repository. The clones are stored in
@@ -96,6 +97,24 @@ Upload contract the server must follow: `POST <address>`, header `Authorization:
 Classic zip encryption is weak: keep the collection private, and revoke the course key after the closure.
 
 Open one archive: `unzip sessions-v07-….zip` (asks for the room password).
+
+## advisor_secret_watch.py — secret leaks in the learners' repositories
+
+Read-only: it keeps a mirror of each roster repository (push URL disabled), fetches it every `--interval`
+seconds (180) and scans only the commits not scanned before — added lines and added file names. One line per
+finding, never the secret itself:
+
+```bash
+python3 -I ~/ai4se/ai4se-kit/trainer/advisor_secret_watch.py --roster ~/somewhere-private/roster.csv --state ~/somewhere-private/secret-watch --token-file ~/somewhere-private/.env.training
+```
+
+`LEAK <repo> <commit7> <file> <kind>` — kinds: the exact value of the course key (read from `--token-file`,
+only to search for it), a `COOLIFY_API_TOKEN` assignment, a Coolify-shaped token, GitHub, Anthropic, OpenAI,
+AWS or Slack keys, a private-key block, a generic token assignment, a secret-like file name (`.env*`,
+`env-training*`, `*.pem`, `id_rsa`…; `.env.example` and the like excepted). `OK …` once when armed, `WARN` when a
+repository stays unreadable three cycles in a row, `INFO` when `--since YYYY-MM-DD` takes in another public
+repository of a roster account. `--once` makes one pass. On a `LEAK`: the trainer decides (revoke the key); never
+push to, rewrite or open an issue on the learner's repository. Delete the state folder after the course.
 
 ## Course VM template (Ubuntu)
 

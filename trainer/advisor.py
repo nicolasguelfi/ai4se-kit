@@ -26,6 +26,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -137,6 +138,60 @@ def http_status(url: str) -> str:
         return "no answer"
 
 
+COURSE_FILES = (".env", ".env.training", "env-training.txt")
+
+
+def not_ignored(gitignore: str) -> list[str]:
+    """The course-file names a .gitignore does NOT ignore (git's own matching, in a scratch repository)."""
+    with tempfile.TemporaryDirectory(prefix="advisor-ignore-") as tmp:
+        if run(["git", "init", "-q", tmp], timeout=20)[0]:
+            return []
+        Path(tmp, ".gitignore").write_text(gitignore, encoding="utf-8")
+        rc, out = run(["git", "check-ignore", *COURSE_FILES], Path(tmp), timeout=20)
+        ignored = {l.strip() for l in out.splitlines()}
+        return [f for f in COURSE_FILES if f not in ignored]
+
+
+def delivery_checks(git: Path, ns: str, ref: str, state_ref: str, tree: list[str], d: dict, apps: list, tasks: list) -> None:
+    """Four checks at each delivery (advisor, edition 2: each one seen on several projects)."""
+    # 1-2. The last release notes name a tag and a commit: both must be on GitHub.
+    rel = sorted((p for p in tree if p.endswith("/release.md")),
+                 key=lambda p: int(m.group(1)) if (m := re.search(r"sprint-(\d+)", p)) else 0)
+    when = None
+    if rel:
+        text = show(git, state_ref, rel[-1]) or ""
+        fm = text.split("---")[1] if text.startswith("---") and text.count("---") >= 2 else text
+        n = (re.search(r"sprint-(\d+)", rel[-1]) or re.search(r"(\d+)", "0")).group(1)
+        tag, commit = grab(fm, "tag"), grab(fm, "commit")
+        d["last_release"] = f"sprint {n}" + (f" · tag {tag}" if tag else "")
+        if tag and run(["git", "rev-parse", "-q", "--verify", f"refs/tags/{tag}"], git, timeout=20)[0]:
+            d["alerts"].append(f"tag missing: the release notes of sprint {n} name {tag}, not on GitHub (git push origin {tag})")
+        if re.fullmatch(r"[0-9a-f]{7,40}", commit or ""):
+            rc, out = run(["git", "show", "-s", "--format=%cI", f"{commit}^{{commit}}"], git, timeout=20)
+            if rc:
+                d["alerts"].append(f"delivered, not pushed: the release of sprint {n} names commit {commit[:7]}, not on GitHub")
+            else:
+                when = parse_time(out.strip().splitlines()[0] if out.strip() else "")
+        when = when or parse_time(grab(fm, "updated") or grab(fm, "created"))
+    # 3. The live app was deployed before the last delivery: it serves an older version.
+    if when and apps:
+        dep = parse_time((apps[-1] or {}).get("last_deploy_at"))
+        if dep and (when - dep).total_seconds() > 120:
+            d["alerts"].append(f"live behind: last deployment {ago(dep)} ago, before the last delivery ({ago(when)} ago) — /gse-deploy again")
+    # 4. The course file must be ignored by git before it is pasted.
+    missing = not_ignored(show(git, ref, ".gitignore") or "")
+    if missing:
+        d["alerts"].append("course file not ignored by git: " + ", ".join(missing) +
+                           " — the .gitignore loop of syllabus/deploy-target.md, step 2")
+    # Work declared in backlog.yaml that GitHub cannot see yet (normal in Full mode until /gse-deliver).
+    hidden = [str((i.get("git") or {}).get("branch")) for i in tasks
+              if str(i.get("status")) in ("in-progress", "review", "reviewed", "fixing", "done")
+              and (i.get("git") or {}).get("branch")
+              and run(["git", "rev-parse", "-q", "--verify", f"{ns}/{(i.get('git') or {}).get('branch')}"], git, timeout=20)[0]]
+    if hidden:
+        d["notes"].append(f"{len(hidden)} task branch(es) declared in backlog.yaml, not on GitHub yet (local until /gse-deliver)")
+
+
 def inspect(entry: dict, cache: Path, fetch: bool, http: bool, stale_min: int) -> dict:
     d: dict = {"id": entry["id"], "name": entry.get("name", ""), "project": entry.get("project", ""),
                "repo": entry["repo"], "alerts": [], "notes": []}
@@ -226,6 +281,8 @@ def inspect(entry: dict, cache: Path, fetch: bool, http: bool, stale_min: int) -
             blocks = re.split(r"(?=RVW-\d+)", rv)
             d["high_open"] = sum(1 for b in blocks if re.search(r"\bHIGH\b", b[:400]) and not re.search(r"status:\s*(fixed|resolved|accepted)|✅", b[:600], re.I))
         d["docs"] = sorted({Path(p).name for p in out.splitlines() if p.count("/") == 3})
+        tree = out.splitlines()
+        apps: list = []
         try:
             dep = json.loads(t["deploy.json"]) if t["deploy.json"] else {}
             apps = dep.get("applications") or []
@@ -233,6 +290,7 @@ def inspect(entry: dict, cache: Path, fetch: bool, http: bool, stale_min: int) -
                 entry["url"] = (apps[-1] or {}).get("url", "")
         except ValueError:
             pass
+        delivery_checks(git, ns, ref, state_ref, tree, d, apps, cur)
 
     if entry.get("url"):
         d["url"] = entry["url"]
@@ -344,6 +402,8 @@ def render(rows: list[dict], roster: Path, stale_min: int) -> str:
             if r.get("done_steps") or r.get("pending"):
                 det.append("steps done: " + (", ".join(e(x) for x in r.get("done_steps", [])) or "none") +
                            " · left: " + (", ".join(e(x) for x in r.get("pending", [])) or "none"))
+            if r.get("last_release"):
+                det.append(f"last release: {e(r['last_release'])}")
             if r.get("docs"):
                 det.append("sprint documents: " + ", ".join(e(x) for x in r["docs"]))
             if r.get("state_branch") and r["state_branch"] != r.get("branch"):

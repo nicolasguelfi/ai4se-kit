@@ -138,6 +138,17 @@ terminal and stop it with Ctrl-C:
 bash ~/ai4se/ai4se-kit/trainer/advisor_watch.sh --roster ~/ai4se-advisor/roster.csv
 ```
 
+A second read-only watcher looks for secrets pushed by mistake (the course key, other API keys, `.env` files).
+It prints one `LEAK` line per finding with the repository, commit, file and kind — never the secret. Revoking a
+key is your decision; the agent never touches the learner's repository because of a leak:
+
+```bash
+python3 -I ~/ai4se/ai4se-kit/trainer/advisor_secret_watch.py --roster ~/ai4se-advisor/roster.csv --state ~/ai4se-advisor/secret-watch --token-file ~/ai4se-advisor/.env.training
+```
+
+The board also checks each delivery: tag missing on GitHub, delivery not pushed, live app older than the last
+delivery, course file not ignored by git.
+
 **Good advice** (what the agent aims for): at most 3 per project and per round; one problem per ticket;
 precise evidence (file and line, commit, `.gse/` field); in English, the course language. Two kinds:
 *product* (a bug, a missing test, a requirement not met) and *method* (a skipped review, tests declared but
@@ -204,7 +215,7 @@ the next sprint).
 - Tickets are visible to anyone who can see the repository (public for CalcApp): no name, no grade, no personal
   judgement in them — only the technical or method problem.
 - The repository copies (`~/ai4se-advisor/.advisor-cache/`, `~/ai4se-advisor/work/`) have push disabled;
-  delete them after the course, with the watcher's state (`~/ai4se-advisor/watch/`).
+  delete them after the course, with the watchers' state (`~/ai4se-advisor/watch/`, `~/ai4se-advisor/secret-watch/`).
 
 Technical documentation: [`README.md`](README.md). Procedure followed by the agent:
 [`ADVISOR-SESSION.md`](ADVISOR-SESSION.md).
