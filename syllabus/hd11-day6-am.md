@@ -99,7 +99,17 @@ Show me the file, then commit it with the files the coverage tool changed. »
 
 ### Key ideas
 
-About 10 minutes.
+About 10 minutes. Part 4 with your own words, and the check of the numbers — in opencode, one prompt at a time:
+
+« Help me write part 4 « GSE-One » of docs/demo/slides.md: ask me one question at a time for 3 strengths and 3 weaknesses of GSE-One, each with a moment I lived in this project. Write my answers in my own words; change nothing else in the file. »
+
+« Check the numbers of part 3 of docs/demo/slides.md: run again the commands of its « Appendix » slide, show me their raw output next to the numbers of part 3, and correct part 3 and « Appendix » where they differ. Then commit docs/demo/slides.md with the message « docs: final demo slides ». »
+
+Read the file in the Markdown preview (Ctrl+Shift+V; macOS: Cmd+Shift+V).
+
+### Demo slides: manual variant
+
+Write part 4 in your editor, then check the numbers in a terminal:
 
 1. Write part 4 yourself: 3 strengths and 3 weaknesses of GSE-One, each with a moment you lived.
 2. Check the sizes in a terminal:
