@@ -29,7 +29,7 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Today.** 09:15 your last sprints, at your own pace · from about 14:00, the last task: empty shells and README · 14:30 deliver, tag `demo`, push · 14:50 hand in your sessions: the **closure** at 15:00, then no more change · 15:00 your demo and final review, about 11 minutes each · 16:30 open discussion on the training · 16:45 the evaluation questionnaire, certificates, resources. First, in a terminal: `~/ai4se/ai4se-kit/tutor update`, then in your project folder `~/ai4se/ai4se-kit/tutor check` until the last line says « All OK. » (run each fix it gives); then `opencode`, `/gse-resume` and `/gse-plan --strategic`.
+**Today.** 09:15 your last sprints, at your own pace · from about 14:00, the last task: empty shells and README, then your final demo slides with opencode · 14:30 deliver, tag `demo`, push · 14:50 hand in your sessions: the **closure** at 15:00, then no more change · 15:00 your demo and final review, about 11 minutes each · 16:30 open discussion on the training · 16:45 the evaluation questionnaire, certificates, resources. First, in a terminal: `~/ai4se/ai4se-kit/tutor update`, then in your project folder `~/ai4se/ai4se-kit/tutor check` until the last line says « All OK. » (run each fix it gives); then `opencode`, `/gse-resume` and `/gse-plan --strategic`.
 
 **Each sprint opens with `/gse-plan --strategic`**: your trainer's advice (accept, keep for later, or decline with a reason), the tasks not delivered, then 3 points. Each sprint ends with `/gse-deliver` and a push.
 
