@@ -13,8 +13,8 @@ with the password your trainer gives in the room (zip asks for it twice; it neve
 the command line). The zip is written to ~/ai4se/sessions-export/, outside every repository.
 Nothing is committed or pushed.
 
-Sending uses the course key of the project's .env (COOLIFY_API_TOKEN, the one used to deploy),
-passed to curl on its standard input, never as an argument, never printed or saved elsewhere;
+Sending uses the course key of the project's .env (COOLIFY_API_TOKEN, the one used to deploy;
+if the .env has none, it asks for it without echo and does not save it), passed to curl on its standard input, never as an argument, never printed or saved elsewhere;
 it says « received » only when the server reports the same SHA-256 and size.
 """
 import datetime
@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from getpass import getpass
 from pathlib import Path
 
 HOME = Path.home()
@@ -284,11 +285,19 @@ def send(root=None) -> int:
     size, digest = out.stat().st_size, sha256(out)
     print(f"Sending {out} ({size / 1024 / 1024:.1f} MB, SHA-256 {digest[:16]}…)")
     url = os.environ.get("AI4SE_UPLOAD_URL") or UPLOAD_URL
+    if not (url.startswith(UPLOAD_URL.rsplit("/", 1)[0] + "/") or url.startswith("http://127.0.0.1:")):
+        return die("AI4SE_UPLOAD_URL may only point to the course upload service")  # the course key goes nowhere else
     root = root or project_root()
     tok = env_value(root, "COOLIFY_API_TOKEN") if root else ""
-    if not tok or any(c in tok for c in '"\\\n\r'):
-        return die("no COOLIFY_API_TOKEN in this project's .env — run it in your mini-project folder "
-                   f"(the one you deploy); the zip stays in {out.parent}")
+    if not tok:
+        print("Your project's .env has no course key (COOLIFY_API_TOKEN).")
+        print("Paste the COOLIFY_API_TOKEN line of the course file your trainer sent you (nothing shows; it is not saved).")
+        tok = getpass("Course key: ").strip()
+        if tok.startswith("COOLIFY_API_TOKEN="):
+            tok = tok.split("=", 1)[1].strip().strip('"').strip("'")
+    if not tok or any(c in tok for c in '"\\\n\r '):
+        return die(f"no valid course key — ask your trainer for the course file; the zip stays in {out.parent}, "
+                   "then « tutor sessions --send »")
     config = (f'header = "Authorization: Bearer {tok}"\n'
               f'header = "X-Label: {label}"\n'
               'header = "Content-Type: application/zip"\n')
@@ -299,8 +308,8 @@ def send(root=None) -> int:
     except OSError as e:
         return die(f"curl could not start: {e}")
     if p.returncode != 0 and "401" in p.stderr:
-        return die("the server refused your course key: check COOLIFY_API_TOKEN in this project's .env "
-                   "(the one you deploy with), then « tutor sessions --send »")
+        return die("the server refused the course key (check COOLIFY_API_TOKEN in this project's .env, or the line "
+                   "you pasted), then « tutor sessions --send »")
     if p.returncode != 0:
         return die(f"sending failed: {p.stderr.strip() or 'curl exit ' + str(p.returncode)} — the zip stays in {out.parent}; "
                    "try again later with « tutor sessions --send »")
