@@ -119,3 +119,12 @@ Keep the better version, and say why in the tracking sheet.
 Show the version you froze: `git switch --detach demo`, then start the app. If it still
 fails, show the requirements, the tests and the release notes: the process is what is
 judged. Afterwards, `git switch main`.
+
+## 20. My review takes too long (short sprints)
+In Full mode `/gse-review` runs seven agents (six reviewers, then the devil's advocate), each in a fresh
+context that re-reads the change and the sprint documents: with 3-point sprints its cost is almost fixed.
+Two sprints out of three, ask only for the devil's advocate: « For this sprint, run only the devil's advocate review, not the full review. The full review comes back every third sprint. »
+(`/gse-review --devil-only`). It still challenges what the agent produced, and `/gse-deliver` accepts it.
+Every third sprint, the full review (`/gse-review`). The agent does not remember this rhythm: count your
+sprints. While a review runs, do not edit or commit in the project: read the change yourself (`git diff`)
+and compare your findings with the agent's, or test the app against the acceptance criteria.

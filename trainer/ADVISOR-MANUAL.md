@@ -152,7 +152,8 @@ delivery, course file not ignored by git.
 **Good advice** (what the agent aims for): at most 3 per project and per round; one problem per ticket;
 precise evidence (file and line, commit, `.gse/` field); in English, the course language. Two kinds:
 *product* (a bug, a missing test, a requirement not met) and *method* (a skipped review, tests declared but
-absent, a decision not recorded, a sprint too big).
+absent, a decision not recorded, a sprint too big). A devil's-advocate-only review two sprints out of three is the course rule for
+short sprints, not a skipped review.
 
 Create a ticket **by hand**, without an agent — write the text to a file, then a dry run:
 

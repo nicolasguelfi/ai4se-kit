@@ -72,6 +72,9 @@ Advice that breaks one of these rules is wrong for this course, even if it is go
   finding is a choice of mode that is not recorded as a `DEC-NNN` (spec `§ P7 — Risk-Based Decision
   Classification`, `§ 11 — Decision Journal`).
 - Sprints of 3 complexity points, opened by `/gse-plan --strategic`, closed by `/gse-deliver` and a push.
+- On these short sprints a devil's-advocate-only review (`/gse-review --devil-only`) is allowed two sprints out of
+  three (syllabus FAQ 20). It is not a skipped review: flag only a delivery with no review at all, or no full
+  review over three sprints.
 - The project uses one of the two course stacks (TypeScript or Python, `$KIT/starters/`), or a project the
   learner already had, which keeps its technology.
 - Deployment follows `$KIT/syllabus/deploy-target.md`; deploying is optional.
@@ -99,8 +102,10 @@ Details: `$KIT/syllabus/hd09-day5-am.md` (day 5: sprints, card, stacks), `$KIT/s
    writes `advisor.html` next to the roster). Read its alerts. Ask the trainer which learner and project
    to inspect (QCM), or propose the rows that need attention first. Four alerts check each delivery:
    *tag missing* (the release notes name a tag GitHub does not have), *delivered, not pushed* (the release
-   names a commit GitHub does not have), *live behind* (the app was deployed before the last delivery),
-   *course file not ignored* (`.env`, `.env.training` or `env-training.txt` not in `.gitignore`). A note
+   names a commit GitHub does not have, or an advisor ticket says « Delivered in vX.Y.Z » and that tag is not on
+   GitHub), *live behind* (the app was deployed before the last delivery), *course file not ignored* (`.env` or
+   `.env.training` not in `.gitignore`; `env-training.txt` alone is a note). A version tag no release notes cite is
+   a note too: a delivery made outside `/gse-deliver`, or notes not pushed. A note
    « task branch(es) … not on GitHub yet » is normal in Full mode until `/gse-deliver`: it answers a learner who
    thinks the agent did nothing (the work sits in local worktrees).
 2. **Inspect, read-only** — in the cache clone: `.gse/config.yaml` (mode), `.gse/status.yaml` (state,

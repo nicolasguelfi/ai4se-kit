@@ -152,7 +152,8 @@ def not_ignored(gitignore: str) -> list[str]:
         return [f for f in COURSE_FILES if f not in ignored]
 
 
-def delivery_checks(git: Path, ns: str, ref: str, state_ref: str, tree: list[str], d: dict, apps: list, tasks: list) -> None:
+def delivery_checks(git: Path, ns: str, ref: str, state_ref: str, tree: list[str], d: dict, apps: list, tasks: list,
+                    repo: str = "") -> None:
     """Four checks at each delivery (advisor, edition 2: each one seen on several projects)."""
     # 1-2. The last release notes name a tag and a commit: both must be on GitHub.
     rel = sorted((p for p in tree if p.endswith("/release.md")),
@@ -180,9 +181,38 @@ def delivery_checks(git: Path, ns: str, ref: str, state_ref: str, tree: list[str
             d["alerts"].append(f"live behind: last deployment {ago(dep)} ago, before the last delivery ({ago(when)} ago) — /gse-deploy again")
     # 4. The course file must be ignored by git before it is pasted.
     missing = not_ignored(show(git, ref, ".gitignore") or "")
-    if missing:
-        d["alerts"].append("course file not ignored by git: " + ", ".join(missing) +
-                           " — the .gitignore loop of syllabus/deploy-target.md, step 2")
+    msg = "course file not ignored by git: " + ", ".join(missing) + " — the .gitignore loop of syllabus/deploy-target.md, step 2"
+    if set(missing) & {".env", ".env.training"}:
+        d["alerts"].append(msg)
+    elif missing:  # only the copy env-training.txt: a learner who never saves it in the project is safe
+        d["notes"].append(msg)
+    # A version tag on GitHub that no release notes cite: a delivery made outside /gse-deliver, or notes not pushed.
+    cited = {grab(show(git, state_ref, p) or "", "tag") for p in tree if p.endswith("/release.md")}
+    rc, out = run(["git", "tag", "-l", "v[0-9]*"], git, timeout=20)
+    orphan = [t for t in out.split() if re.fullmatch(r"v\d+\.\d+\.\d+", t) and t not in cited]
+    if orphan:
+        d["notes"].append("tag(s) on GitHub with no release notes citing them: " + ", ".join(orphan[-3:]))
+    # 2b. An advisor ticket closed « Delivered in vX.Y.Z » (GSE-One comments from the learner's machine) whose tag
+    # GitHub does not have: delivered locally, not pushed. Needs gh signed in; otherwise skipped with a note.
+    m = re.fullmatch(r"(?:https://github\.com/)?([\w.-]+/[\w.-]+?)(?:\.git)?/?", repo or "")
+    if m:
+        rc, out = run(["gh", "issue", "list", "-R", m.group(1), "--label", "gse-advisor", "--state", "closed",
+                       "--limit", "100", "--json", "number,comments"], timeout=60)
+        if rc:
+            d["notes"].append("advisor tickets not read (gh not signed in, or no access): « Delivered in » check skipped")
+        else:
+            try:
+                issues = json.loads(out or "[]")
+            except ValueError:
+                issues = []
+            versions = set()
+            for i in issues:
+                for c in i.get("comments") or []:
+                    versions.update(re.findall(r"Delivered in (v?\d+\.\d+\.\d+)", c.get("body", "")))
+            for v in sorted(versions):
+                tag = v if v.startswith("v") else "v" + v
+                if run(["git", "rev-parse", "-q", "--verify", f"refs/tags/{tag}"], git, timeout=20)[0]:
+                    d["alerts"].append(f"delivered, not pushed: an advisor ticket says « Delivered in {v} », but {tag} is not on GitHub")
     # Work declared in backlog.yaml that GitHub cannot see yet (normal in Full mode until /gse-deliver).
     hidden = [str((i.get("git") or {}).get("branch")) for i in tasks
               if str(i.get("status")) in ("in-progress", "review", "reviewed", "fixing", "done")
@@ -290,7 +320,7 @@ def inspect(entry: dict, cache: Path, fetch: bool, http: bool, stale_min: int) -
                 entry["url"] = (apps[-1] or {}).get("url", "")
         except ValueError:
             pass
-        delivery_checks(git, ns, ref, state_ref, tree, d, apps, cur)
+        delivery_checks(git, ns, ref, state_ref, tree, d, apps, cur, entry["repo"] if ns != "refs/heads" else "")
 
     if entry.get("url"):
         d["url"] = entry["url"]

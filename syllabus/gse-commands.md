@@ -149,7 +149,7 @@ Calling an agent directly is fine to ask an expert a question. To apply the meth
 | `/gse-design --decision …` | architect | "I need to decide this now: … What are the options and their consequences?" |
 | `/gse-reqs --validate` | requirements-analyst | "Check my requirements: anything vague, contradictory or duplicated?" |
 | `/gse-review` | all reviewers, then devil-advocate | "Review what this sprint changed." |
-| `/gse-review --devil-only` | devil-advocate | "Challenge my work: play the devil's advocate only." |
+| `/gse-review --devil-only` | devil-advocate | "Challenge my work: play the devil's advocate only." Short sprints: two sprints out of three, the full review every third (FAQ 20). |
 | `/gse-review --task TASK-…` | all reviewers, on one task | "Review this task only: TASK-…" |
 | `/gse-tests --review-specs` | test-strategist | "Have the test specifications reviewed." |
 | `/gse-tests --review-strategy` | test-strategist | "Have the test strategy reviewed." |
