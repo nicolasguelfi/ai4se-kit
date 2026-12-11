@@ -158,10 +158,10 @@ def label_for(root: Path) -> str:
     if len(v) == 3 and v[0] == "v" and v[1:].isdigit():
         return v
     while True:
-        v = input("Your course number (vNN, as in your .env; ask the trainer if you have none): ").strip()
+        v = input("Your course identifier, with the v (such as: v01; it is DEPLOY_USER in your .env; ask the trainer if you have none): ").strip()
         if len(v) == 3 and v[0] == "v" and v[1:].isdigit():
             return v
-        print("  expected v followed by two digits, e.g. v07")
+        print("  expected the letter v followed by two digits, such as: v01")
 
 
 def build() -> int:
