@@ -15,13 +15,15 @@
 #   ~/ai4se/ai4se-kit/tutor gse           in your project folder: install GSE-One at the course version (opencode), commit it
 #   ~/ai4se/ai4se-kit/tutor check         in your project folder: check git, tutor window, GitHub, .env, card, GSE-One, trainer (changes nothing)
 #   ~/ai4se/ai4se-kit/tutor invite        in your project folder: label gse-advisor + invite the trainer on GitHub (once)
+#   ~/ai4se/ai4se-kit/tutor sessions      in your mini-project folder: zip its opencode sessions with the room password
+#   ~/ai4se/ai4se-kit/tutor sessions --send  send that zip to the trainer (address and token given in the room)
 #
 # Files (outside the kit, never committed):
 #   ~/.config/ai4se/tutor-paths        one folder per line, '#' = comment (default: the course folder)
 #   ~/.config/ai4se/tutor-model        optional: provider/model for the tutor (else kit default)
 #   ~/.config/ai4se/tutor-opencode.json  generated at each launch (do not edit)
 #   ~/.config/ai4se/tutor-context.md     generated at each launch (do not edit)
-# POSIX sh; needs only git and opencode (no jq, python or node); « tutor data », « tutor stack », « tutor check » and « tutor invite » run tools/*.py (python3).
+# POSIX sh; needs only git and opencode (no jq, python or node); « tutor data », « tutor stack », « tutor check », « tutor invite » and « tutor sessions » run tools/*.py (python3).
 
 set -eu
 
@@ -391,8 +393,9 @@ case "${1:-}" in
   stack)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/stack.py" "$@" ;;
   check)   shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec env AI4SE_KIT="$KIT" AI4SE_GSE_DIR="$GSE_DIR" AI4SE_HOME="$AI4SE_HOME" AI4SE_GSE_TAG="$GSE_TAG" python3 "$KIT/tools/project_check.py" "$@" ;;
   invite)  shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/invite_trainer.py" "$@" ;;
+  sessions) shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec env AI4SE_KIT="$KIT" AI4SE_HOME="$AI4SE_HOME" python3 "$KIT/tools/sessions_export.py" "$@" ;;
   data)    shift; command -v python3 >/dev/null 2>&1 || die "python3 not found"; exec python3 "$KIT/tools/data_mount.py" "$@" ;;
   config)  generate; printf '%s\n' "$GEN_JSON" ;;
-  help|-h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//' ;;
+  help|-h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)       cmd_open "$@" ;;
 esac

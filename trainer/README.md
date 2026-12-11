@@ -79,6 +79,23 @@ bash ~/ai4se/ai4se-kit/trainer/advisor_watch.sh --roster ~/somewhere-private/ros
 Options: `--project LABEL` (only the rows with this project label), `--since YYYY-MM-DD` (only repositories
 created since that date), `--interval SECONDS`, `--state DIR`. Bash 3.2 or later (the macOS one works).
 
+## Collecting the learners' opencode sessions (`tutor sessions`)
+
+Learner side, in the mini-project folder: `tutor sessions` lists the sessions whose folder is the project (or inside
+it, e.g. `.worktrees/`) plus their sub-agent sessions, asks a typed « yes », exports each one raw with
+`opencode session export`, writes `index.json` (ids, titles, times, model, tokens, cost, kit / GSE-One / opencode
+versions, and how many times the project's `COOLIFY_API_TOKEN` appears — never its value), and zips everything with
+`zip -e` (password given in the room, typed twice, never on the command line) into
+`~/ai4se/sessions-export/sessions-vNN-YYYYMMDD-HHMM.zip`. Nothing is committed or pushed.
+`tutor sessions --send` asks for the upload address and token (given in the room), then sends the newest zip.
+
+Upload contract the server must follow: `POST <address>`, header `Authorization: Bearer <token>`, header
+`X-Label: vNN`, header `Content-Type: application/zip`, raw zip as body; answer `201` with the JSON
+`{"sha256": "<hex>", "size": <bytes>}` of what was stored. The client says « received » only when both match.
+Classic zip encryption is weak: keep the collection private, and revoke the course key after the closure.
+
+Open one archive: `unzip sessions-v07-….zip` (asks for the room password).
+
 ## Course VM template (Ubuntu)
 
 Scripts and guide (in French) to finalise the Ubuntu VM template before creating one
