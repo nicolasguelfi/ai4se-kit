@@ -42,7 +42,7 @@ def die(msg: str) -> int:
 def run(args, cwd=None, timeout=120, env=None):
     try:
         p = subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                           capture_output=True, text=True, timeout=timeout)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         return p.returncode, p.stdout
     except (OSError, subprocess.TimeoutExpired):
         return 127, ""
@@ -69,7 +69,7 @@ def env_value(root: Path, key: str) -> str:
     f = root / ".env"
     if not f.is_file():
         return ""
-    for line in f.read_text(errors="replace").splitlines():
+    for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
         line = line.strip()
         if line.startswith(key + "="):
             return line.split("=", 1)[1].strip().strip('"').strip("'")
@@ -229,11 +229,11 @@ def build() -> int:
             if code != 0 or not text.strip():
                 failed.append(sid)
                 continue
-            (folder / "sessions" / f"{sid}.json").write_text(text)
+            (folder / "sessions" / f"{sid}.json").write_text(text, encoding="utf-8")
             if token:
                 token_hits += text.count(token)
-            index.append({k: s.get(k) for k in ("id", "parentID", "title", "time", "model", "tokens", "cost")}
-                         | {"directory": directory_of(s)})
+            index.append({**{k: s.get(k) for k in ("id", "parentID", "title", "time", "model", "tokens", "cost")},
+                          "directory": directory_of(s)})
         kit = Path(os.environ.get("AI4SE_KIT") or Path(__file__).resolve().parent.parent)
         _, ocv = run(["opencode", "--version"], env=opencode_env())
         meta = {
@@ -249,7 +249,7 @@ def build() -> int:
             "rule": "sessions whose location.directory is the project root or inside it, plus all their sub-agent descendants (parentID)",
             "course_key_occurrences": token_hits,
         }
-        (folder / "index.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+        (folder / "index.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
         if not index:
             return die("no session could be exported — raise your hand")
         print("\nzip now asks for the password given in the room (twice; nothing shows while you type).")
@@ -296,7 +296,7 @@ def send() -> int:
     args = ["curl", "--silent", "--show-error", "--fail", "--retry", "3", "--retry-delay", "5",
             "--max-time", "900", "--config", "-", "--data-binary", f"@{out}", "-X", "POST", url]
     try:
-        p = subprocess.run(args, input=config, capture_output=True, text=True)
+        p = subprocess.run(args, input=config, capture_output=True, text=True, encoding="utf-8", errors="replace")
     except OSError as e:
         return die(f"curl could not start: {e}")
     if p.returncode != 0:
@@ -326,4 +326,7 @@ if __name__ == "__main__":
         sys.exit(main())
     except (KeyboardInterrupt, EOFError):
         print("\nStopped; nothing sent.", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:  # never a bare traceback in front of a learner
+        print(f"tutor sessions: unexpected error ({e.__class__.__name__}: {e}) — raise your hand; nothing was sent.", file=sys.stderr)
         sys.exit(1)
