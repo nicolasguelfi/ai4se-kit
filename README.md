@@ -30,7 +30,7 @@ It contains:
 | Start your mini-project from a course stack (in your project folder; `tutor stack` lists them) | `~/ai4se/ai4se-kit/tutor stack ts` or `~/ai4se/ai4se-kit/tutor stack py`; existing project: `… --adapt`, then `… --check` |
 | Check your project every morning: git, tutor window, GitHub, `.env`, card, GSE-One version, trainer (in its folder; changes nothing) | `~/ai4se/ai4se-kit/tutor check` |
 | Let your trainer advise you on GitHub: label `gse-advisor` + invite the trainer (in your project folder, once) | `~/ai4se/ai4se-kit/tutor invite` |
-| Hand your trainer the opencode sessions of your mini-project: zip them with the password given in the room (in its folder; commits nothing), then send the zip (address and token given in the room) | `~/ai4se/ai4se-kit/tutor sessions`, then `~/ai4se/ai4se-kit/tutor sessions --send` |
+| Hand your trainer the opencode sessions of your mini-project: zip them with the password given in the room and send the zip (in its folder, in a terminal, not in opencode; commits nothing) | `~/ai4se/ai4se-kit/tutor sessions` (if the sending failed: `~/ai4se/ai4se-kit/tutor sessions --send`) |
 | Give your deployed app a durable `/data` folder (in your project, after `/gse-deploy`) | `~/ai4se/ai4se-kit/tutor data` |
 | Check the machine | `sh ~/ai4se/ai4se-kit/check-learner.sh` (from your project folder) |
 

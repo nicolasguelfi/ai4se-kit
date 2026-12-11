@@ -3,8 +3,8 @@
 
 Run it in your mini-project folder:
 
-    ~/ai4se/ai4se-kit/tutor sessions            step 1: build the password-protected zip
-    ~/ai4se/ai4se-kit/tutor sessions --send     step 2: send the zip built by step 1
+    ~/ai4se/ai4se-kit/tutor sessions            build the password-protected zip, then send it
+    ~/ai4se/ai4se-kit/tutor sessions --send     send again the newest zip (if the sending failed)
 
 Step 1 lists the opencode sessions whose folder is this project (or a folder inside it,
 such as GSE-One's .worktrees/), asks a typed « yes », exports each session raw through
@@ -13,10 +13,9 @@ with the password your trainer gives in the room (zip asks for it twice; it neve
 the command line). The zip is written to ~/ai4se/sessions-export/, outside every repository.
 Nothing is committed or pushed.
 
-Step 2 asks for the upload address and the upload token given in the room (the token is read
-without echo and passed to curl on its standard input, never as an argument, never saved),
-sends the newest zip, and says « received » only when the server reports the same SHA-256
-and size.
+Sending uses the course key of the project's .env (COOLIFY_API_TOKEN, the one used to deploy),
+passed to curl on its standard input, never as an argument, never printed or saved elsewhere;
+it says « received » only when the server reports the same SHA-256 and size.
 """
 import datetime
 import hashlib
@@ -26,11 +25,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from getpass import getpass
 from pathlib import Path
 
 HOME = Path.home()
 MAX_BYTES = 200 * 1024 * 1024
+UPLOAD_URL = "https://upload.streamtex.org/ai4se-sessions"
 USAGE = "usage: tutor sessions   or   tutor sessions --send   (in your mini-project folder)"
 
 
@@ -270,11 +269,11 @@ def build() -> int:
     print(f"SHA-256: {sha256(out)}")
     if size > MAX_BYTES:
         print("Warning: above 200 MB — tell your trainer before sending.")
-    print("Next: « tutor sessions --send » when your trainer gives the address and the token.")
-    return 0
+    print("\nSending it to your trainer…")
+    return send(root)
 
 
-def send() -> int:
+def send(root=None) -> int:
     if not shutil.which("curl"):
         return die("curl not found")
     zips = sorted(export_dir().glob("sessions-v*.zip"), key=lambda p: p.stat().st_mtime)
@@ -284,12 +283,12 @@ def send() -> int:
     label = out.name.split("-")[1]
     size, digest = out.stat().st_size, sha256(out)
     print(f"Sending {out} ({size / 1024 / 1024:.1f} MB, SHA-256 {digest[:16]}…)")
-    url = input("Upload address (given in the room): ").strip()
-    if not (url.startswith("https://") or url.startswith("http://127.0.0.1:")):  # 127.0.0.1: local tests only
-        return die("the address must start with https://")
-    tok = getpass("Upload token (given in the room; nothing shows while you type): ").strip()
+    url = os.environ.get("AI4SE_UPLOAD_URL") or UPLOAD_URL
+    root = root or project_root()
+    tok = env_value(root, "COOLIFY_API_TOKEN") if root else ""
     if not tok or any(c in tok for c in '"\\\n\r'):
-        return die("empty or invalid token")
+        return die("no COOLIFY_API_TOKEN in this project's .env — run it in your mini-project folder "
+                   f"(the one you deploy); the zip stays in {out.parent}")
     config = (f'header = "Authorization: Bearer {tok}"\n'
               f'header = "X-Label: {label}"\n'
               'header = "Content-Type: application/zip"\n')
@@ -299,8 +298,12 @@ def send() -> int:
         p = subprocess.run(args, input=config, capture_output=True, text=True, encoding="utf-8", errors="replace")
     except OSError as e:
         return die(f"curl could not start: {e}")
+    if p.returncode != 0 and "401" in p.stderr:
+        return die("the server refused your course key: check COOLIFY_API_TOKEN in this project's .env "
+                   "(the one you deploy with), then « tutor sessions --send »")
     if p.returncode != 0:
-        return die(f"sending failed: {p.stderr.strip() or 'curl exit ' + str(p.returncode)} — try again later; the zip stays in {out.parent}")
+        return die(f"sending failed: {p.stderr.strip() or 'curl exit ' + str(p.returncode)} — the zip stays in {out.parent}; "
+                   "try again later with « tutor sessions --send »")
     try:
         answer = json.loads(p.stdout)
     except ValueError:

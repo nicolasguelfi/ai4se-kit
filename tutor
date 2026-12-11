@@ -15,8 +15,8 @@
 #   ~/ai4se/ai4se-kit/tutor gse           in your project folder: install GSE-One at the course version (opencode), commit it
 #   ~/ai4se/ai4se-kit/tutor check         in your project folder: check git, tutor window, GitHub, .env, card, GSE-One, trainer (changes nothing)
 #   ~/ai4se/ai4se-kit/tutor invite        in your project folder: label gse-advisor + invite the trainer on GitHub (once)
-#   ~/ai4se/ai4se-kit/tutor sessions      in your mini-project folder: zip its opencode sessions with the room password
-#   ~/ai4se/ai4se-kit/tutor sessions --send  send that zip to the trainer (address and token given in the room)
+#   ~/ai4se/ai4se-kit/tutor sessions      in your mini-project folder: zip its opencode sessions with the room password, send the zip
+#   ~/ai4se/ai4se-kit/tutor sessions --send  send the newest zip again (if the sending failed)
 #
 # Files (outside the kit, never committed):
 #   ~/.config/ai4se/tutor-paths        one folder per line, '#' = comment (default: the course folder)

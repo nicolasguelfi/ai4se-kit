@@ -87,9 +87,10 @@ it, e.g. `.worktrees/`) plus their sub-agent sessions, asks a typed « yes », e
 versions, and how many times the project's `COOLIFY_API_TOKEN` appears — never its value), and zips everything with
 `zip -e` (password given in the room, typed twice, never on the command line) into
 `~/ai4se/sessions-export/sessions-vNN-YYYYMMDD-HHMM.zip`. Nothing is committed or pushed.
-`tutor sessions --send` asks for the upload address and token (given in the room), then sends the newest zip.
+It then sends the zip, authenticated by the course key of the project's `.env` (`COOLIFY_API_TOKEN`);
+`tutor sessions --send` sends the newest zip again. The address can be overridden with `AI4SE_UPLOAD_URL`.
 
-Upload contract the server must follow: `POST <address>`, header `Authorization: Bearer <token>`, header
+Upload contract the server must follow: `POST <address>`, header `Authorization: Bearer <course key>`, header
 `X-Label: vNN`, header `Content-Type: application/zip`, raw zip as body; answer `201` with the JSON
 `{"sha256": "<hex>", "size": <bytes>}` of what was stored. The client says « received » only when both match.
 Classic zip encryption is weak: keep the collection private, and revoke the course key after the closure.
