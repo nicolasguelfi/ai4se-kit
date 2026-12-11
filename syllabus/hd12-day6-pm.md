@@ -15,7 +15,7 @@
 
 At the end of this half-day you can:
 
-1. Show your app in about 6 minutes: the problem, the app live, one GSE-One moment.
+1. Show your product in about 11 minutes: 7 minutes of slides, then the app live.
 2. Say where your project stands on AI, personal data, licences and secrets.
 3. Review your own week: what you keep, change and drop, and the first thing you will do differently on Monday.
 
@@ -23,30 +23,13 @@ At the end of this half-day you can:
 
 ### Key ideas
 
-**Each participant, about 11 minutes, in plenary:** a demo of about 6 minutes, a review of about 4 minutes, 1 minute to change screens. Run your app from the `demo` tag (`git switch --detach demo`), live address or laptop.
+**Each participant, about 11 minutes, in plenary:** 7 minutes of slides (`docs/demo/slides.md`, its 4 parts: intro, delivered, numbers, GSE-One), then about 3 minutes of the app live from the `demo` tag (`git switch --detach demo`, live address or laptop), then 1 minute to change screens.
 
-**Your demo, in this order:**
-
-1. The problem: who is the user, what is the problem?
-2. Your app, live, from the demo version.
-3. One GSE-One moment: a Gate you changed, a finding, a refusal.
-
-**Your review: choose 4 or 5 points** (the ethics point and the Monday point are expected):
-
-- Your card and your result: what you delivered, what went to the backlog.
-- Your sprints: points planned and points delivered.
-- Your best moment and your worst moment with the AI.
-- Quality: your tests, what the review found, the empty parts you found.
-- Ethics and rules: AI in your app? Personal data, licences, secrets?
-- Your way of working: what you keep, change and drop (a plan before code, tests first, a branch per task, the Gate grid, a README with its limits…).
-- Monday morning: the first thing you will do differently at work — one concrete action, and how you will know it worked.
-- If the project went on: your next 3 tasks.
-
-Your app breaks during the demo? Show your requirements and your tests instead: the process is what is judged, not the size.
+Your app breaks during the demo? Your slides already show your requirements and your tests.
 
 ## Open discussion: the training (16:30)
 
-Laptops closed, 15 minutes. What helped you most this week? What was too fast, or too slow? What would you remove, and what would you add? GSE-One: what would you change in it? Who in your company should follow this training?
+Laptops closed, 15 minutes. What helped you most this week? What was too fast, or too slow? What would you remove, and what would you add? GSE-One: what would you change in it? Ethics and rules in your project: AI in your app? Personal data, licences, secrets? Monday morning: the first thing you will do differently at work? Who in your company should follow this training?
 
 ## Evaluation questionnaire (16:45)
 

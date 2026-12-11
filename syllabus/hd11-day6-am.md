@@ -11,7 +11,7 @@
 | 10:45 | 120 | Your last sprints go on |
 | 12:45 | 60 | Lunch |
 | 13:45 | 15 | Your last sprint goes on |
-| 14:00 | 30 | The last task: empty shells and README (sheet « Deliver, Then Freeze », step 1) |
+| 14:00 | 30 | The last task: empty shells and README (sheet « Deliver, Then Freeze », step 1), then your final demo slides (sections « Prepare your final demo » and « Finish your demo slides ») |
 | 14:30 | 30 | PRACTICE-25 — Deliver, tag `demo`, push: the closure at 15:00 |
 
 ## Learning goals
@@ -38,7 +38,7 @@ The last task, the delivery and the closure: section « Deliver, then freeze » 
 
 ### Frequent errors
 
-- Starting a big task after lunch → it will not be delivered at 15:00; put it in the backlog and say it in your review (« If the project went on: your next 3 tasks »).
+- Starting a big task after lunch → it will not be delivered at 15:00; put it in the backlog and show it in your demo slides (« Delivered »: in the backlog).
 - A sprint not pushed → the trainer cannot read it, and you lose the advice for your next sprint.
 
 ### Links
@@ -75,9 +75,65 @@ GSE-One: `§ 8 — Complexity Budget`; `§ 3.4 — Backlog`; `§ 3.7 — Quality
 - Secrets: <.env never committed; history checked>
 ```
 
-**Ethics and compliance, one line each** (recall: [hd01 § EU AI Act and rules for this week](hd01-day1-am.md#eu-ai-act-and-rules-for-this-week)). *AI Act* (Regulation (EU) 2024/1689): the risk level of what you build, and transparency — people must know they deal with an AI. *Personal data* (GDPR): keep the fewest; demo with made-up data. *Licences*: may you use your dependencies this way (`npm view react license`, `pip show requests`)? *Secrets*: never in git — `git log --all --oneline -- .env` prints nothing; a leaked key is revoked, not just deleted. « Not sure, because… » is a valid answer. These lines are one point of your final review.
+**Ethics and compliance, one line each** (recall: [hd01 § EU AI Act and rules for this week](hd01-day1-am.md#eu-ai-act-and-rules-for-this-week)). *AI Act* (Regulation (EU) 2024/1689): the risk level of what you build, and transparency — people must know they deal with an AI. *Personal data* (GDPR): keep the fewest; demo with made-up data. *Licences*: may you use your dependencies this way (`npm view react license`, `pip show requests`)? *Secrets*: never in git — `git log --all --oneline -- .env` prints nothing; a leaked key is revoked, not just deleted. « Not sure, because… » is a valid answer. These lines come back in the open discussion of the afternoon.
 
 Saying your limits yourself is part of the delivery.
+
+## Prepare your final demo
+
+### Key ideas
+
+**Your final demo: 7 minutes of slides, then about 3 minutes of your app live** (afternoon sheet, « Your demo and final review »). The slides are a Markdown file of your project, `docs/demo/slides.md`, written by opencode from what GSE-One recorded (`.gse/`, `docs/`) and from your code — about 20 minutes, after the README card and before the delivery.
+
+In opencode, in your project:
+
+« Add a doc task to this sprint: write my final demo slides in docs/demo/slides.md, in Markdown, one slide per part, slides separated by a line ---, from this project's GSE-One files (.gse/, docs/) and its code. 7 minutes in all:
+1. Intro (1 min): the domain, the user, the goals of the product.
+2. Delivered (2 min): three tables. Features: requirement id, name, delivered or in the backlog. Qualities: non-functional requirement id, quality, target, met or not. Artefacts: code, tests, specification and design documents, with their path.
+3. Numbers (2 min): lines of code, tests and docs, counted with git ls-files and wc -l; the test coverage table (TypeScript: install @vitest/coverage-v8 at the version of vitest, then npx vitest run --coverage; Python: uv run --with pytest-cov pytest --cov=app --cov-report=term-missing, then delete .coverage). Put the commands you ran and their output in a last slide « Appendix »; invent no number.
+4. GSE-One (2 min): two empty lists, « Strengths » and « Weaknesses ». I write them myself.
+Show me the file, then commit it with the files the coverage tool changed. »
+
+## Finish your demo slides
+
+### Key ideas
+
+About 10 minutes.
+
+1. Write part 4 yourself: 3 strengths and 3 weaknesses of GSE-One, each with a moment you lived.
+2. Check the sizes in a terminal:
+
+```bash
+# a project you already had: cd followed by its path
+cd ~/ai4se/miniproject
+# lines of code, tests and docs, in the files git keeps
+echo "code:  $(git ls-files -- src server app | xargs cat | wc -l)"
+echo "tests: $(git ls-files -- tests | xargs cat | wc -l)"
+echo "docs:  $(git ls-files -- docs README.md | xargs cat | wc -l)"
+```
+
+3. Coverage, TypeScript stack:
+
+```bash
+# installs the coverage tool at the version of vitest
+npm install -D "@vitest/coverage-v8@$(node -p "require('vitest/package.json').version")"
+npx vitest run --coverage --coverage.include="src/**" --coverage.include="server/**"
+git add package.json package-lock.json && git commit -m "test: add the coverage tool"
+```
+
+   Coverage, Python stack:
+
+```bash
+uv run --with pytest-cov pytest --cov=app --cov-report=term-missing
+# removes the coverage data file
+rm -f .coverage
+```
+
+4. Compare with part 3 and « Appendix », correct the file where the numbers differ, read it in the Markdown preview (Ctrl+Shift+V; macOS: Cmd+Shift+V), then save:
+
+```bash
+git add docs/demo/slides.md && git commit -m "docs: final demo slides"
+```
 
 ### Exercise — Deliver, Then Freeze (about 30 minutes)
 
