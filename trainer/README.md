@@ -98,6 +98,25 @@ Classic zip encryption is weak: keep the collection private, and revoke the cour
 
 Open one archive: `unzip sessions-v07-….zip` (asks for the room password).
 
+## metrics_export.py — process counters, without identity or free text
+
+Read-only, same roster and same read-only clones as the board; nothing runs on the learners' machines and
+nothing more is asked of them. For each roster repository that holds a GSE-One state, it writes counters only:
+sprints, activities done and skipped with the minutes between them, complexity budget, tasks by status and
+type, decisions by tier and type, review findings by severity, plus the GSE-One version and mode and three
+closed categories of the profile (IT expertise, project domain, team context).
+
+```bash
+python3 ~/ai4se/ai4se-kit/trainer/metrics_export.py --roster ~/somewhere-private/roster.csv
+```
+
+It writes two files next to the roster: `metrics.json` (no name, e-mail, course identifier, repository,
+branch, date or free text; each project has a random identifier) and `metrics-ids.json` (private, mode 600:
+random identifier ↔ learner and repository). The second file is what lets you remove one learner's data on
+request and recognise the same project in a later run: keep it with the roster, never with the metrics.
+With few learners the three categories together may still point to one person: share aggregated results,
+not the per-project file. Options: `--out`, `--ids`, `--cache`, `--no-fetch`. Needs PyYAML.
+
 ## advisor_secret_watch.py — secret leaks in the learners' repositories
 
 Read-only: it keeps a mirror of each roster repository (push URL disabled), fetches it every `--interval`
