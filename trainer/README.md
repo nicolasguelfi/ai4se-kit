@@ -105,6 +105,8 @@ nothing more is asked of them. For each roster repository that holds a GSE-One s
 sprints, activities done and skipped with the minutes between them, complexity budget, tasks by status and
 type, decisions by tier and type, review findings by severity, plus the GSE-One version and mode and three
 closed categories of the profile (IT expertise, project domain, team context).
+The activity timeline and the budget exist for the current sprint only (GSE-One resets them at each sprint);
+for past sprints the trace is the list of sprint documents, the tasks (archived backlog included) and the review.
 
 ```bash
 python3 ~/ai4se/ai4se-kit/trainer/metrics_export.py --roster ~/somewhere-private/roster.csv
@@ -116,6 +118,24 @@ random identifier ↔ learner and repository). The second file is what lets you 
 request and recognise the same project in a later run: keep it with the roster, never with the metrics.
 With few learners the three categories together may still point to one person: share aggregated results,
 not the per-project file. Options: `--out`, `--ids`, `--cache`, `--no-fetch`. Needs PyYAML.
+
+## sessions_metrics.py — counters of the handed-in opencode sessions, without identity or text
+
+Read-only, on the archives collected from `tutor sessions` (zip files, or folders where you unzipped them).
+Run it in a plain terminal, not inside an agent session: for zip files it asks once for the room password
+(never on the command line, never saved) and reads them in memory, so nothing decrypted is written to disk.
+
+```bash
+python3 ~/ai4se/ai4se-kit/trainer/sessions_metrics.py --out ~/somewhere-private/sessions-metrics.json ~/somewhere-private/upload-collected/ai4se-sessions/*.zip
+```
+
+Per learner: kit / GSE-One / opencode versions and, per session, agent, model, tokens, cost, duration, outcome,
+numbers of user and assistant messages, tool calls by tool, shell commands, and how many times each `/gse-…`
+command was typed. Never a name, a course identifier, a folder, a session title or id, a date or any text of
+the exchanges: the sessions are read in full to count, only the counts leave. Each learner has a random
+identifier; the table random identifier ↔ course identifier goes to `sessions-metrics-ids.json` next to the
+output (private, mode 600). When a learner sent several archives, only the newest is counted. Standard library
+only. Its identifiers are not those of `metrics_export.py`: the two files are not linked to each other.
 
 ## advisor_secret_watch.py — secret leaks in the learners' repositories
 

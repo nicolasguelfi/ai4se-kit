@@ -8,7 +8,9 @@ Trainer side, read-only, same roster and same read-only clones as the advisor bo
 
 Nothing runs on the learners' machines and nothing more is asked of them: it reads what GSE-One already
 keeps in the pushed repository (`.gse/config.yaml`, `plan.yaml`, `status.yaml`, `backlog.yaml`,
-`profile.yaml`, `decisions.md`, `docs/sprints/sprint-NN/review.md`).
+`backlog-archive.yaml`, `profile.yaml`, `decisions.md`, and the sprint documents under `docs/sprints/` or
+`docs/archive/`). The activity timeline and the budget exist for the current sprint only (GSE-One resets
+them at each sprint); for past sprints the trace is the list of sprint documents, the tasks and the review.
 
 What the output holds, per project:
   - counters and durations only: sprints, activities done and skipped, minutes between activities,
@@ -47,6 +49,8 @@ MODES = {"micro", "lightweight", "full"}
 TIERS = ("Gate", "Inform", "Auto")
 DEC_TYPES = ("scope-shaping", "architectural", "methodology-deviation", "behavioral", "cosmetic")
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
+SPRINT_DOCS = {"plan-summary", "reqs", "design", "preview", "test-strategy", "tests", "review", "compound",
+               "methodology-feedback", "release", "alignment", "audit", "assess"}
 ACTIVITY = re.compile(r"^/?(?:gse[:-])?([a-z]{2,12})$")
 
 
@@ -136,7 +140,14 @@ def measure(git: Path, ns: str) -> dict | None:
     if ref is None:
         return None
     raw = {n: advisor.show(git, ref, f".gse/{n}") for n in
-           ("config.yaml", "plan.yaml", "status.yaml", "backlog.yaml", "profile.yaml", "decisions.md")}
+           ("config.yaml", "plan.yaml", "status.yaml", "backlog.yaml", "backlog-archive.yaml", "profile.yaml", "decisions.md")}
+    archive = advisor.load(raw["backlog-archive.yaml"])
+    rc, out = advisor.run(["git", "ls-tree", "-r", "--name-only", ref, "docs/"], git)
+    docs: dict = {}  # sprint number -> {standard document name: folder}; sprint folders move to docs/archive/ over time
+    for line in (out.splitlines() if rc == 0 else []):
+        m = re.fullmatch(r"docs/(sprints|archive)/sprint-(\d+)/([a-z-]+)\.md", line)
+        if m and m.group(3) in SPRINT_DOCS:
+            docs.setdefault(int(m.group(2)), {})[m.group(3)] = m.group(1)
     cfg, plan, status, backlog, profile = (advisor.load(raw[n]) for n in
                                            ("config.yaml", "plan.yaml", "status.yaml", "backlog.yaml", "profile.yaml"))
     ok = lambda o: isinstance(o, dict)
@@ -154,8 +165,9 @@ def measure(git: Path, ns: str) -> dict | None:
     }
     timeline = sprint_timeline((status.get("activity_history") or []) if ok(status) else [])
     decs = decisions(raw["decisions.md"])
-    items = [i for i in ((backlog.get("items") or []) if ok(backlog) else []) if isinstance(i, dict)]
-    numbers = set(timeline) | set(decs) | {int(i["sprint"]) for i in items if number(i.get("sprint")) is not None}
+    listed = lambda o: ((o.get("items") or o.get("tasks") or []) if ok(o) else [])  # both key names exist in the field
+    items = [i for i in listed(backlog) + listed(archive) if isinstance(i, dict)]  # delivered items move to the archive
+    numbers = set(timeline) | set(decs) | set(docs) | {int(i["sprint"]) for i in items if number(i.get("sprint")) is not None}
     current = int(plan["sprint"]) if ok(plan) and number(plan.get("sprint")) is not None else None
     if current is not None:
         numbers.add(current)
@@ -177,7 +189,10 @@ def measure(git: Path, ns: str) -> dict | None:
                          "skipped": [activity_name((x or {}).get("activity") if isinstance(x, dict) else x)
                                      for x in (wf.get("skipped") or [])]}
         if n > 0:
-            s["review"] = findings(advisor.show(git, ref, f"docs/sprints/sprint-{n:02d}/review.md"))
+            found = docs.get(n, {})
+            s["documents"] = sorted(found)  # which standard sprint documents exist: the trace of past activities
+            s["review"] = (findings(advisor.show(git, ref, f"docs/{found['review']}/sprint-{n:02d}/review.md"))
+                           if "review" in found else None)
         sprints.append(s)
     d["sprints"] = sprints
     d["pool_items"] = sum(1 for i in items if number(i.get("sprint")) is None)
