@@ -135,7 +135,8 @@ command was typed. Never a name, a course identifier, a folder, a session title 
 the exchanges: the sessions are read in full to count, only the counts leave. Each learner has a random
 identifier; the table random identifier ↔ course identifier goes to `sessions-metrics-ids.json` next to the
 output (private, mode 600). When a learner sent several archives, only the newest is counted. Standard library
-only. Its identifiers are not those of `metrics_export.py`: the two files are not linked to each other.
+only. `--password-file FILE` reads the password from the first line of a private file instead of asking.
+Its identifiers are not those of `metrics_export.py`: the two files are not linked to each other.
 
 ## advisor_secret_watch.py — secret leaks in the learners' repositories
 

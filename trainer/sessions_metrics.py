@@ -163,6 +163,7 @@ def main() -> int:
     ap.add_argument("archives", nargs="+", type=Path, help="sessions-vNN-….zip files, or folders where they were unzipped")
     ap.add_argument("--out", type=Path, help="JSON to write (default: sessions-metrics.json next to the first archive)")
     ap.add_argument("--ids", type=Path, help="private table random id <-> course identifier (default: sessions-metrics-ids.json next to the output)")
+    ap.add_argument("--password-file", type=Path, help="private file holding the room password on its first line (instead of the prompt)")
     a = ap.parse_args()
     missing = [str(p) for p in a.archives if not p.exists()]
     if missing:
@@ -171,7 +172,12 @@ def main() -> int:
     out = a.out or a.archives[0].resolve().parent / "sessions-metrics.json"
     ids_file = a.ids or out.parent / "sessions-metrics-ids.json"
     password = None
-    if any(p.is_file() for p in a.archives):
+    if a.password_file:
+        if not a.password_file.is_file():
+            print(f"sessions_metrics: password file not found: {a.password_file}", file=sys.stderr)
+            return 1
+        password = a.password_file.read_text(encoding="utf-8").splitlines()[0].strip().encode("utf-8") or None
+    elif any(p.is_file() for p in a.archives):
         password = getpass("Room password of the archives (nothing shows; empty if none): ").encode("utf-8") or None
     newest: dict = {}
     problems = 0
